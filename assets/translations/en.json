@@ -74,6 +74,8 @@
     "theme_light": "Light",
     "theme_dark": "Dark",
     "arabic": "العربية",
-    "english": "English"
+    "english": "English",
+    "reduce_motion": "Reduce motion",
+    "reduce_motion_hint": "Turn off non-essential animation in the app."
   }
 }

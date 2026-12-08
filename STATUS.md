@@ -1,6 +1,6 @@
 # STATUS
 
-_Last updated: 2026-12-08 (end of the module-screens session)_
+_Last updated: 2026-12-08 (motion added to the module screens)_
 
 ## Current phase
 
@@ -74,6 +74,26 @@ the bottom of the screenshot was cut off and is **unidentified** (probably Admin
   running app (Flutter's localizations override intl's `ar` symbols); the status pill floated mid-card.
 - 60 tests pass, `flutter analyze` clean. Screens were seen as test renders (Arabic, light theme
   only) — still **not run on a device/emulator**; dark theme and English not looked at.
+
+## Motion (2026-12-08, user-approved: both proposed batches)
+
+- 76 tests pass, `flutter analyze` clean.
+
+- No new packages. Values in `lib/core/theme/app_motion.dart` (DESIGN_SYSTEM.md §9); primitives in
+  `lib/core/widgets/motion.dart` (`FadeIn`, `RiseIn`, `GrowIn`, `Shake`, `Swap`, `SmoothSize`),
+  plus `SegmentedPill`, `showAppSheet` (every bottom sheet) and `AppHaptics`.
+- Where: button press (1px), status pill swap + collapsing actions after a decision/move, shake on
+  refused sign-in / empty required field, sheets 300/200ms, home grid arrival, list and detail fade-in,
+  filter pills, sliding pill for language/theme, new comment growing in. Light haptic on an accepted
+  decision/move, firmer on a refusal.
+- Reduced motion = OS setting **or** the new account switch (applied once through `MediaQuery` in
+  `app.dart`; stored locally, to be mirrored to `preferences.reducedMotion` when the API is wired).
+  Page transitions stay native; only Android swaps to a plain fade under reduced motion.
+- Deliberately still: no animation on list items while scrolling, no animated background or blur,
+  count-up/bar animations wait for dashboards.
+- Also fixed: mock comment/activity ids could repeat (`1` and `10` padded to the same string).
+- **Not verified on a device:** smoothness, haptics and the iOS look have only been tested in
+  widget tests and static renders.
 
 ## Not done yet in Phase 1
 

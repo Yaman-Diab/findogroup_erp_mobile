@@ -56,6 +56,26 @@ void main() {
       expect(cubit.state.items.length, all);
     });
 
+    test('only a fresh result set bumps the generation', () async {
+      final cubit = RecordListCubit(
+        newMockRecords(),
+        RecordChangeBus(),
+        type: 'tickets',
+        perPage: 2,
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+      final first = cubit.state.generation;
+
+      await cubit.refresh();
+      await cubit.loadMore();
+      expect(cubit.state.generation, first);
+
+      cubit.setStatus(cubit.state.items.first.status);
+      await settle();
+      expect(cubit.state.generation, first + 1);
+    });
+
     test('fixedStatuses scope the list (approvals tab)', () async {
       final repo = newMockRecords();
       final cubit = RecordListCubit(
@@ -119,21 +139,34 @@ void main() {
       expect(cubit.state.detail!.record.id, id);
       expect(cubit.state.detail!.abilities.approve, isTrue);
 
-      await cubit.addComment('looks good');
+      expect(await cubit.addComment('looks good'), isTrue);
       expect(cubit.state.detail!.comments.first.body, 'looks good');
 
-      await cubit.decide(approve: true);
+      expect(await cubit.decide(approve: true), isTrue);
       expect(cubit.state.busy, isFalse);
       expect(cubit.state.detail!.record.status, 3);
       expect(cubit.state.detail!.abilities.approve, isFalse);
 
       // A second decision is refused; the message is kept for a snackbar and
       // the shown record does not change.
-      await cubit.decide(approve: true);
+      expect(await cubit.decide(approve: true), isFalse);
       expect(cubit.state.actionFailure, isNotNull);
       expect(cubit.state.detail!.record.status, 3);
       cubit.actionFailureShown();
       expect(cubit.state.actionFailure, isNull);
+    });
+
+    test('comment ids stay unique past ten writes', () async {
+      final repo = newMockRecords();
+      final id = (await repo.list('tickets')).items.first.id;
+      final cubit = RecordDetailCubit(repo, type: 'tickets', id: id);
+      addTearDown(cubit.close);
+      await cubit.load();
+      for (var i = 0; i < 12; i++) {
+        await cubit.addComment('note $i');
+      }
+      final comments = cubit.state.detail!.comments;
+      expect({for (final c in comments) c.id}, hasLength(comments.length));
     });
 
     test('an unknown record is a full-screen failure', () async {

@@ -8,6 +8,7 @@ import 'core/di/injector.dart';
 import 'core/l10n/locale_holder.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/reduce_motion_cubit.dart';
 import 'core/theme/theme_mode_cubit.dart';
 import 'features/auth/presentation/session_cubit.dart';
 
@@ -44,6 +45,7 @@ class _FindoAppState extends State<FindoApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: getIt<ThemeModeCubit>()),
+        BlocProvider.value(value: getIt<ReduceMotionCubit>()),
         BlocProvider.value(value: _session),
         BlocProvider.value(value: getIt<CatalogCubit>()),
       ],
@@ -68,6 +70,18 @@ class _FindoAppState extends State<FindoApp> {
             themeMode: mode,
             theme: AppTheme.light(isArabic: isArabic),
             darkTheme: AppTheme.dark(isArabic: isArabic),
+            // One answer for "reduce motion" below this point: the OS
+            // setting or the in-app switch.
+            builder: (context, child) {
+              final media = MediaQuery.of(context);
+              final reduce = context.watch<ReduceMotionCubit>().state;
+              return MediaQuery(
+                data: media.copyWith(
+                  disableAnimations: media.disableAnimations || reduce,
+                ),
+                child: child!,
+              );
+            },
           ),
         ),
       ),

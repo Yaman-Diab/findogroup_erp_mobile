@@ -12,8 +12,10 @@ import '../../../core/theme/stage_tones.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_background.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_haptics.dart';
 import '../../../core/widgets/filter_pill.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../domain/records_models.dart';
@@ -33,11 +35,9 @@ class RecordDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => RecordDetailCubit(
-        getIt<RecordsRepository>(),
-        type: type,
-        id: id,
-      )..load(),
+      create: (_) =>
+          RecordDetailCubit(getIt<RecordsRepository>(), type: type, id: id)
+            ..load(),
       child: CatalogGate(
         builder: (context, catalog) {
           final entity = catalog.entity(type);
@@ -75,9 +75,12 @@ class _DetailBody extends StatelessWidget {
         listenWhen: (a, b) =>
             b.actionFailure != null && a.actionFailure != b.actionFailure,
         listener: (context, state) {
+          AppHaptics.error();
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(state.actionFailure!.message)));
+            ..showSnackBar(
+              SnackBar(content: Text(state.actionFailure!.message)),
+            );
           cubit.actionFailureShown();
         },
         builder: (context, state) {
@@ -92,35 +95,39 @@ class _DetailBody extends StatelessWidget {
             }
             return const SkeletonCardList(count: 3);
           }
-          return RefreshIndicator(
-            onRefresh: cubit.load,
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.page,
-                AppSpacing.xs,
-                AppSpacing.page,
-                AppSpacing.xl,
-              ),
-              children: [
-                _Header(entity: entity, catalog: catalog, detail: detail),
-                _Actions(
-                  entity: entity,
-                  catalog: catalog,
-                  detail: detail,
-                  busy: state.busy,
+          return FadeIn(
+            child: RefreshIndicator(
+              onRefresh: cubit.load,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacing.page,
+                  AppSpacing.xs,
+                  AppSpacing.page,
+                  AppSpacing.xl,
                 ),
-                const SizedBox(height: AppSpacing.cardGap),
-                _Fields(entity: entity, catalog: catalog, detail: detail),
-                if (entity.comments) ...[
+                children: [
+                  _Header(entity: entity, catalog: catalog, detail: detail),
+                  SmoothSize(
+                    child: _Actions(
+                      entity: entity,
+                      catalog: catalog,
+                      detail: detail,
+                      busy: state.busy,
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.cardGap),
-                  _Comments(detail: detail, busy: state.busy),
+                  _Fields(entity: entity, catalog: catalog, detail: detail),
+                  if (entity.comments) ...[
+                    const SizedBox(height: AppSpacing.cardGap),
+                    _Comments(detail: detail, busy: state.busy),
+                  ],
+                  if (detail.activity.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.cardGap),
+                    _Activity(detail: detail, lang: lang),
+                  ],
                 ],
-                if (detail.activity.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.cardGap),
-                  _Activity(detail: detail, lang: lang),
-                ],
-              ],
+              ),
             ),
           );
         },
@@ -157,13 +164,17 @@ class _Header extends StatelessWidget {
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: StatusChip(
-                    label: catalog.stageLabel(
-                      entity.statusSet,
-                      record.status,
-                      lang,
+                  child: Swap(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: StatusChip(
+                      key: ValueKey(record.status),
+                      label: catalog.stageLabel(
+                        entity.statusSet,
+                        record.status,
+                        lang,
+                      ),
+                      tone: StageTones.of(entity.statusSet, record.status),
                     ),
-                    tone: StageTones.of(entity.statusSet, record.status),
                   ),
                 ),
               ),
@@ -194,14 +205,22 @@ class _Actions extends StatelessWidget {
     final cubit = context.read<RecordDetailCubit>();
     final note = await showDecisionSheet(context, approve: approve);
     if (note == null) return;
-    await cubit.decide(approve: approve, note: note.isEmpty ? null : note);
+    final done = await cubit.decide(
+      approve: approve,
+      note: note.isEmpty ? null : note,
+    );
+    if (done) AppHaptics.success();
+  }
+
+  Future<void> _move(BuildContext context, int target) async {
+    final done = await context.read<RecordDetailCubit>().transition(target);
+    if (done) AppHaptics.success();
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = Localizations.localeOf(context).languageCode;
     final abilities = detail.abilities;
-    final cubit = context.read<RecordDetailCubit>();
     final hasMoves = abilities.transitions.isNotEmpty;
     if (!abilities.approve && !hasMoves) return const SizedBox.shrink();
 
@@ -219,8 +238,9 @@ class _Actions extends StatelessWidget {
                       label: 'record.reject'.tr(),
                       kind: AppButtonKind.secondary,
                       icon: Icons.close_rounded,
-                      onPressed:
-                          busy ? null : () => _decide(context, approve: false),
+                      onPressed: busy
+                          ? null
+                          : () => _decide(context, approve: false),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
@@ -229,8 +249,9 @@ class _Actions extends StatelessWidget {
                       label: 'record.approve'.tr(),
                       icon: Icons.check_rounded,
                       loading: busy,
-                      onPressed:
-                          busy ? null : () => _decide(context, approve: true),
+                      onPressed: busy
+                          ? null
+                          : () => _decide(context, approve: true),
                     ),
                   ),
                 ],
@@ -249,7 +270,7 @@ class _Actions extends StatelessWidget {
                       label: catalog.stageLabel(entity.statusSet, target, lang),
                       tone: StageTones.of(entity.statusSet, target),
                       selected: false,
-                      onTap: busy ? () {} : () => cubit.transition(target),
+                      onTap: busy ? () {} : () => _move(context, target),
                     ),
                 ],
               ),
@@ -347,6 +368,15 @@ class _Comments extends StatefulWidget {
 class _CommentsState extends State<_Comments> {
   final _controller = TextEditingController();
 
+  /// Comments that were already there; only later ones animate in.
+  late final Set<String> _initial;
+
+  @override
+  void initState() {
+    super.initState();
+    _initial = {for (final comment in widget.detail.comments) comment.id};
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -379,38 +409,44 @@ class _CommentsState extends State<_Comments> {
               child: Text('record.no_comments'.tr(), style: text.bodySmall),
             ),
           for (final comment in comments)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppAvatar(name: comment.authorName ?? '?', size: 32),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: comment.authorName ?? '—',
-                                style: text.label,
-                              ),
-                              if (comment.createdAt != null)
+            GrowIn(
+              key: ValueKey(comment.id),
+              animate: !_initial.contains(comment.id),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  bottom: AppSpacing.sm,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppAvatar(name: comment.authorName ?? '?', size: 32),
+                    const SizedBox(width: AppSpacing.xs),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text.rich(
+                            TextSpan(
+                              children: [
                                 TextSpan(
-                                  text:
-                                      '  ${AppFormatters.date(comment.createdAt!, lang)} · ${AppFormatters.time(comment.createdAt!)}',
-                                  style: text.caption,
+                                  text: comment.authorName ?? '—',
+                                  style: text.label,
                                 ),
-                            ],
+                                if (comment.createdAt != null)
+                                  TextSpan(
+                                    text:
+                                        '  ${AppFormatters.date(comment.createdAt!, lang)} · ${AppFormatters.time(comment.createdAt!)}',
+                                    style: text.caption,
+                                  ),
+                              ],
+                            ),
                           ),
-                        ),
-                        Text(comment.body, style: text.body),
-                      ],
+                          Text(comment.body, style: text.body),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           if (widget.detail.abilities.comment) ...[
@@ -453,13 +489,13 @@ class _Activity extends StatelessWidget {
   /// Known audit actions get a translated sentence; anything else is shown
   /// as the server wrote it.
   static String _actionLabel(String action) => switch (action) {
-        'created' => 'record.action_created'.tr(),
-        'status' => 'record.action_status'.tr(),
-        'approved' => 'record.action_approved'.tr(),
-        'rejected' => 'record.action_rejected'.tr(),
-        'comment' => 'record.action_comment'.tr(),
-        _ => action,
-      };
+    'created' => 'record.action_created'.tr(),
+    'status' => 'record.action_status'.tr(),
+    'approved' => 'record.action_approved'.tr(),
+    'rejected' => 'record.action_rejected'.tr(),
+    'comment' => 'record.action_comment'.tr(),
+    _ => action,
+  };
 
   @override
   Widget build(BuildContext context) {

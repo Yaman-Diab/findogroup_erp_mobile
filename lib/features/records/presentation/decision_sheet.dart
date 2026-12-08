@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_text_field.dart';
 
 /// Bottom sheet asking for the optional note of an approve / reject decision.
@@ -12,16 +13,8 @@ Future<String?> showDecisionSheet(
   BuildContext context, {
   required bool approve,
 }) {
-  return showModalBottomSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: context.colors.surface,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(AppRadii.sheet),
-      ),
-    ),
+  return showAppSheet<String>(
+    context,
     builder: (_) => _DecisionSheet(approve: approve),
   );
 }

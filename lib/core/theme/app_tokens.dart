@@ -52,11 +52,3 @@ abstract final class AppRadii {
   static const BorderRadius pillShape =
       BorderRadius.all(Radius.circular(pill));
 }
-
-/// Motion constants (DESIGN_SYSTEM.md §9). Non-essential animation must be
-/// skipped when `MediaQuery.disableAnimationsOf(context)` is true.
-abstract final class AppDurations {
-  static const Duration fast = Duration(milliseconds: 150);
-  static const Duration normal = Duration(milliseconds: 250);
-  static const Duration chart = Duration(milliseconds: 700);
-}

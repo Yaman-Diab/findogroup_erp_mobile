@@ -8,6 +8,9 @@ import 'package:findogroup_erp_mobile/core/di/injector.dart';
 import 'package:findogroup_erp_mobile/core/mock/mock_config.dart';
 import 'package:findogroup_erp_mobile/core/widgets/app_avatar.dart';
 import 'package:findogroup_erp_mobile/core/widgets/app_button.dart';
+import 'package:findogroup_erp_mobile/core/widgets/filter_pill.dart';
+import 'package:findogroup_erp_mobile/core/widgets/status_chip.dart';
+import 'package:findogroup_erp_mobile/features/records/presentation/record_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,8 +26,9 @@ class _FileAssetLoader extends AssetLoader {
   Future<Map<String, dynamic>?> load(String path, Locale locale) =>
       Future.value(
         (jsonDecode(
-          File('$path/${locale.languageCode}.json').readAsStringSync(),
-        ) as Map)
+                  File('$path/${locale.languageCode}.json').readAsStringSync(),
+                )
+                as Map)
             .cast<String, dynamic>(),
       );
 }
@@ -44,6 +48,20 @@ class _DiskBundle extends CachingAssetBundle {
       Future.value(File(key).readAsStringSync());
 }
 
+/// The haptic calls the app makes, in order.
+List<Object?> recordHaptics(WidgetTester tester) {
+  final calls = <Object?>[];
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'HapticFeedback.vibrate') calls.add(call.arguments);
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  return calls;
+}
+
 Future<void> boot(WidgetTester tester, {String locale = 'en'}) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
@@ -52,7 +70,10 @@ Future<void> boot(WidgetTester tester, {String locale = 'en'}) async {
   SharedPreferences.setMockInitialValues({});
   await EasyLocalization.ensureInitialized();
   await initializeDateFormatting();
-  await configureDependencies(config: MockConfig.instant, bundle: _DiskBundle());
+  await configureDependencies(
+    config: MockConfig.instant,
+    bundle: _DiskBundle(),
+  );
 
   await tester.pumpWidget(
     EasyLocalization(
@@ -75,18 +96,22 @@ Future<void> signIn(WidgetTester tester, {String password = 'secret1'}) async {
 }
 
 void main() {
-  testWidgets('starts on sign-in (Arabic, RTL) when there is no session',
-      (tester) async {
+  testWidgets('starts on sign-in (Arabic, RTL) when there is no session', (
+    tester,
+  ) async {
     await boot(tester, locale: 'ar');
     expect(find.text('تسجيل الدخول'), findsWidgets);
     final direction = Directionality.of(
-      tester.element(find.textContaining('البريد الإلكتروني', findRichText: true).first),
+      tester.element(
+        find.textContaining('البريد الإلكتروني', findRichText: true).first,
+      ),
     );
     expect(direction, ui.TextDirection.rtl);
   });
 
-  testWidgets('empty fields show required errors, nothing is sent',
-      (tester) async {
+  testWidgets('empty fields show required errors, nothing is sent', (
+    tester,
+  ) async {
     await boot(tester);
     await tester.tap(find.widgetWithText(AppButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -94,8 +119,9 @@ void main() {
     expect(find.text('Password is required'), findsOneWidget);
   });
 
-  testWidgets('wrong credentials show the server message under the email',
-      (tester) async {
+  testWidgets('wrong credentials show the server message under the email', (
+    tester,
+  ) async {
     await boot(tester);
     await signIn(tester, password: '123');
     expect(
@@ -104,8 +130,9 @@ void main() {
     );
   });
 
-  testWidgets('sign in → modules → service desk → tickets → record detail',
-      (tester) async {
+  testWidgets('sign in → modules → service desk → tickets → record detail', (
+    tester,
+  ) async {
     await boot(tester);
     await signIn(tester);
 
@@ -129,6 +156,42 @@ void main() {
     await tester.tapAt(tester.getCenter(find.textContaining('TKT-').first));
     await tester.pumpAndSettle();
     expect(find.text('Details'), findsWidgets);
+  });
+
+  testWidgets('a filtered list still scrolls, and a new comment appears', (
+    tester,
+  ) async {
+    await boot(tester);
+    await signIn(tester);
+    await tester.tap(find.text('Service desk'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tickets'));
+    await tester.pumpAndSettle();
+
+    // The new result set replaces the list; scrolling it must still work.
+    await tester.tap(find.widgetWithText(FilterPill, 'Open'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(RecordCard).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(RecordCard).first, const Offset(0, 600));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byType(RecordCard).first);
+    await tester.pumpAndSettle();
+    final field = find.widgetWithText(TextField, 'Write a comment…');
+    await tester.scrollUntilVisible(
+      field,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(field, 'Checked with the client');
+    await tester.ensureVisible(find.byIcon(Icons.send_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.send_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Checked with the client'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('record dates use Latin digits in Arabic', (tester) async {
@@ -158,8 +221,7 @@ void main() {
     expect(find.text('Coming soon'), findsOneWidget);
   });
 
-  testWidgets('creative approvals has a tab per request type',
-      (tester) async {
+  testWidgets('creative approvals has a tab per request type', (tester) async {
     await boot(tester);
     await signIn(tester);
     await tester.tap(find.text('Client accounts'));
@@ -168,6 +230,59 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Design requests'), findsOneWidget);
     expect(find.text('Video requests'), findsOneWidget);
+  });
+
+  testWidgets('a refused sign-in vibrates firmly', (tester) async {
+    final haptics = recordHaptics(tester);
+    await boot(tester);
+    await signIn(tester, password: '123');
+    expect(haptics, ['HapticFeedbackType.mediumImpact']);
+  });
+
+  testWidgets('approving changes the status pill and taps lightly', (
+    tester,
+  ) async {
+    final haptics = recordHaptics(tester);
+    await boot(tester);
+    await signIn(tester);
+    await tester.tap(find.text('Client accounts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Creative approvals'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(RecordCard).first);
+    await tester.pumpAndSettle();
+    final before = tester.widget<StatusChip>(find.byType(StatusChip)).label;
+
+    await tester.tap(find.widgetWithText(AppButton, 'Approve'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(AppButton, 'Approve').last);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(StatusChip), findsOneWidget);
+    expect(
+      tester.widget<StatusChip>(find.byType(StatusChip)).label,
+      isNot(before),
+    );
+    expect(find.widgetWithText(AppButton, 'Approve'), findsNothing);
+    expect(haptics, ['HapticFeedbackType.lightImpact']);
+  });
+
+  testWidgets('the in-app switch turns on reduced motion for every screen', (
+    tester,
+  ) async {
+    await boot(tester);
+    await signIn(tester);
+    await tester.tap(find.byType(AppAvatar));
+    await tester.pumpAndSettle();
+
+    bool reduced() => MediaQuery.disableAnimationsOf(
+      tester.element(find.byType(SwitchListTile)),
+    );
+    expect(reduced(), isFalse);
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(reduced(), isTrue);
+    expect(getIt<SharedPreferences>().getBool('reduce_motion'), isTrue);
   });
 
   testWidgets('account screen signs out back to sign-in', (tester) async {

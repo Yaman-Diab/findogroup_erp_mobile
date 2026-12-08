@@ -7,8 +7,11 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_background.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_haptics.dart';
+import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/motion.dart';
 import '../domain/auth_repository.dart';
 import 'session_cubit.dart';
 import 'sign_in_cubit.dart';
@@ -21,10 +24,8 @@ class SignInScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => SignInCubit(
-        getIt<AuthRepository>(),
-        getIt<SessionCubit>(),
-      ),
+      create: (_) =>
+          SignInCubit(getIt<AuthRepository>(), getIt<SessionCubit>()),
       child: const _SignInForm(),
     );
   }
@@ -44,6 +45,14 @@ class _SignInFormState extends State<_SignInForm> {
   String? _emailRequired;
   String? _passwordRequired;
 
+  /// Bumped on every refused attempt; the form shakes when it changes.
+  int _refusals = 0;
+
+  void _refused() {
+    AppHaptics.error();
+    setState(() => _refusals++);
+  }
+
   @override
   void dispose() {
     _email.dispose();
@@ -56,28 +65,25 @@ class _SignInFormState extends State<_SignInForm> {
     final password = _password.text;
     setState(() {
       _emailRequired = email.isEmpty ? 'auth.email_required'.tr() : null;
-      _passwordRequired = password.isEmpty ? 'auth.password_required'.tr() : null;
+      _passwordRequired = password.isEmpty
+          ? 'auth.password_required'.tr()
+          : null;
     });
-    if (email.isEmpty || password.isEmpty) return;
+    if (email.isEmpty || password.isEmpty) {
+      _refused();
+      return;
+    }
     FocusScope.of(context).unfocus();
     context.read<SignInCubit>().submit(
-          email: email,
-          password: password,
-          deviceName: 'FindoGroup mobile',
-        );
+      email: email,
+      password: password,
+      deviceName: 'FindoGroup mobile',
+    );
   }
 
   Future<void> _forgot() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: context.colors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppRadii.sheet),
-        ),
-      ),
+    await showAppSheet<void>(
+      context,
       builder: (_) => _ForgotPasswordSheet(initialEmail: _email.text.trim()),
     );
   }
@@ -94,7 +100,10 @@ class _SignInFormState extends State<_SignInForm> {
             padding: const EdgeInsetsDirectional.all(AppSpacing.page),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
-              child: BlocBuilder<SignInCubit, SignInState>(
+              child: BlocConsumer<SignInCubit, SignInState>(
+                listenWhen: (a, b) =>
+                    b.failure != null && a.failure != b.failure,
+                listener: (context, state) => _refused(),
                 builder: (context, state) {
                   final cubit = context.read<SignInCubit>();
                   return Column(
@@ -129,79 +138,82 @@ class _SignInFormState extends State<_SignInForm> {
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: AppSpacing.xl),
-                      GlassCard(
-                        padding: const EdgeInsetsDirectional.all(
-                          AppSpacing.dialog - 3,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (state.bannerMessage != null) ...[
-                              _Banner(message: state.bannerMessage!),
+                      Shake(
+                        trigger: _refusals,
+                        child: GlassCard(
+                          padding: const EdgeInsetsDirectional.all(
+                            AppSpacing.dialog - 3,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (state.bannerMessage != null) ...[
+                                _Banner(message: state.bannerMessage!),
+                                const SizedBox(height: AppSpacing.md),
+                              ],
+                              AppTextField(
+                                label: 'auth.email'.tr(),
+                                controller: _email,
+                                hint: 'name@company.com',
+                                required: true,
+                                ltr: true,
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.next,
+                                autofillHints: const [AutofillHints.email],
+                                errorText: _emailRequired ?? state.emailError,
+                                onChanged: (_) {
+                                  cubit.clearError();
+                                  if (_emailRequired != null) {
+                                    setState(() => _emailRequired = null);
+                                  }
+                                },
+                              ),
                               const SizedBox(height: AppSpacing.md),
+                              AppTextField(
+                                label: 'auth.password'.tr(),
+                                controller: _password,
+                                required: true,
+                                ltr: true,
+                                obscureText: _hidePassword,
+                                textInputAction: TextInputAction.done,
+                                autofillHints: const [AutofillHints.password],
+                                errorText: _passwordRequired,
+                                onChanged: (_) {
+                                  cubit.clearError();
+                                  if (_passwordRequired != null) {
+                                    setState(() => _passwordRequired = null);
+                                  }
+                                },
+                                onSubmitted: (_) => _submit(),
+                                suffixIcon: IconButton(
+                                  tooltip: _hidePassword
+                                      ? 'auth.show_password'.tr()
+                                      : 'auth.hide_password'.tr(),
+                                  icon: Icon(
+                                    _hidePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _hidePassword = !_hidePassword,
+                                  ),
+                                ),
+                              ),
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: TextButton(
+                                  onPressed: _forgot,
+                                  child: Text('auth.forgot'.tr()),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.xxs),
+                              AppButton(
+                                label: 'auth.sign_in'.tr(),
+                                loading: state.submitting,
+                                onPressed: _submit,
+                              ),
                             ],
-                            AppTextField(
-                              label: 'auth.email'.tr(),
-                              controller: _email,
-                              hint: 'name@company.com',
-                              required: true,
-                              ltr: true,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.next,
-                              autofillHints: const [AutofillHints.email],
-                              errorText: _emailRequired ?? state.emailError,
-                              onChanged: (_) {
-                                cubit.clearError();
-                                if (_emailRequired != null) {
-                                  setState(() => _emailRequired = null);
-                                }
-                              },
-                            ),
-                            const SizedBox(height: AppSpacing.md),
-                            AppTextField(
-                              label: 'auth.password'.tr(),
-                              controller: _password,
-                              required: true,
-                              ltr: true,
-                              obscureText: _hidePassword,
-                              textInputAction: TextInputAction.done,
-                              autofillHints: const [AutofillHints.password],
-                              errorText: _passwordRequired,
-                              onChanged: (_) {
-                                cubit.clearError();
-                                if (_passwordRequired != null) {
-                                  setState(() => _passwordRequired = null);
-                                }
-                              },
-                              onSubmitted: (_) => _submit(),
-                              suffixIcon: IconButton(
-                                tooltip: _hidePassword
-                                    ? 'auth.show_password'.tr()
-                                    : 'auth.hide_password'.tr(),
-                                icon: Icon(
-                                  _hidePassword
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                ),
-                                onPressed: () => setState(
-                                  () => _hidePassword = !_hidePassword,
-                                ),
-                              ),
-                            ),
-                            Align(
-                              alignment: AlignmentDirectional.centerEnd,
-                              child: TextButton(
-                                onPressed: _forgot,
-                                child: Text('auth.forgot'.tr()),
-                              ),
-                            ),
-                            const SizedBox(height: AppSpacing.xxs),
-                            AppButton(
-                              label: 'auth.sign_in'.tr(),
-                              loading: state.submitting,
-                              onPressed: _submit,
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -267,6 +279,7 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
   bool _sending = false;
   String? _requiredError;
   String? _confirmation;
+  int _refusals = 0;
 
   @override
   void dispose() {
@@ -277,7 +290,11 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
   Future<void> _send() async {
     final email = _email.text.trim();
     if (email.isEmpty) {
-      setState(() => _requiredError = 'auth.email_required'.tr());
+      AppHaptics.error();
+      setState(() {
+        _requiredError = 'auth.email_required'.tr();
+        _refusals++;
+      });
       return;
     }
     setState(() {
@@ -318,13 +335,16 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
               onPressed: () => Navigator.of(context).pop(),
             ),
           ] else ...[
-            AppTextField(
-              label: 'auth.email'.tr(),
-              controller: _email,
-              ltr: true,
-              keyboardType: TextInputType.emailAddress,
-              errorText: _requiredError,
-              onSubmitted: (_) => _send(),
+            Shake(
+              trigger: _refusals,
+              child: AppTextField(
+                label: 'auth.email'.tr(),
+                controller: _email,
+                ltr: true,
+                keyboardType: TextInputType.emailAddress,
+                errorText: _requiredError,
+                onSubmitted: (_) => _send(),
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             AppButton(

@@ -11,6 +11,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_background.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/motion.dart';
 import '../../auth/presentation/session_cubit.dart';
 import 'module_icons.dart';
 
@@ -69,10 +70,8 @@ class ModulesScreen extends StatelessWidget {
             ),
             Expanded(
               child: CatalogGate(
-                builder: (context, catalog) => _ModuleGrid(
-                  catalog: catalog,
-                  lang: lang,
-                ),
+                builder: (context, catalog) =>
+                    _ModuleGrid(catalog: catalog, lang: lang),
               ),
             ),
           ],
@@ -111,37 +110,40 @@ class _ModuleGrid extends StatelessWidget {
       itemBuilder: (context, i) {
         final module = modules[i];
         final c = context.colors;
-        return GlassCard(
-          onTap: () => context.push('/m/${module.key}'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: c.accentSoft,
-                  shape: BoxShape.circle,
+        return RiseIn(
+          index: i,
+          child: GlassCard(
+            onTap: () => context.push('/m/${module.key}'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: c.accentSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    ModuleIcons.forModule(module.key),
+                    color: c.accentStrong,
+                  ),
                 ),
-                child: Icon(
-                  ModuleIcons.forModule(module.key),
-                  color: c.accentStrong,
+                const Spacer(),
+                Text(
+                  module.label.of(lang),
+                  style: context.text.subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              const Spacer(),
-              Text(
-                module.label.of(lang),
-                style: context.text.subtitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Text(
-                'modules.pages_count'.tr(
-                  namedArgs: {'count': '${module.pages.length}'},
+                Text(
+                  'modules.pages_count'.tr(
+                    namedArgs: {'count': '${module.pages.length}'},
+                  ),
+                  style: context.text.caption,
                 ),
-                style: context.text.caption,
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

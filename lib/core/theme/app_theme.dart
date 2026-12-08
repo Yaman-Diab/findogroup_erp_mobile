@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_page_transitions.dart';
 import 'app_text_styles.dart';
 import 'app_tokens.dart';
 
@@ -63,6 +64,7 @@ abstract final class AppTheme {
       textTheme: textTheme,
       extensions: [c, text],
       splashFactory: InkRipple.splashFactory,
+      pageTransitionsTheme: appPageTransitions,
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
@@ -129,6 +131,19 @@ abstract final class AppTheme {
           shape: const StadiumBorder(),
           textStyle: text.bodyStrong,
         ),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? c.accentStrong
+              : c.dividerStrong,
+        ),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? c.onAccent
+              : c.surface,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: c.inverseSurface,

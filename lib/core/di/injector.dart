@@ -11,6 +11,7 @@ import '../catalog/catalog_cubit.dart';
 import '../catalog/catalog_repository.dart';
 import '../events/record_change_bus.dart';
 import '../mock/mock_config.dart';
+import '../theme/reduce_motion_cubit.dart';
 import '../theme/theme_mode_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -34,6 +35,7 @@ Future<void> configureDependencies({
     ..registerSingleton<MockConfig>(config)
     ..registerSingleton<RecordChangeBus>(RecordChangeBus())
     ..registerSingleton<ThemeModeCubit>(ThemeModeCubit(prefs))
+    ..registerSingleton<ReduceMotionCubit>(ReduceMotionCubit(prefs))
     ..registerSingleton<AuthRepository>(MockAuthRepository(prefs, config))
     ..registerSingleton<SessionCubit>(SessionCubit(getIt<AuthRepository>()))
     ..registerSingleton<CatalogRepository>(MockCatalogRepository(config, bundle: bundle))

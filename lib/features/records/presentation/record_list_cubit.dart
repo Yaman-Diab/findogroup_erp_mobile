@@ -18,6 +18,7 @@ class RecordListState extends Equatable {
     this.failure,
     this.query = '',
     this.status,
+    this.generation = 0,
   });
 
   final List<ErpRecord> items;
@@ -33,6 +34,10 @@ class RecordListState extends Equatable {
   /// Selected stage index; null = all.
   final int? status;
 
+  /// Grows when a fresh result set replaces the list (first load, filter,
+  /// search) — not on refresh or paging. The view fades new sets in.
+  final int generation;
+
   bool get hasMore => meta?.hasMore ?? false;
 
   RecordListState copyWith({
@@ -46,6 +51,7 @@ class RecordListState extends Equatable {
     String? query,
     int? status,
     bool clearStatus = false,
+    int? generation,
   }) =>
       RecordListState(
         items: items ?? this.items,
@@ -56,11 +62,21 @@ class RecordListState extends Equatable {
         failure: clearFailure ? null : (failure ?? this.failure),
         query: query ?? this.query,
         status: clearStatus ? null : (status ?? this.status),
+        generation: generation ?? this.generation,
       );
 
   @override
-  List<Object?> get props =>
-      [items, refs, meta, loading, loadingMore, failure, query, status];
+  List<Object?> get props => [
+        items,
+        refs,
+        meta,
+        loading,
+        loadingMore,
+        failure,
+        query,
+        status,
+        generation,
+      ];
 }
 
 /// One per list screen, parameterised by entity [type] (FLUTTER_ARCHITECTURE
@@ -118,6 +134,7 @@ class RecordListCubit extends Cubit<RecordListState> {
         refs: page.refs,
         meta: page.meta,
         loading: false,
+        generation: state.generation + 1,
       ));
     } on Failure catch (f) {
       if (id != _request || isClosed) return;

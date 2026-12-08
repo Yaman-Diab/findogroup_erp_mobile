@@ -71,33 +71,37 @@ class RecordDetailCubit extends Cubit<RecordDetailState> {
     }
   }
 
-  Future<void> transition(int status) =>
+  /// The writes answer `true` when the server accepted them.
+  Future<bool> transition(int status) =>
       _write(() => _repository.transition(type, id, status));
 
-  Future<void> decide({required bool approve, String? note}) =>
+  Future<bool> decide({required bool approve, String? note}) =>
       _write(() => _repository.decide(type, id, approve: approve, note: note));
 
-  Future<void> addComment(String body) =>
+  Future<bool> addComment(String body) =>
       _write(() => _repository.addComment(type, id, body));
 
   void actionFailureShown() =>
       emit(state.copyWith(clearActionFailure: true));
 
-  Future<void> _write(Future<RecordDetail> Function() action) async {
-    if (state.busy) return;
+  Future<bool> _write(Future<RecordDetail> Function() action) async {
+    if (state.busy) return false;
     emit(state.copyWith(busy: true, clearActionFailure: true));
     try {
       final detail = await action();
-      if (isClosed) return;
+      if (isClosed) return false;
       emit(state.copyWith(detail: detail, busy: false));
+      return true;
     } on ConflictFailure catch (f) {
       // Someone saved first: show the message, then reload the latest copy.
-      if (isClosed) return;
+      if (isClosed) return false;
       emit(state.copyWith(busy: false, actionFailure: f));
       await load();
+      return false;
     } on Failure catch (f) {
-      if (isClosed) return;
+      if (isClosed) return false;
       emit(state.copyWith(busy: false, actionFailure: f));
+      return false;
     }
   }
 }

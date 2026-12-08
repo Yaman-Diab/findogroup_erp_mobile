@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/theme/stage_tones.dart';
 import '../../../core/widgets/filter_pill.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/state_views.dart';
 import 'record_card.dart';
 import 'record_list_cubit.dart';
@@ -142,68 +143,79 @@ class _RecordListViewState extends State<RecordListView> {
               if (state.loading && state.items.isEmpty) {
                 return const SkeletonCardList();
               }
-              if (state.failure != null && state.items.isEmpty) {
-                return ErrorState(
-                  message: state.failure!.message,
-                  retryLabel: 'common.retry'.tr(),
-                  onRetry: cubit.load,
-                );
-              }
-              if (state.items.isEmpty) {
-                return EmptyState(
-                  icon: Icons.inbox_outlined,
-                  title: state.query.isEmpty
-                      ? 'common.empty_title'.tr()
-                      : 'common.empty_search_title'.tr(),
-                  message: state.query.isEmpty
-                      ? 'common.empty_message'.tr()
-                      : 'common.empty_search_message'.tr(),
-                );
-              }
-              return RefreshIndicator(
-                onRefresh: cubit.refresh,
-                child: ListView.separated(
-                  controller: _scroll,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacing.page,
-                    AppSpacing.xs,
-                    AppSpacing.page,
-                    AppSpacing.xl,
-                  ),
-                  itemCount: state.items.length + (state.loadingMore ? 1 : 0),
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSpacing.cardGap),
-                  itemBuilder: (context, i) {
-                    if (i >= state.items.length) {
-                      return const Padding(
-                        padding: EdgeInsets.all(AppSpacing.md),
-                        child: Center(
-                          child: SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2.4),
-                          ),
-                        ),
-                      );
-                    }
-                    final record = state.items[i];
-                    return RecordCard(
-                      record: record,
-                      entity: widget.entity,
-                      refs: state.refs,
-                      formatter: formatter,
-                      lang: lang,
-                      onTap: () =>
-                          context.push('/r/${record.type}/${record.id}'),
-                    );
-                  },
-                ),
+              return FadeIn(
+                key: ValueKey(state.generation),
+                child: _results(context, state, formatter, lang),
               );
             },
           ),
         ),
       ],
+    );
+  }
+
+  Widget _results(
+    BuildContext context,
+    RecordListState state,
+    FieldValueFormatter formatter,
+    String lang,
+  ) {
+    final cubit = context.read<RecordListCubit>();
+    if (state.failure != null && state.items.isEmpty) {
+      return ErrorState(
+        message: state.failure!.message,
+        retryLabel: 'common.retry'.tr(),
+        onRetry: cubit.load,
+      );
+    }
+    if (state.items.isEmpty) {
+      return EmptyState(
+        icon: Icons.inbox_outlined,
+        title: state.query.isEmpty
+            ? 'common.empty_title'.tr()
+            : 'common.empty_search_title'.tr(),
+        message: state.query.isEmpty
+            ? 'common.empty_message'.tr()
+            : 'common.empty_search_message'.tr(),
+      );
+    }
+    return RefreshIndicator(
+      onRefresh: cubit.refresh,
+      child: ListView.separated(
+        controller: _scroll,
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.page,
+          AppSpacing.xs,
+          AppSpacing.page,
+          AppSpacing.xl,
+        ),
+        itemCount: state.items.length + (state.loadingMore ? 1 : 0),
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.cardGap),
+        itemBuilder: (context, i) {
+          if (i >= state.items.length) {
+            return const Padding(
+              padding: EdgeInsets.all(AppSpacing.md),
+              child: Center(
+                child: SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(strokeWidth: 2.4),
+                ),
+              ),
+            );
+          }
+          final record = state.items[i];
+          return RecordCard(
+            record: record,
+            entity: widget.entity,
+            refs: state.refs,
+            formatter: formatter,
+            lang: lang,
+            onTap: () => context.push('/r/${record.type}/${record.id}'),
+          );
+        },
+      ),
     );
   }
 }

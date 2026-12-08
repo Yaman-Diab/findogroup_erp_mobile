@@ -76,7 +76,9 @@ class MockRecordStore {
     _log(id, 'comment', authorName, const {});
   }
 
-  String _nextId(String prefix) => '$prefix${++_seq}'.padRight(26, '0');
+  // Padded before the number, so ids 1 and 10 stay different.
+  String _nextId(String prefix) =>
+      '$prefix${'${++_seq}'.padLeft(26 - prefix.length, '0')}';
 
   void _log(String id, String action, String actor, Map<String, Object?> ch) {
     _activity.putIfAbsent(id, () => []).insert(0, {

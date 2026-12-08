@@ -74,6 +74,8 @@
     "theme_light": "فاتح",
     "theme_dark": "داكن",
     "arabic": "العربية",
-    "english": "English"
+    "english": "English",
+    "reduce_motion": "تقليل الحركة",
+    "reduce_motion_hint": "إيقاف الحركات غير الضرورية داخل التطبيق."
   }
 }
