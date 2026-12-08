@@ -62,10 +62,9 @@ the bottom of the screenshot was cut off and is **unidentified** (probably Admin
   list/detail cubits (paging, filters, search debounce, bus refresh, approvals), sign-in cubit,
   and a widget flow (sign-in validation, RTL, modules → tickets → detail, dashboards "coming soon",
   creative approvals tabs, sign-out).
-- Baseline committed on `main` (user asked, 2026-12-08). **Push pending:** the GitHub repo
-  (`Yaman-Diab/findogroup_erp_mobile`) was **public** on 2026-12-08 while the ERP source repo is
-  private, and the commit bundles the ERP's `catalog.json` — waiting for the user to make the repo
-  private or confirm.
+- Baseline committed and pushed to `main` of `Yaman-Diab/findogroup_erp_mobile` (2026-12-08).
+  The repo is **public** and the push includes the ERP's `catalog.json` and the discovery docs; the
+  user was told and chose to push while public. Never add secrets or real data to this repo.
 
 ## Not done yet in Phase 1
 
