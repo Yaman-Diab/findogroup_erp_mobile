@@ -1,68 +1,129 @@
 # STATUS
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-08 (end of the module-screens session)_
 
 ## Current phase
 
-**Phase 0 — discovery and architecture analysis: COMPLETE. Waiting for the user's review and
-explicit approval.**
+**Phase 1 — Foundation: STARTED (partial).** The user approved starting on 2026-12-08. The
+architecture in `docs/flutter-migration/FLUTTER_ARCHITECTURE.md` is the working plan; v1 is
+proposed as Phases 1–2 for an internal pilot, Phase 3 after (needs backend items G1/G2).
 
-Until the user approves in their own words: no Flutter code, no package installs, no changes to
-the scaffold (`lib/`, `android/`, `ios/`, `pubspec.yaml`, …). Only `docs/`, `STATUS.md`,
-`CLAUDE.md` and `.claude/` may be written.
+Phase 0 (discovery, 14 documents in `docs/flutter-migration/`) is complete.
 
-## What was done in Phase 0
+## Direction (user decision, 2026-12-08): UI only, mock data, no API wiring for now
 
-- Read-only clone of the ERP (`github.com/Moelnabawy8/findo-erp`, `main`, commit `c788075`) into a
-  temp folder; catalog analysed by script; record engine, permissions, auth, attendance, routes,
-  hooks, migrations, tests and the React client inspected.
-- Live site probed without credentials: `GET /api/v1/app/config` (200), `/auth/token` route
-  exists, login page, security headers.
-- 14 documents written in `docs/flutter-migration/` (English).
+- Build screens against **mock data** behind the same repository interfaces the architecture
+  defines (`FLUTTER_ARCHITECTURE.md` §3–§5), so a Dio-backed implementation can replace the mock
+  later without touching Cubits or widgets.
+- Mock data must mirror the real shapes (catalog, list/detail envelopes, `abilities`, `refs`,
+  `{}` vs `[]`) from `docs/flutter-migration/DATA_MODELS.md` / `API_REFERENCE.md` — never invent
+  fields. Keep it in one place (`lib/core/mock/` or per-feature `data/mock/`), clearly labelled.
+- Do **not** call the live server and do not wire Dio yet. Test accounts are no longer a blocker
+  for UI work (they will be again when real wiring starts).
+- `Desktop\mobile-api.md` and `Desktop\openapi.json` are the **older copies** (they still say 8
+  task stages, leave via `transition {status:1}`, 10 MB uploads). The repo's versions and the code
+  win; `docs/flutter-migration/` already records the differences.
 
-## Documents (all written)
+## Scope decision (user, 2026-12-08): four modules first
 
-`PROJECT_OVERVIEW.md` (start here) · `MODULES_AND_FEATURES.md` · `CATALOG_ANALYSIS.md` ·
-`API_REFERENCE.md` · `AUTHENTICATION_AND_SECURITY.md` · `DATA_MODELS.md` ·
-`PERMISSIONS_AND_BUSINESS_RULES.md` · `DESIGN_SYSTEM.md` · `ASSETS_INVENTORY.md` ·
-`MOBILE_FEATURE_MAPPING.md` · `FLUTTER_ARCHITECTURE.md` · `MOBILE_API_REQUIREMENTS.md` ·
-`MIGRATION_ROADMAP.md` · `OPEN_QUESTIONS.md`
+From a screenshot of the web sidebar the user circled the modules to build first:
+**Engineering & IT (`engineering`), Service desk (`support`), Client accounts (`am`),
+Marketing (`marketing`)** — listed in `lib/core/config/mobile_scope.dart`. A fifth circled item at
+the bottom of the screenshot was cut off and is **unidentified** (probably Admin & settings) — it is
+**not** included until the user confirms. Every other catalog module stays hidden.
 
-## Key conclusions
+## Done so far (UI-only, mock data — all verified: `flutter analyze` clean, 57 tests pass)
 
-- 13 modules · 107 pages · 70 record types · 392 fields · 21 stage sets · 11 roles · 96 routes.
-- Mobile auth (bearer token per device), run-time catalog (`GET /catalog`), forced-update config
-  and push registration **already exist** in the backend → no backend change needed to start.
-- 69 of 107 pages are one generic records screen → build one schema-driven engine + a few bespoke
-  flows (home, approvals, notifications, attendance, leave, tasks, design/video requests).
-- Page classification: 14 full · 29 simplified · 39 generic · 18 desktop-only · 7 to discuss.
-- Proposed v1 = roadmap Phases 1–3 + release hardening.
+- **Foundation:** packages (`flutter_bloc`, `equatable`, `get_it`, `go_router`,
+  `easy_localization`, `dio` + `flutter_secure_storage` + `flutter_screenutil` declared but unused),
+  design tokens (`lib/core/theme/`), EasyLocalization ar/en, `get_it` root, formatters with Latin
+  digits (`lib/core/l10n/formatters.dart`).
+- **Catalog-driven engine** (`lib/core/catalog/`): the **real** `catalog.json` (backend commit
+  `b50fa1a`, 2026-12-06) is bundled at `assets/mock/catalog.json` and parsed into typed
+  `Catalog/ModuleDef/PageDef/EntityDef/FieldDef`. `CatalogRepository` (mock reads the asset) →
+  `CatalogCubit` → `CatalogGate` widget. Stage labels always come from `catalog.stages`.
+- **Generic records** (`lib/features/records/`): one `RecordsRepository` interface
+  (list/detail/transition/decide/addComment) + `MockRecordsRepository` that generates rows from the
+  real catalog in the wire shape and plays the server's role (abilities, catalog transitions,
+  approval decisions, messages in the active language). UI: `RecordListView` (search, stage pills,
+  paging, pull-to-refresh, skeleton/empty/error), `RecordCard`, `RecordDetailScreen` (header,
+  approve/reject sheet, "move to" from `abilities.transitions`, fields via `FieldValueFormatter`,
+  comments, activity), `CreativeApprovalsView` (design + video requests pending a decision).
+- **Page → screen resolver** (`features/modules/presentation/page_target.dart`): entity kinds → list;
+  `board:tasks` → tasks; `ads` → campaigns filtered by platform; `publish` → `publishing`;
+  `creativeApprovals` → two tabs; `dash` → "coming soon". Screens: `ModulesScreen` (home),
+  `ModuleScreen`, `PageScreen`.
+- **Auth & app frame:** mock `AuthRepository` (any valid email + password ≥ 6 chars signs in;
+  shorter → 422 on `email`; email containing `locked` → lock message; demo user is a PM), `SessionCubit`,
+  `SignInCubit`, `SignInScreen` (+ forgot-password sheet), `SplashScreen`, `AccountScreen` (profile,
+  language, theme, sign-out with confirm), go_router with a session guard (`/splash`, `/sign-in`,
+  `/modules`, `/m/:module`, `/m/:module/:page`, `/r/:type/:id`, `/account`).
+- **Tests (57):** tokens/theme, catalog parsing + page resolver, formatters, mock server rules,
+  list/detail cubits (paging, filters, search debounce, bus refresh, approvals), sign-in cubit,
+  and a widget flow (sign-in validation, RTL, modules → tickets → detail, dashboards "coming soon",
+  creative approvals tabs, sign-out).
+- Baseline committed on `main` (user asked, 2026-12-08). **Push pending:** the GitHub repo
+  (`Yaman-Diab/findogroup_erp_mobile`) was **public** on 2026-12-08 while the ERP source repo is
+  private, and the commit bundles the ERP's `catalog.json` — waiting for the user to make the repo
+  private or confirm.
+
+## Not done yet in Phase 1
+
+- **Fonts:** IBM Plex Sans Arabic is **not bundled** (`AppTextStyles.fontFamily` is declared but
+  no font files exist; the platform font is used). Needs a decision to download TTFs
+  (Regular/Medium/SemiBold/Bold, SIL OFL) — see Waiting on the user.
+- Golden tests (ar/en × light/dark) — not written; the screens were checked by widget tests only,
+  **not visually on a device/emulator** in this session.
+- Create / edit forms (catalog-driven field forms, `lock_version` PATCH), delete, attachments,
+  notifications, dashboards (`dash`), AM calendar view — deferred (read + approve + move + comment only).
+- Dio `ApiClient`, header + failure interceptors, `{}`/`[]` tolerance (can be done offline against
+  mocks).
+- Real wiring: start-up (`GET /app/config`), `POST /auth/token`, `GET /me`, `GET /catalog` + ETag,
+  real records calls — **blocked on test accounts**, and on the user lifting the UI-only rule.
+- Flavors (dev/staging/prod), final application id, app icon / splash.
 
 ## Waiting on the user (see `docs/flutter-migration/OPEN_QUESTIONS.md` §1)
 
-1. Approve the architecture (`FLUTTER_ARCHITECTURE.md`).
-2. Confirm v1 scope and first audience.
-3. Test accounts per role + staging environment (none provided so far).
-4. Final app id / bundle id, display name, brand assets (vector logo, app icon).
-5. Whether the ERP team can make small backend changes (leave balance, net pay, stale stage
-   thresholds, Firebase credentials for push).
+0. **Which module is the fifth circled item** at the bottom of the web sidebar screenshot (cut off).
+   Also: should create/edit forms be the next slice, or the dashboards?
 
-## Not done / limitations
+1. **Test accounts per role + staging** — nothing behind sign-in has ever been verified.
+2. **Permission to download the IBM Plex Sans Arabic font files** (and where: Google Fonts or the
+   IBM/plex GitHub release) — or keep the platform font for now.
+3. Final app id / bundle id (now `com.example.findogroup_erp_mobile`), display name, brand assets
+   (vector logo, app icon).
+4. Whether the ERP team can make small backend changes (leave balance G1, net pay G2, stale stage
+   thresholds D1/D2, Firebase credentials for push).
+5. Confirm v1 = Phases 1–2 (pilot) then 3, or 1–3 together.
 
-- Nothing behind sign-in was exercised on the live site (no test account).
+## Key conclusions (Phase 0)
+
+- 13 modules · 107 pages · 70 record types · 392 fields · 21 stage sets · 11 roles · 96 routes
+  (backend commit `c788075`, 2026-12-01 — **re-check the repo for newer commits before the
+  catalog work**).
+- **Catalog drift:** the backend is now at `b50fa1a` (2026-12-06): 72 entities / 22 stage sets (docs
+  say 70 / 21) and two new marketing pages (`publish` → `publishing`, `content` → `socialPosts`,
+  both readonly). The docs in `docs/flutter-migration/` still describe `c788075` — re-check them
+  before real wiring.
+- Mobile auth (bearer token per device), run-time catalog (`GET /catalog`), forced-update config
+  and push registration already exist in the backend → no backend change needed to start.
+- 69 of 107 pages are one generic records screen → one schema-driven engine + a few bespoke flows.
+- Page classification: 14 full · 29 simplified · 39 generic · 18 desktop-only · 7 to discuss.
+
+## Limitations
+
+- Nothing behind sign-in was exercised on the live site (no test account). The built-in browser
+  could not open the live site in the 2026-12-08 session (site approval not granted).
 - Backend tests were not run; the web client was not built.
 - Light theme not visually confirmed on the live site (only dark was rendered).
-
-## Next step after approval — Phase 1 (Foundation)
-
-Project setup and flavors → design tokens and core widgets → localisation (ar/en) → Dio client and
-failure mapping → start-up/forced update → sign-in and session → catalog → router shell.
-Details: `docs/flutter-migration/MIGRATION_ROADMAP.md`.
+- The scaffold was created by the user before Phase 0 (Flutter 3.41.6, Dart 3.11.4, all six
+  platform folders); it is still the original default identity.
 
 ## How to resume in a new session
 
 1. Read this file and `CLAUDE.md`.
-2. If source access is needed: `git clone --depth 1 https://github.com/Moelnabawy8/findo-erp.git`
-   into a temp folder (the earlier clone lived in a session scratch folder and may be gone).
-   Note the commit: the docs describe `c788075`; re-check anything that changed since.
-3. Do not start Phase 1 without the user's explicit approval.
+2. If backend source is needed: `git clone --depth 1 https://github.com/Moelnabawy8/findo-erp.git`
+   into a temp folder; the docs describe `c788075`.
+3. Next work item once the user answers: confirm the fifth module → create/edit forms (catalog
+   driven) → fonts → Dio client (mock-tested) → real sign-in / catalog when accounts exist.
+4. Run `flutter analyze` and `flutter test` before saying anything is done.

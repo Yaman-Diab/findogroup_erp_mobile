@@ -35,9 +35,13 @@ it says which phase we are in and what is allowed right now.
 
 - **Language:** documentation files in **English**; chat replies and end-of-task reports to the
   user in **Arabic**.
-- **Phase gate:** no Flutter implementation, package installs or changes to existing project files
-  until the user explicitly approves the architecture (see `STATUS.md`). Allowed without asking:
-  files under `docs/`, `STATUS.md`, `CLAUDE.md`, `.claude/`.
+- **Phase gate:** Phase 1 (Foundation) was approved on 2026-12-08; its scope and what still needs
+  the user's go-ahead (fonts download, app id change, Phase 2+, commits/pushes, anything needing a
+  signed-in session) are in `STATUS.md` and `.claude/rules/phase-gate.md`. Run `flutter analyze`
+  and `flutter test` before claiming work is done.
+- **UI-only for now (user decision 2026-12-08):** screens run on mock data that mirrors the real
+  API shapes, behind repository interfaces; no live API calls and no Dio wiring until the user
+  says so. See `STATUS.md` → Direction.
 - **Never modify the ERP** (Laravel/React/database/production data). Backend changes are proposed
   in `docs/flutter-migration/MOBILE_API_REQUIREMENTS.md` and need the backend owner's approval.
 - **Never invent an API contract.** If the docs here do not cover it, read the controller.
@@ -46,7 +50,7 @@ it says which phase we are in and what is allowed right now.
 - **No secrets** in code, docs, logs or chat. Never type real passwords into the live system.
 - Mark statements in docs as verified / inferred / recommendation / unresolved.
 
-## Intended stack (proposed, pending approval)
+## Stack (architecture approved 2026-12-08; details change only with the user's say-so)
 
 Flutter · flutter_bloc (Cubit) · Dio · repository pattern · thin clean architecture, feature-first ·
 get_it · go_router · EasyLocalization (ar/en, RTL/LTR) · flutter_secure_storage ·
