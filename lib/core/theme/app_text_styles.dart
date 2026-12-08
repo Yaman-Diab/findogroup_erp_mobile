@@ -4,11 +4,10 @@ import 'app_colors.dart';
 
 /// Typography roles (DESIGN_SYSTEM.md §5.7).
 ///
-/// The web uses IBM Plex Sans Arabic for both scripts. The font files are not
-/// bundled yet (pending the font-download decision); until then the platform
-/// font is used. Sizes are the declared type scale rounded to whole logical
-/// pixels. Negative letter-spacing is applied only to English — never to
-/// Arabic, where it breaks letter joining.
+/// The web uses IBM Plex Sans Arabic for both scripts; the same font is
+/// bundled here (weights 400/500/600/700). Sizes are the declared type scale
+/// rounded to whole logical pixels. Negative letter-spacing is applied only to
+/// English — never to Arabic, where it breaks letter joining.
 @immutable
 class AppTextStyles extends ThemeExtension<AppTextStyles> {
   const AppTextStyles({
@@ -26,7 +25,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     required this.badge,
   });
 
-  /// Font family name declared in `pubspec.yaml` once the fonts are bundled.
+  /// Font family name declared in `pubspec.yaml`.
   static const String fontFamily = 'IBMPlexSansArabic';
 
   final TextStyle display;

@@ -1,4 +1,6 @@
 import 'package:findogroup_erp_mobile/core/l10n/formatters.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -13,6 +15,23 @@ void main() {
     final text = AppFormatters.date(DateTime(2026, 12, 8), 'ar');
     expect(text, contains('2026'));
     expect(arabicIndic.hasMatch(text), isFalse, reason: text);
+  });
+
+  test('Arabic dates stay Latin after Flutter loads its localizations',
+      () async {
+    // Flutter's own `ar` date symbols default to Arabic-Indic digits, and the
+    // running app loads them.
+    await GlobalMaterialLocalizations.delegate.load(const Locale('ar'));
+    final day = DateTime(2026, 12, 8);
+    // intl keeps the last locale's symbols cached; switch away so `ar` is
+    // looked up again, as on a fresh start.
+    AppFormatters.date(day, 'en');
+    for (final text in [
+      AppFormatters.date(day, 'ar'),
+      AppFormatters.weekdayDate(day, 'ar'),
+    ]) {
+      expect(arabicIndic.hasMatch(text), isFalse, reason: text);
+    }
   });
 
   test('English dates', () {

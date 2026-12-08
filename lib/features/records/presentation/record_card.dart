@@ -64,15 +64,17 @@ class RecordCard extends StatelessWidget {
                   style: text.micro,
                 ),
               ),
-              const Spacer(),
-              Flexible(
-                child: StatusChip(
-                  label: formatter.catalog.stageLabel(
-                    entity.statusSet,
-                    record.status,
-                    lang,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: StatusChip(
+                    label: formatter.catalog.stageLabel(
+                      entity.statusSet,
+                      record.status,
+                      lang,
+                    ),
+                    tone: StageTones.of(entity.statusSet, record.status),
                   ),
-                  tone: StageTones.of(entity.statusSet, record.status),
                 ),
               ),
             ],

@@ -4,18 +4,22 @@ import 'package:intl/intl.dart';
 /// (DESIGN_SYSTEM.md §5.5): **Latin digits in Arabic too**, Gregorian dates.
 ///
 /// Call `initializeDateFormatting()` once at start-up (done in `main` and in
-/// tests). Intl's plain `ar` locale uses Latin digits; `ar_EG` would produce
-/// Arabic-Indic digits and must not be used.
+/// tests).
 abstract final class AppFormatters {
   static String _intlLocale(String lang) => lang == 'ar' ? 'ar' : 'en_GB';
 
   /// "23 Nov 2026" / "23 نوفمبر 2026".
-  static String date(DateTime d, String lang) =>
-      DateFormat('d MMM y', _intlLocale(lang)).format(d);
+  static String date(DateTime d, String lang) => _format('d MMM y', d, lang);
 
   /// "Monday 23 Nov" / "الاثنين 23 نوفمبر".
   static String weekdayDate(DateTime d, String lang) =>
-      DateFormat('EEEE d MMMM', _intlLocale(lang)).format(d);
+      _format('EEEE d MMMM', d, lang);
+
+  // Flutter's localizations replace intl's `ar` symbols with ones that default
+  // to Arabic-Indic digits, so Latin digits are requested explicitly.
+  static String _format(String pattern, DateTime d, String lang) =>
+      (DateFormat(pattern, _intlLocale(lang))..useNativeDigits = false)
+          .format(d);
 
   /// Whole numbers and counts (no grouping surprises, Latin digits).
   static String number(num n) => NumberFormat.decimalPattern('en').format(n);

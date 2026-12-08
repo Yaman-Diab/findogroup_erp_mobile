@@ -66,11 +66,17 @@ the bottom of the screenshot was cut off and is **unidentified** (probably Admin
   The repo is **public** and the push includes the ERP's `catalog.json` and the discovery docs; the
   user was told and chose to push while public. Never add secrets or real data to this repo.
 
+## Added after the baseline push (2026-12-08)
+
+- **Font bundled:** IBM Plex Sans Arabic 400/500/600/700 + `OFL.txt` in `assets/fonts/`, from
+  `github.com/google/fonts` (`ofl/ibmplexsansarabic`), user-approved.
+- Fixed two defects found by rendering screens to images: dates showed Arabic-Indic digits in the
+  running app (Flutter's localizations override intl's `ar` symbols); the status pill floated mid-card.
+- 60 tests pass, `flutter analyze` clean. Screens were seen as test renders (Arabic, light theme
+  only) — still **not run on a device/emulator**; dark theme and English not looked at.
+
 ## Not done yet in Phase 1
 
-- **Fonts:** IBM Plex Sans Arabic is **not bundled** (`AppTextStyles.fontFamily` is declared but
-  no font files exist; the platform font is used). Needs a decision to download TTFs
-  (Regular/Medium/SemiBold/Bold, SIL OFL) — see Waiting on the user.
 - Golden tests (ar/en × light/dark) — not written; the screens were checked by widget tests only,
   **not visually on a device/emulator** in this session.
 - Create / edit forms (catalog-driven field forms, `lock_version` PATCH), delete, attachments,
@@ -87,13 +93,11 @@ the bottom of the screenshot was cut off and is **unidentified** (probably Admin
    Also: should create/edit forms be the next slice, or the dashboards?
 
 1. **Test accounts per role + staging** — nothing behind sign-in has ever been verified.
-2. **Permission to download the IBM Plex Sans Arabic font files** (and where: Google Fonts or the
-   IBM/plex GitHub release) — or keep the platform font for now.
-3. Final app id / bundle id (now `com.example.findogroup_erp_mobile`), display name, brand assets
+2. Final app id / bundle id (now `com.example.findogroup_erp_mobile`), display name, brand assets
    (vector logo, app icon).
-4. Whether the ERP team can make small backend changes (leave balance G1, net pay G2, stale stage
+3. Whether the ERP team can make small backend changes (leave balance G1, net pay G2, stale stage
    thresholds D1/D2, Firebase credentials for push).
-5. Confirm v1 = Phases 1–2 (pilot) then 3, or 1–3 together.
+4. Confirm v1 = Phases 1–2 (pilot) then 3, or 1–3 together.
 
 ## Key conclusions (Phase 0)
 
@@ -124,5 +128,5 @@ the bottom of the screenshot was cut off and is **unidentified** (probably Admin
 2. If backend source is needed: `git clone --depth 1 https://github.com/Moelnabawy8/findo-erp.git`
    into a temp folder; the docs describe `c788075`.
 3. Next work item once the user answers: confirm the fifth module → create/edit forms (catalog
-   driven) → fonts → Dio client (mock-tested) → real sign-in / catalog when accounts exist.
+   driven) → Dio client (mock-tested) → real sign-in / catalog when accounts exist.
 4. Run `flutter analyze` and `flutter test` before saying anything is done.

@@ -154,15 +154,17 @@ class _Header extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 child: Text(record.code, style: context.text.micro),
               ),
-              const Spacer(),
-              Flexible(
-                child: StatusChip(
-                  label: catalog.stageLabel(
-                    entity.statusSet,
-                    record.status,
-                    lang,
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: StatusChip(
+                    label: catalog.stageLabel(
+                      entity.statusSet,
+                      record.status,
+                      lang,
+                    ),
+                    tone: StageTones.of(entity.statusSet, record.status),
                   ),
-                  tone: StageTones.of(entity.statusSet, record.status),
                 ),
               ),
             ],

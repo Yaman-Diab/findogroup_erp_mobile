@@ -131,6 +131,23 @@ void main() {
     expect(find.text('Details'), findsWidgets);
   });
 
+  testWidgets('record dates use Latin digits in Arabic', (tester) async {
+    await boot(tester, locale: 'ar');
+    await tester.enterText(find.byType(TextField).at(0), 'ziad@example.com');
+    await tester.enterText(find.byType(TextField).at(1), 'secret1');
+    await tester.tap(find.byType(AppButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.support_agent_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.confirmation_number_outlined));
+    await tester.pumpAndSettle();
+    await tester.tapAt(tester.getCenter(find.textContaining('TKT-').first));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('2026'), findsWidgets);
+    expect(find.textContaining(RegExp('[٠-٩]')), findsNothing);
+  });
+
   testWidgets('dashboards say "coming soon"', (tester) async {
     await boot(tester);
     await signIn(tester);
