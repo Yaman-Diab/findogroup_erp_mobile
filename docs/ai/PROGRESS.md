@@ -9,7 +9,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 |---|---|---|---|---|---|
 | T01 | Project setup & core | - | ✅ | docs/ai/prompts/T01_setup_core.md |  |
 | T02 | Design tokens & theme | T01 | ✅ | docs/ai/prompts/T02_tokens_theme.md |  |
-| T03 | Core widgets & gallery | T02 | 🔄 | docs/ai/prompts/T03_core_widgets.md | resume at step 4 |
+| T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ⬜ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ⬜ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
@@ -42,9 +42,9 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T02: AppTheme.light() themes Material controls and mobile transitions. AppGradients.pageBackground and AppBackground keep the physical page washes.
-AppShadows.insetHighlight can be placed in a clipped Stack. ThemeContext provides context.spacing.scaled(value).
-Raw colors are checked across lib by test/architecture/color_literals_test.dart.
+After T03: use core/design_system/widgets for fields, buttons, avatars, progress, status, sheets and dialogs.
+GalleryPage lives at core/design_system/gallery/gallery_page.dart.
+pumpApp and pumpLayoutMatrix live in test/helpers/pump_layout_matrix.dart. Use verify to drive scrolling and overlays with bounded pumps.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -75,4 +75,13 @@ Files: 2 tests created; key paths: lib/core/design_system/tokens, lib/core/desig
 Tests: 3 added; total passing: 20; check: PASS.
 Assumptions: none.
 Deviations from the prompt: reused the existing shell background.
+Known issues: none.
+
+### T03 — Core widgets & gallery 🔄 (2026-12-09)
+Result: ✅
+Built: interactive core controls, accessible overlays, gallery and bilingual layout harness.
+Files: key paths lib/core/design_system/widgets, lib/core/design_system/gallery, test/helpers/pump_layout_matrix.dart, test/core/design_widgets_test.dart.
+Tests: gallery layout and overlays across 8 combinations; all badge tones. Total passing: 22. Check: PASS.
+Assumptions: none.
+Deviations from the prompt: preserved the existing debug route while relocating the gallery to core.
 Known issues: none.
