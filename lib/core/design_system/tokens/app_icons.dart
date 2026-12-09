@@ -10,6 +10,12 @@ abstract final class AppIcons {
   static const collapse = Icons.keyboard_arrow_up_rounded;
   static const empty = Icons.inbox_rounded;
   static const error = Icons.error_outline_rounded;
+  static const delete = Icons.delete_outline_rounded;
+  static const file = Icons.description_outlined;
+  static const image = Icons.image_outlined;
+  static const table = Icons.table_chart_outlined;
+  static const calendar = Icons.calendar_today_rounded;
+  static const time = Icons.schedule_rounded;
   static const more = Icons.more_horiz_rounded;
   static const sort = Icons.sort_rounded;
   static const search = Icons.search_rounded;
