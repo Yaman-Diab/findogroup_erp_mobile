@@ -3,6 +3,7 @@ import 'package:findo_erp/core/design_system/tokens/app_radius.dart';
 import 'package:findo_erp/core/design_system/tokens/app_shadows.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/tokens/app_text_styles.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
 abstract final class AppTheme {
@@ -26,7 +27,7 @@ abstract final class AppTheme {
         primary: colors.heading,
         onPrimary: AppColors.navyInk,
         secondary: colors.accent,
-        onSecondary: AppColors.ptBlack,
+        onSecondary: AppColors.onAccent,
         surface: AppColors.surface,
         onSurface: colors.ink,
         onSurfaceVariant: colors.muted,
@@ -47,6 +48,8 @@ abstract final class AppTheme {
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
+        filled: true,
+        fillColor: AppColors.glass,
         hintStyle: texts.bodyMedium!.copyWith(color: colors.muted),
         border: outline,
         enabledBorder: outline,
@@ -79,6 +82,60 @@ abstract final class AppTheme {
           disabledBackgroundColor: AppColors.surface3,
           disabledForegroundColor: colors.muted,
         ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          shape: buttonShape,
+          foregroundColor: AppColors.navyInk,
+          backgroundColor: colors.heading,
+          textStyle: texts.labelLarge,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: buttonShape,
+          side: const BorderSide(color: AppColors.lineStrong),
+          foregroundColor: colors.heading,
+          textStyle: texts.labelLarge,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          shape: buttonShape,
+          foregroundColor: colors.heading,
+          textStyle: texts.labelLarge,
+        ),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.sheet,
+        surfaceTintColor: AppColors.transparent,
+        barrierColor: AppColors.backdrop,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.card),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.line,
+        thickness: AppSpacing.highlightWidth,
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.chip,
+        selectedColor: AppColors.emberSoft,
+        disabledColor: AppColors.surface3,
+        side: rim,
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.pill),
+        labelStyle: texts.labelMedium,
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: colors.heading,
+          borderRadius: AppRadius.base,
+        ),
+        textStyle: texts.bodySmall!.copyWith(color: AppColors.navyInk),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
       ),
       cardTheme: const CardThemeData(
         color: AppColors.glass,
