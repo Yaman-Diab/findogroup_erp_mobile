@@ -14,6 +14,7 @@ import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_components_gallery.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_detail_page.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_list_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ GoRouter createAppRouter({
   required Clock clock,
   required RecordsRepository recordsRepository,
   required RecordListFactory createRecordListCubit,
+  required RecordDetailFactory createRecordDetailCubit,
 }) {
   return GoRouter(
     routes: [
@@ -71,6 +73,9 @@ GoRouter createAppRouter({
               value: createRecordListCubit,
             ),
             RepositoryProvider<Clock>.value(value: clock),
+            RepositoryProvider<RecordDetailFactory>.value(
+              value: createRecordDetailCubit,
+            ),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -94,6 +99,14 @@ GoRouter createAppRouter({
                 RecordListPage(entityKey: state.pathParameters['entity']!),
           ),
 
+          GoRoute(
+            name: 'record-detail',
+            path: '/r/:entity/:id',
+            builder: (context, state) => RecordDetailPage(
+              entityKey: state.pathParameters['entity']!,
+              id: state.pathParameters['id']!,
+            ),
+          ),
           for (final module in moduleRegistry)
             for (final item in module.items)
               GoRoute(

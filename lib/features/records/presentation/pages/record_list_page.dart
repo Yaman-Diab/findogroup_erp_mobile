@@ -8,9 +8,11 @@ import 'package:findo_erp/features/records/domain/entity_registry.dart';
 import 'package:findo_erp/features/records/domain/record_dto.dart';
 import 'package:findo_erp/features/records/domain/record_query.dart';
 import 'package:findo_erp/features/records/presentation/cubit/record_list_cubit.dart';
+import 'package:findo_erp/features/records/presentation/record_paths.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_list_view.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 typedef RecordListFactory = RecordListCubit Function(EntityConfig, RecordQuery);
 
@@ -47,7 +49,11 @@ class RecordListPage extends StatelessWidget {
       child: RecordListView(
         config: config,
         today: context.read<Clock>().now(),
-        onRecord: onRecord,
+        onRecord:
+            onRecord ??
+            (record) => unawaited(
+              context.push<void>(recordDetailPath(entityKey, record.id)),
+            ),
         onCreate: onCreate,
       ),
     );

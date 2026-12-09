@@ -20,6 +20,7 @@ final class AppSpacing {
   static const skeletonRow = 64.0;
   static const paginationThreshold = 160.0;
   static const segmentWidth = 104.0;
+  static const recordFactMinWidth = 132.0;
   static const boardGalleryHeight = 340.0;
   static const boardViewportFraction = 0.82;
   static const boardFeedbackWidth = 220.0;

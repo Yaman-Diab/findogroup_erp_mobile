@@ -182,7 +182,8 @@
     "record_related": "السجلات المرتبطة",
     "record_components": "مكوّنات السجلات",
     "record_sample_title": "تحديث بوابة العملاء",
-    "record_sample_warning": "موعد التسليم بانتظار التأكيد"
+    "record_sample_warning": "موعد التسليم بانتظار التأكيد",
+    "record_attachments": "المرفقات"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",

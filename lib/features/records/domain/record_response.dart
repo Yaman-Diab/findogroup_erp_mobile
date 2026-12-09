@@ -117,7 +117,7 @@ final class RecordDetail {
   final RecordRefs refs;
   final Abilities abilities;
   final List<RelatedRecords> related;
-  final List<RecordComment> comments;
+  final List<RecordComment>? comments;
   final List<RecordActivity> activity;
   final List<String> warnings;
 }

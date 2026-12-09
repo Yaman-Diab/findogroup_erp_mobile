@@ -228,7 +228,7 @@ void main() {
       );
       expect(comment.body, 'Accepted scope');
       expect(
-        _value(await repository.get('deals', fresh.id)).comments.single.body,
+        _value(await repository.get('deals', fresh.id)).comments!.single.body,
         comment.body,
       );
       expect(

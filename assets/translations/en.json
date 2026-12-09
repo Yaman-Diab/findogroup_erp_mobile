@@ -182,7 +182,8 @@
     "record_related": "Related records",
     "record_components": "Record components",
     "record_sample_title": "Customer portal update",
-    "record_sample_warning": "The delivery date is awaiting confirmation"
+    "record_sample_warning": "The delivery date is awaiting confirmation",
+    "record_attachments": "Attachments"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",
