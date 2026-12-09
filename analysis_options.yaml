@@ -16,3 +16,5 @@ linter:
     avoid_relative_lib_imports: true
     directives_ordering: true
     prefer_single_quotes: true
+    avoid_print: true
+    unawaited_futures: true
