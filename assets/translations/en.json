@@ -146,7 +146,13 @@
       "many": "Overdue by {} days",
       "other": "Overdue by {} days"
     },
-    "record_move": "Move to stage"
+    "record_move": "Move to stage",
+    "record_decision": "Approval decision",
+    "record_approve": "Approve",
+    "record_reject": "Reject",
+    "record_note_limit": "Optional note up to {} characters",
+    "record_note_invalid": "Enter a note of {} characters or fewer",
+    "record_submit_decision": "Submit decision"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",

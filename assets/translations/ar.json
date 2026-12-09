@@ -146,7 +146,13 @@
       "many": "متأخر {} يومًا",
       "other": "متأخر {} يوم"
     },
-    "record_move": "نقل إلى مرحلة"
+    "record_move": "نقل إلى مرحلة",
+    "record_decision": "قرار الموافقة",
+    "record_approve": "موافقة",
+    "record_reject": "رفض",
+    "record_note_limit": "ملاحظة اختيارية حتى {} حرف",
+    "record_note_invalid": "يجب أن تكون الملاحظة {} حرف أو أقل",
+    "record_submit_decision": "إرسال القرار"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
