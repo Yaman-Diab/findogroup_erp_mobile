@@ -15,5 +15,6 @@ abstract final class AppIcons {
   static const language = Icons.language_rounded;
   static const check = Icons.check_circle_outline_rounded;
   static const add = Icons.add_rounded;
+  static const person = Icons.person_outline_rounded;
   static const mail = Icons.mail_outline_rounded;
 }

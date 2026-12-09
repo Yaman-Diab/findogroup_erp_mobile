@@ -16,6 +16,9 @@ final class AppSpacing {
   static const borderWidth = 0.8;
   static const highlightWidth = 1.0;
   static const touchTarget = 48.0;
+  static const progressStroke = 2.0;
+  static const skeletonRow = 64.0;
+  static const segmentWidth = 104.0;
 
   double scaled(double value) => value.w;
 }
