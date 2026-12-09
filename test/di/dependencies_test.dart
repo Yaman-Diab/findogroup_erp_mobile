@@ -1,5 +1,6 @@
 import 'package:findo_erp/app/di.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
 import 'package:findo_erp/core/data/example_fake_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +26,9 @@ void main() {
     expect(config, same(locator<AppConfig>()));
     expect(config.isMock, isTrue);
     expect(config.currencyCode, 'EGP');
+    expect(config.defaultLocale, 'ar');
+    expect(locator<Clock>(), isA<FixedClock>());
+    expect(locator<Clock>(), same(locator<Clock>()));
     expect(example, same(locator<ExampleFakeDataSource>()));
     expect(await example.load(), {'schema_version': 1});
     expect(router, same(locator<GoRouter>()));
