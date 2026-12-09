@@ -9,8 +9,11 @@ import 'package:findo_erp/features/records/data/fake_records_repository.dart';
 import 'package:findo_erp/features/records/data/mock_behavior.dart';
 import 'package:findo_erp/features/records/data/record_asset_source.dart';
 import 'package:findo_erp/features/records/domain/default_entity_registry.dart';
+import 'package:findo_erp/features/records/domain/entity_config.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/domain/record_query.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
+import 'package:findo_erp/features/records/presentation/cubit/record_list_cubit.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -43,6 +46,10 @@ void registerShellDependencies(GetIt locator) {
       createSidebarCubit: () => locator<SidebarCubit>(),
       createNavBadgesCubit: () => locator<NavBadgesCubit>(),
       version: locator<AppConfig>().version,
+      createRecordListCubit: (config, query) =>
+          locator<RecordListCubit>(param1: config, param2: query),
+      entities: locator<EntityRegistry>(),
+      clock: locator<Clock>(),
     ),
     dispose: (router) => router.dispose(),
   );
@@ -53,6 +60,10 @@ void registerRecords(GetIt locator) {
   locator.registerLazySingleton<MockBehavior>(MockBehavior.new);
   locator.registerLazySingleton<RecordAssetSource>(
     () => RecordAssetSource(rootBundle),
+  );
+  locator.registerFactoryParam<RecordListCubit, EntityConfig, RecordQuery>(
+    (config, query) =>
+        RecordListCubit(config, locator<RecordsRepository>(), query),
   );
   locator.registerLazySingleton<RecordsRepository>(
     () => FakeRecordsRepository(

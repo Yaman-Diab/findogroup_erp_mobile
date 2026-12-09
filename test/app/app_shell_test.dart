@@ -15,6 +15,8 @@ import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
+import 'package:findo_erp/features/records/data/mock_behavior.dart';
+import 'package:findo_erp/features/records/presentation/widgets/record_list_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -173,32 +175,37 @@ void main() {
     },
   );
 
-  testWidgets('every registered entry renders its own header and placeholder', (
-    tester,
-  ) async {
-    const locale = AppLocalization.english;
-    final router = await _mountApp(tester, locale: locale);
+  testWidgets(
+    'every registered entry renders its own header and configured screen',
+    (tester) async {
+      const locale = AppLocalization.english;
+      final router = await _mountApp(tester, locale: locale);
 
-    for (final item in moduleRegistry.expand((module) => module.items)) {
-      router.go(item.path);
+      for (final item in moduleRegistry.expand((module) => module.items)) {
+        router.go(item.path);
+        await tester.pumpAndSettle();
+        if (item.screenBuilder == null) {
+          expect(
+            tester.widget<PlaceholderPage>(find.byType(PlaceholderPage)).item,
+            item,
+          );
+        } else {
+          expect(find.byType(RecordListView), findsOneWidget);
+        }
+        expect(
+          tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+          _nav(locale, item.labelKey),
+        );
+      }
+
+      router.go('/unknown');
       await tester.pumpAndSettle();
-      expect(
-        tester.widget<PlaceholderPage>(find.byType(PlaceholderPage)).item,
-        item,
-      );
-      expect(
-        tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
-        _nav(locale, item.labelKey),
-      );
-    }
-
-    router.go('/unknown');
-    await tester.pumpAndSettle();
-    expect(find.byType(ErrorState), findsOneWidget);
-    await tester.tap(find.text(_common(locale, 'go_home')));
-    await tester.pumpAndSettle();
-    expect(router.routeInformationProvider.value.uri.path, firstModulePath);
-  });
+      expect(find.byType(ErrorState), findsOneWidget);
+      await tester.tap(find.text(_common(locale, 'go_home')));
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, firstModulePath);
+    },
+  );
 
   testWidgets('the debug gallery has its own scaffold outside the shell', (
     tester,
@@ -304,6 +311,7 @@ Future<GoRouter> _mountApp(
 
   final locator = GetIt.asNewInstance();
   setupCoreDependencies(locator: locator);
+  locator<MockBehavior>().latency = Duration.zero;
   final router = locator<GoRouter>();
   const assetsChannel = 'flutter/assets';
   final messenger = tester.binding.defaultBinaryMessenger;
@@ -312,6 +320,10 @@ Future<GoRouter> _mountApp(
       'assets/translations/${locale.languageCode}.json': ByteData.sublistView(
         File('assets/translations/${locale.languageCode}.json')
             .readAsBytesSync(),
+      ),
+    for (final entity in ['leads', 'employees', 'campaigns'])
+      'assets/mock/$entity.json': ByteData.sublistView(
+        File('assets/mock/$entity.json').readAsBytesSync(),
       ),
   };
   messenger.setMockMessageHandler(assetsChannel, (message) {

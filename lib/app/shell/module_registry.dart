@@ -1,5 +1,6 @@
 import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_list_page.dart';
 import 'package:flutter/widgets.dart';
 
 final class ModuleDef {
@@ -88,6 +89,7 @@ const moduleRegistry = [
         key: 'leads',
         path: '/sales/leads',
         labelKey: 'nav.sales.leads',
+        screenBuilder: _leadsScreen,
       ),
       ModuleItemDef(
         key: 'contacts_companies',
@@ -246,3 +248,6 @@ String get firstModulePath => moduleRegistry.first.items.first.path;
 ) {
   return moduleItemsByPath[Uri.tryParse(location)?.path];
 }
+
+Widget _leadsScreen(BuildContext context) =>
+    const RecordListPage(entityKey: 'leads');

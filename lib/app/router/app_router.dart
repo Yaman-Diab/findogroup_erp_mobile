@@ -4,12 +4,15 @@ import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
 import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
 import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
+import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_list_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +22,9 @@ GoRouter createAppRouter({
   required SidebarCubit Function() createSidebarCubit,
   required NavBadgesCubit Function() createNavBadgesCubit,
   required String version,
+  required EntityRegistry entities,
+  required Clock clock,
+  required RecordListFactory createRecordListCubit,
 }) {
   return GoRouter(
     routes: [
@@ -48,14 +54,36 @@ GoRouter createAppRouter({
           ),
         ),
       ShellRoute(
-        builder: (context, state, child) => MultiBlocProvider(
+        builder: (context, state, child) => MultiRepositoryProvider(
           providers: [
-            BlocProvider(create: (_) => createSidebarCubit()),
-            BlocProvider(create: (_) => createNavBadgesCubit()),
+            RepositoryProvider<EntityRegistry>.value(value: entities),
+            RepositoryProvider<RecordListFactory>.value(
+              value: createRecordListCubit,
+            ),
+            RepositoryProvider<Clock>.value(value: clock),
           ],
-          child: AppShell(path: state.uri.path, version: version, child: child),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => createSidebarCubit()),
+              BlocProvider(create: (_) => createNavBadgesCubit()),
+            ],
+            child: AppShell(
+              path: state.uri.path,
+              version: version,
+              titleKey:
+                  entities[state.pathParameters['entity'] ?? '']?.labelKey,
+              child: child,
+            ),
+          ),
         ),
         routes: [
+          GoRoute(
+            name: 'record-list',
+            path: '/r/:entity',
+            builder: (context, state) =>
+                RecordListPage(entityKey: state.pathParameters['entity']!),
+          ),
+
           for (final module in moduleRegistry)
             for (final item in module.items)
               GoRoute(

@@ -14,7 +14,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ✅ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
-| T08 | Generic record list | T03, T06, T07 | 🔄 | docs/ai/prompts/T08_generic_list.md | resume at step 4 |
+| T08 | Generic record list | T03, T06, T07 | 🔄 | docs/ai/prompts/T08_generic_list.md | resume at step 5 |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
 | T10 | Generic record detail | T08, T09 | ⬜ | docs/ai/prompts/T10_generic_detail.md |  |
 | T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
@@ -61,6 +61,7 @@ Mock personnel IDs match MockSession by design.
 - T06: List page size is locally capped at 100 and picker options at 50. Comments are separate from record versions.
 - T07: Generated businesses, employees, amounts, dates, notes and attachment links are fictional. Attachment and file links use example.invalid.
 - T08: Numeric and date formats use Latin digits and date fields use DD/MM/YYYY unless a due field uses relative wording.
+- T08: List actions accept detail and create callbacks, which will be supplied by T10 and T11 when those routes exist.
 <!-- ASSUMPTIONS:END -->
 
 ## Reports (appended by `progress.py report`, one per task)

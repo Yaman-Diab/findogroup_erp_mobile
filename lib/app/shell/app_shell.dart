@@ -20,11 +20,13 @@ class AppShell extends StatefulWidget {
     required this.path,
     required this.version,
     required this.child,
+    this.titleKey,
   });
 
   final String path;
   final String version;
   final Widget child;
+  final String? titleKey;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -52,7 +54,9 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final titleKey =
-        currentModuleAndItem(widget.path)?.item.labelKey ?? 'common.app_name';
+        widget.titleKey ??
+        currentModuleAndItem(widget.path)?.item.labelKey ??
+        'common.app_name';
     return Scaffold(
       backgroundColor: AppColors.transparent,
       drawer: Builder(
