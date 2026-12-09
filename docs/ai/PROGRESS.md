@@ -13,7 +13,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ✅ | docs/ai/prompts/T06_record_engine.md |  |
-| T07 | Mock data generator | T06 | 🔄 | docs/ai/prompts/T07_mock_data.md | resume at step 5 |
+| T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
 | T10 | Generic record detail | T08, T09 | ⬜ | docs/ai/prompts/T10_generic_detail.md |  |
@@ -42,10 +42,9 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T06: resolve RecordsRepository and EntityRegistry through DI. Entities and field and stage labels are in lib/features/records/domain/configs and the locale catalogs.
-RecordAssetSource expects assets/mock/<entity>.json as {data: [...]}. MockBehavior.role, offline, failNext and latency can be switched at runtime.
-MockSession constants pmId, salesManagerId and developerId must be used for the canonical employee fixtures in T07.
-Writes persist in memory, while version checks use RecordDto.lockVersion.
+After T07: all 26 entity assets and session.json exist in assets/mock. Run python tools/gen_mock.py and tools/validate_mock.py to regenerate and check.
+RecordAssetSource reads the generated data directly. The bundled assets smoke test queries every entity through RecordsRepository.
+Mock personnel IDs match MockSession by design.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -118,3 +117,12 @@ Tests: 9 added; filtering, search, paging, refs, roles, actions, conflicts and f
 Assumptions: local role matrix and related mappings, date field conventions and page limits.
 Deviations from the prompt: role types are defined alongside the repository as a compilation dependency.
 Known issues: app-wide record assets are generated in T07.
+
+### T07 — Mock data generator 🔄 (2026-12-09)
+Result: ✅
+Built: seeded generators, realistic related data, three mock personas, schema validator and bundled asset smoke test.
+Files: 27 mock JSON files, tools/gen_mock.py, tools/validate_mock.py, test/features/mock_assets_test.dart.
+Tests: MOCK OK, stable hashes across two runs, repository smoke test. Total passing: 39. Check: PASS.
+Assumptions: fictional records and reserved example.invalid placeholder links.
+Deviations from the prompt: none.
+Known issues: none.
