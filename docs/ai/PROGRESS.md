@@ -15,7 +15,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ✅ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ✅ | docs/ai/prompts/T08_generic_list.md |  |
-| T09 | Shared components: board, sheets, pickers | T03, T06 | 🔄 | docs/ai/prompts/T09_shared_components.md | resume at step 5 |
+| T09 | Shared components: board, sheets, pickers | T03, T06 | ✅ | docs/ai/prompts/T09_shared_components.md |  |
 | T10 | Generic record detail | T08, T09 | ⬜ | docs/ai/prompts/T10_generic_detail.md |  |
 | T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
 | T12 | Workspace: My dashboard + counts | T05, T10 | ⬜ | docs/ai/prompts/T12_ws_dashboard.md |  |
@@ -42,9 +42,9 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T08: RecordListPage takes entityKey, optional RecordQuery and action callbacks. It resolves an EntityConfig from EntityRegistry and loads through the injected RecordListFactory.
-RecordListView is embeddable with a RecordListCubit provider. RecordCard and RecordFieldValue share metadata-driven formatting.
-The shell exposes /r/:entity and the Leads navigation entry uses this list. AppFormat handles EGP, Latin digits and relative due dates.
+After T09: PipelineBoard needs EntityConfig, RecordsRepository, records and per-record Abilities. It uses transition with lockVersion and reloads abilities after moves.
+StageTransitionSheet.show and DecisionSheet.show return selected values. Shared field and detail widgets are in records/presentation/widgets, with RecordAttachment and LineItem models in records/domain.
+RecordComponentsGallery is injected by the app debug route without coupling core to features.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -138,3 +138,12 @@ Tests: 12 added across formats, list logic, UI states, layout matrix and routing
 Assumptions: Latin digits and DD/MM/YYYY. Detail and form callbacks are wired when those routes are introduced.
 Deviations from the prompt: none.
 Known issues: record detail and create routes are planned in T10 and T11.
+
+### T09 — Shared components: board, sheets, pickers 🔄 (2026-12-09)
+Result: ✅
+Built: repository-backed board, allowed transitions, approval sheets, relation and mock attachment pickers, typed inputs, comment and history sections, gallery previews.
+Files: key paths lib/features/records/presentation/widgets, lib/features/records/presentation/pages/record_components_gallery.dart, test/features/record_components_test.dart.
+Tests: 6 added for bilingual layouts, drag and menu moves, decisions and picker behavior. Total passing: 57. Check: PASS.
+Assumptions: three illustrative attachments and adjacent drag targets with a menu for every permitted move.
+Deviations from the prompt: none.
+Known issues: none.
