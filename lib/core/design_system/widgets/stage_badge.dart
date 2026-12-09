@@ -2,9 +2,10 @@ import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/tokens/app_radius.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
+import 'package:findo_erp/core/design_system/tokens/stage_tone.dart';
 import 'package:flutter/material.dart';
 
-enum StageTone { neutral, ok, warn, bad, violet, ember }
+export 'package:findo_erp/core/design_system/tokens/stage_tone.dart';
 
 class StageBadge extends StatelessWidget {
   const StageBadge({
