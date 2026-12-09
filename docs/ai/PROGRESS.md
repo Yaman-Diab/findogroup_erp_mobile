@@ -12,7 +12,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
-| T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | 🔄 | docs/ai/prompts/T06_record_engine.md | resume at step 8 |
+| T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ✅ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
@@ -42,9 +42,10 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T05: the drawer is on the start edge and uses SidebarCubit and NavBadgesCubit.
-CountsSource and NavCounts live in lib/core/data/counts_source.dart. T12 can replace the fake source registration in lib/app/di.dart.
-Drawer tests cover all combinations of width, text scale and language.
+After T06: resolve RecordsRepository and EntityRegistry through DI. Entities and field and stage labels are in lib/features/records/domain/configs and the locale catalogs.
+RecordAssetSource expects assets/mock/<entity>.json as {data: [...]}. MockBehavior.role, offline, failNext and latency can be switched at runtime.
+MockSession constants pmId, salesManagerId and developerId must be used for the canonical employee fixtures in T07.
+Writes persist in memory, while version checks use RecordDto.lockVersion.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -107,3 +108,12 @@ Tests: badges and all 8 drawer layout combinations. Total passing: 29. Check: PA
 Assumptions: temporary counts are 3 notifications and 2 approvals.
 Deviations from the prompt: reused the existing drawer and accordion.
 Known issues: none.
+
+### T06 — Mock engine: EntityConfig, models, FakeRecordsRepository 🔄 (2026-12-09)
+Result: ✅
+Built: 26 bilingual entity configs, record models and session-persistent mock repository, permissions, error/latency switches and DI.
+Files: key paths lib/features/records/domain, lib/features/records/data/fake_records_repository.dart, lib/app/di.dart, test/features/records_repository_test.dart.
+Tests: 9 added; filtering, search, paging, refs, roles, actions, conflicts and failure injection. Total passing: 38. Check: PASS.
+Assumptions: local role matrix and related mappings, date field conventions and page limits.
+Deviations from the prompt: role types are defined alongside the repository as a compilation dependency.
+Known issues: app-wide record assets are generated in T07.
