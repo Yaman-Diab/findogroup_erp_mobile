@@ -8,7 +8,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | ID | Task | Depends | Status | Prompt | Note |
 |---|---|---|---|---|---|
 | T01 | Project setup & core | - | ✅ | docs/ai/prompts/T01_setup_core.md |  |
-| T02 | Design tokens & theme | T01 | ⬜ | docs/ai/prompts/T02_tokens_theme.md |  |
+| T02 | Design tokens & theme | T01 | 🔄 | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ⬜ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ⬜ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ⬜ | docs/ai/prompts/T05_sidebar_drawer.md |  |

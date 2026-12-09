@@ -11,10 +11,20 @@ abstract final class AppTextStyles {
   static const h2 = TextStyle(fontSize: 18.24, fontWeight: FontWeight.w700);
   static const caption = TextStyle(fontSize: 12, fontWeight: FontWeight.w400);
 
+  static const bodyStrong = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+  );
+  static const small = TextStyle(fontSize: 13, fontWeight: FontWeight.w400);
+  static const h3 = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+
   static TextTheme theme(AppColors colors) {
     return TextTheme(
       headlineSmall: h1.copyWith(color: colors.heading),
       titleLarge: h2.copyWith(color: colors.heading),
+      headlineMedium: h3.copyWith(color: colors.heading),
+      labelMedium: bodyStrong.copyWith(color: colors.ink),
+      labelSmall: small.copyWith(color: colors.muted),
       titleMedium: body.copyWith(
         color: colors.heading,
         fontWeight: FontWeight.w700,

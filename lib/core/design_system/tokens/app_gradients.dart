@@ -22,7 +22,7 @@ abstract final class AppGradients {
     colors: [AppColors.surface, AppColors.surface2],
   );
 
-  static const pageLayers = [
+  static const pageBackground = [
     RadialGradient(
       center: Alignment(-0.4, -0.6),
       radius: 1,

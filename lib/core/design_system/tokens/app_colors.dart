@@ -47,6 +47,12 @@ final class AppColors extends ThemeExtension<AppColors> {
   static const highlight = Color(0x99FFFFFF);
   static const transparent = Color(0x00000000);
 
+  static const sheet = surface;
+  static const graySoft = surface2;
+  static const harbor = emberStrong;
+  static const ring = emberStrong;
+  static const onAccent = Color(0xFFFFFFFF);
+
   final Color ink;
   final Color heading;
   final Color muted;

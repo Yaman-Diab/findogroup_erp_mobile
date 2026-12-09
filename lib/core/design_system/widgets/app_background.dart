@@ -14,7 +14,7 @@ class AppBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          for (final gradient in AppGradients.pageLayers)
+          for (final gradient in AppGradients.pageBackground)
             DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
           child,
         ],

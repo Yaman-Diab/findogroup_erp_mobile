@@ -1,6 +1,20 @@
+import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
+import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:flutter/widgets.dart';
 
 abstract final class AppShadows {
+  static const insetHighlight = PositionedDirectional(
+    start: 0,
+    end: 0,
+    top: 0,
+    child: IgnorePointer(
+      child: SizedBox(
+        height: AppSpacing.highlightWidth,
+        child: ColoredBox(color: AppColors.highlight),
+      ),
+    ),
+  );
+
   static const shadow1 = BoxShadow(
     color: Color(0x0428333C),
     offset: Offset(0, 8),
