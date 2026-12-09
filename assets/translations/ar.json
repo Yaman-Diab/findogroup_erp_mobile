@@ -124,7 +124,10 @@
     "record_oldest": "الأقدم أولًا",
     "record_name_asc": "الاسم تصاعديًا",
     "record_name_desc": "الاسم تنازليًا",
-    "record_stage_order": "حسب المرحلة"
+    "record_stage_order": "حسب المرحلة",
+    "record_unspecified": "غير محدد",
+    "record_reference_unavailable": "السجل المرتبط غير متاح",
+    "record_attachment": "مرفق"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",

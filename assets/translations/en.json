@@ -124,7 +124,10 @@
     "record_oldest": "Oldest first",
     "record_name_asc": "Name ascending",
     "record_name_desc": "Name descending",
-    "record_stage_order": "Stage order"
+    "record_stage_order": "Stage order",
+    "record_unspecified": "Unspecified",
+    "record_reference_unavailable": "Related record unavailable",
+    "record_attachment": "Attachment"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",

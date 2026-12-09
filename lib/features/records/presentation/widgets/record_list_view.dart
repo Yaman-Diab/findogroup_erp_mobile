@@ -18,6 +18,7 @@ import 'package:findo_erp/features/records/domain/entity_config.dart';
 import 'package:findo_erp/features/records/domain/record_dto.dart';
 import 'package:findo_erp/features/records/domain/record_query.dart';
 import 'package:findo_erp/features/records/presentation/cubit/record_list_cubit.dart';
+import 'package:findo_erp/features/records/presentation/widgets/record_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,11 +27,13 @@ class RecordListView extends StatefulWidget {
     super.key,
     required this.config,
     this.onRecord,
+    this.today,
     this.onCreate,
   });
 
   final EntityConfig config;
   final ValueChanged<RecordDto>? onRecord;
+  final DateTime? today;
   final VoidCallback? onCreate;
 
   @override
@@ -201,9 +204,11 @@ class _RecordListViewState extends State<RecordListView> {
             final record = state.rows[index];
             return Padding(
               padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.xs),
-              child: AppListTile(
-                title: record.name,
-                subtitle: record.code,
+              child: RecordCard(
+                config: widget.config,
+                record: record,
+                refs: state.refs,
+                today: widget.today,
                 onTap: widget.onRecord == null
                     ? null
                     : () => widget.onRecord!(record),
