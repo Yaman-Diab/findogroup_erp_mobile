@@ -12,7 +12,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
-| T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | 🔄 | docs/ai/prompts/T06_record_engine.md | resume at step 5 |
+| T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | 🔄 | docs/ai/prompts/T06_record_engine.md | resume at step 6 |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
@@ -57,6 +57,8 @@ Drawer tests cover all combinations of width, text scale and language.
 - T01: Existing localized shell is retained for startup. Windows checks use cached packages and --no-pub.
 - T05: Temporary badge source returns 3 unread notifications and 2 waiting approvals. T12 will derive counts from records.
 - T06: Date filters use due or date when available, and created_at otherwise. Related children and initial role grants are local mock assumptions.
+- T06: PM uses broad mock permissions. Sales manager writes sales records and own workspace records. Developer writes own tasks, files, notifications and timesheets. Verify all grants and the read access used by pickers against the backend.
+- T06: List page size is locally capped at 100 and picker options at 50. Comments are separate from record versions.
 <!-- ASSUMPTIONS:END -->
 
 ## Reports (appended by `progress.py report`, one per task)

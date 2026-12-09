@@ -5,6 +5,12 @@ import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
 import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/data/example_fake_data_source.dart';
+import 'package:findo_erp/features/records/data/fake_records_repository.dart';
+import 'package:findo_erp/features/records/data/mock_behavior.dart';
+import 'package:findo_erp/features/records/data/record_asset_source.dart';
+import 'package:findo_erp/features/records/domain/default_entity_registry.dart';
+import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/domain/records_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +28,7 @@ void setupCoreDependencies({GetIt? locator}) {
   dependencies.registerLazySingleton<ExampleFakeDataSource>(
     () => ExampleFakeDataSource(rootBundle),
   );
+  registerRecords(dependencies);
   registerShellDependencies(dependencies);
 }
 
@@ -38,5 +45,21 @@ void registerShellDependencies(GetIt locator) {
       version: locator<AppConfig>().version,
     ),
     dispose: (router) => router.dispose(),
+  );
+}
+
+void registerRecords(GetIt locator) {
+  locator.registerLazySingleton<EntityRegistry>(() => defaultEntityRegistry);
+  locator.registerLazySingleton<MockBehavior>(MockBehavior.new);
+  locator.registerLazySingleton<RecordAssetSource>(
+    () => RecordAssetSource(rootBundle),
+  );
+  locator.registerLazySingleton<RecordsRepository>(
+    () => FakeRecordsRepository(
+      registry: locator<EntityRegistry>(),
+      load: locator<RecordAssetSource>().load,
+      clock: locator<Clock>(),
+      behavior: locator<MockBehavior>(),
+    ),
   );
 }
