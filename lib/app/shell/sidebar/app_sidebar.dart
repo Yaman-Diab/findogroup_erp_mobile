@@ -43,7 +43,10 @@ class AppSidebar extends StatelessWidget {
     );
 
     return Drawer(
-      width: math.min(320, MediaQuery.sizeOf(context).width * 0.86),
+      width: math.min(
+        AppSpacing.sidebarMaxWidth,
+        MediaQuery.sizeOf(context).width * AppSpacing.sidebarWidthFraction,
+      ),
       child: AppBackground(
         child: ColoredBox(
           color: AppColors.glass,

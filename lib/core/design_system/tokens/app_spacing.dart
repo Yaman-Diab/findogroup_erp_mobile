@@ -19,6 +19,8 @@ final class AppSpacing {
   static const progressStroke = 2.0;
   static const skeletonRow = 64.0;
   static const segmentWidth = 104.0;
+  static const sidebarMaxWidth = 320.0;
+  static const sidebarWidthFraction = 0.86;
 
   double scaled(double value) => value.w;
 }
