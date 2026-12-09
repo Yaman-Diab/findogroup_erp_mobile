@@ -5,6 +5,12 @@ import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
 import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/data/example_fake_data_source.dart';
+import 'package:findo_erp/features/records/data/fake_records_repository.dart';
+import 'package:findo_erp/features/records/data/mock_behavior.dart';
+import 'package:findo_erp/features/records/data/record_asset_source.dart';
+import 'package:findo_erp/features/records/domain/default_entity_registry.dart';
+import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/domain/records_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +36,11 @@ void main() {
 
     expect(config, same(locator<AppConfig>()));
     expect(config.isMock, isTrue);
+    expect(locator<EntityRegistry>(), same(defaultEntityRegistry));
+    expect(locator<MockBehavior>(), same(locator<MockBehavior>()));
+    expect(locator<RecordAssetSource>(), same(locator<RecordAssetSource>()));
+    expect(locator<RecordsRepository>(), isA<FakeRecordsRepository>());
+    expect(locator<RecordsRepository>(), same(locator<RecordsRepository>()));
     expect(config.currencyCode, 'EGP');
     expect(config.defaultLocale, 'ar');
     expect(locator<Clock>(), isA<FixedClock>());

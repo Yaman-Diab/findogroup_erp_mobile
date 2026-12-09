@@ -1,0 +1,179 @@
+{
+  "employees": [
+    {
+      "id": "01KD0000000000000000000001",
+      "name": "Project manager",
+      "code": "01KD0000000000000000000001",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00"
+    },
+    {
+      "id": "01KD0000000000000000000002",
+      "name": "Sales manager",
+      "code": "01KD0000000000000000000002",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00"
+    },
+    {
+      "id": "01KD0000000000000000000003",
+      "name": "Developer",
+      "code": "01KD0000000000000000000003",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00"
+    }
+  ],
+  "leads": [
+    {
+      "id": "lead-a",
+      "name": "Alpha lead",
+      "code": "LEAD-A",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "owner": "01KD0000000000000000000001"
+    },
+    {
+      "id": "lead-b",
+      "name": "Beta lead",
+      "code": "LEAD-B",
+      "status": 2,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "owner": "01KD0000000000000000000002"
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-a",
+      "name": "Atlas Studio",
+      "code": "CLIENT-A",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00"
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-a",
+      "name": "First opportunity",
+      "code": "DEAL-A",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "lead": "lead-a",
+      "owner": "01KD0000000000000000000001",
+      "amount": 500,
+      "due": "2026-12-08",
+      "client": "client-a",
+      "notes": "Urgent scope"
+    },
+    {
+      "id": "deal-b",
+      "name": "Bridge opportunity",
+      "code": "DEAL-B",
+      "status": 2,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "lead": "lead-b",
+      "owner": "01KD0000000000000000000003",
+      "amount": 200,
+      "due": "2026-12-11",
+      "client": null
+    },
+    {
+      "id": "deal-c",
+      "name": "Studio expansion",
+      "code": "DEAL-C",
+      "status": 5,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "lead": "lead-a",
+      "owner": "01KD0000000000000000000002",
+      "amount": 900,
+      "due": "2026-12-20",
+      "client": "client-a"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "proposal-a",
+      "name": "Annual proposal",
+      "code": "PROPOSAL-A",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "client": "client-a",
+      "deal": "deal-a",
+      "due": "2026-12-15",
+      "items": [
+        {
+          "name": "Design",
+          "qty": 2,
+          "price": 50
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-a",
+      "name": "Atlas redesign",
+      "code": "PROJECT-A",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "owner": "01KD0000000000000000000001"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-pm",
+      "name": "Review deliverables",
+      "code": "TASK-PM",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "project": "project-a",
+      "owner": "01KD0000000000000000000001"
+    },
+    {
+      "id": "task-dev",
+      "name": "Implement layout",
+      "code": "TASK-DEV",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-12-08T09:00:00",
+      "updated_at": "2026-12-08T09:00:00",
+      "project": "project-a",
+      "owner": "01KD0000000000000000000003"
+    }
+  ]
+}
