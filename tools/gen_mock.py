@@ -140,8 +140,55 @@ def field_value(key, field, ids, rng, index):
     }.get(key, "متابعة")
 
 
+PERSON_NAMES = [
+    "مريم حسن", "عمر خالد", "سلمى شريف", "محمد سمير", "ندى إبراهيم",
+    "أحمد أمين", "فاطمة حسين", "ياسمين علي", "يوسف عادل", "سارة محمود",
+    "كريم طارق", "هنا سامي", "مصطفى جمال", "Nour Mostafa", "Lina Farid",
+]
+BUSINESSES = [
+    "أفق للتقنية", "روافد للاستشارات", "نواة للتجارة", "الصفوة للخدمات",
+    "مسار للتطوير", "الجسر للحلول", "توازن للمشروعات", "منارة للتسويق",
+    "بيت التصميم", "بوصلة للأعمال", "شروق للتوزيع", "نقطة للنشر",
+    "واحة للمحتوى", "دلتا للتعليم", "مجال للاستثمار", "Blue Nile Studio",
+    "Cairo Fieldworks", "Atlas Learning",
+]
+WORK_TITLES = {
+    "campaigns": ("إطلاق خدمات الربع الأول", "حملة التعريف بالمنصة", "نشرة العملاء"),
+    "leads": ("استفسار عن تطوير متجر", "طلب استشارة تقنية", "اهتمام بخدمات التصميم"),
+    "deals": ("تحديث بوابة العملاء", "تهيئة متجر رقمي", "ربط أنظمة المتابعة"),
+    "proposals": ("عرض تطوير الواجهة", "عرض تشغيل المنصة", "عرض دعم ربع سنوي"),
+    "services": ("تصميم واجهة", "تحليل متطلبات", "مراجعة تجربة المستخدم", "دعم تقني"),
+    "activities": ("متابعة العرض", "اتصال لمراجعة النطاق", "تأكيد موعد الاجتماع"),
+    "contracts": ("عقد تطوير المنصة", "عقد تشغيل ودعم", "عقد خدمات التصميم"),
+    "requirements": ("متطلبات صلاحيات الفريق", "متطلبات التشغيل", "متطلبات تجربة التسجيل"),
+    "onboarding": ("تجهيز حساب العميل", "جلسة تعريف بالفريق", "تسليم دليل البداية"),
+    "health": ("مراجعة صحة الحساب", "متابعة استخدام المنصة", "تقييم نطاق الدعم"),
+    "renewals": ("تجديد خطة الدعم", "تمديد اشتراك التشغيل", "إضافة خدمات تدريب"),
+    "changes": ("تعديل صلاحيات الإدارة", "إضافة ملخص تقارير", "تحديث النطاق"),
+    "projects": ("منصة خدمات العملاء", "تحسين نظام المتابعة", "إعادة تصميم المتجر", "Customer Portal"),
+    "sprints": ("تهيئة البيئة", "تطوير تجربة التسجيل", "تحسينات الجودة"),
+    "tasks": ("مراجعة وثائق التسليم", "ضبط نموذج البيانات", "اختبار مسار الطلب", "تحديث الواجهة"),
+    "milestones": ("اعتماد التصميم", "تسليم النسخة التجريبية", "إطلاق الإصدار الأول"),
+    "allocations": ("تخصيص للتصميم", "تخصيص للتطوير", "تخصيص للمراجعة"),
+    "timesheets": ("ساعات تطوير", "ساعات مراجعة", "ساعات اجتماعات"),
+    "risks": ("تأخر اعتماد النطاق", "تعارض جدول التسليم", "نقص بيانات الاختبار"),
+    "acceptance": ("محضر قبول التسليم", "اعتماد الإصدار", "تأكيد قبول التصميم"),
+    "calendar": ("اجتماع أسبوعي", "عرض تجربة العميل", "جلسة مراجعة المشروع"),
+    "notifications": ("طلب اعتماد", "تحديث موعد تسليم", "رسالة متابعة"),
+    "files": ("دليل المستخدم", "وثيقة النطاق", "ملخص الاجتماع", "Delivery Notes"),
+}
+
+
 def record_name(entity, index):
-    return f"{PREFIX[entity]} {index + 1:02}"
+    if entity == "employees":
+        return PERSON_NAMES[index]
+    if entity == "clients":
+        return BUSINESSES[index]
+    if entity == "contacts":
+        return f"{PERSON_NAMES[index % len(PERSON_NAMES)]} · {BUSINESSES[index % len(BUSINESSES)]}"
+    options = WORK_TITLES[entity]
+    label = options[index % len(options)]
+    return f"{label} {1 + index // len(options)}"
 
 
 def stage_for(entity, statuses, index, rng):
@@ -276,6 +323,12 @@ def main():
     records = generate(load())
     for key, rows in records.items():
         write_json(OUTPUT / f"{key}.json", {"data": rows})
+    employees = {row["id"]: row for row in records["employees"]}
+    personas = [
+        {"role": role, "employee_id": employee_id, "name": employees[employee_id]["name"]}
+        for role, employee_id in MOCK_EMPLOYEE_IDS.items()
+    ]
+    write_json(OUTPUT / "session.json", {"personas": personas})
     print(f"Generated {sum(map(len, records.values()))} records for {len(records)} entities.")
 
 
