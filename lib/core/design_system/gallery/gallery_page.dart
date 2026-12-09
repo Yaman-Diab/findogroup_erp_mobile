@@ -28,7 +28,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class GalleryPage extends StatefulWidget {
-  const GalleryPage({super.key});
+  const GalleryPage({super.key, this.recordComponents});
+
+  final Widget? recordComponents;
 
   @override
   State<GalleryPage> createState() => _GalleryPageState();
@@ -281,6 +283,10 @@ class _GalleryPageState extends State<GalleryPage> {
           key: ValueKey('gallery-skeleton'),
           height: AppSpacing.touchTarget,
         ),
+        if (widget.recordComponents case final Widget components) ...[
+          const SizedBox(height: AppSpacing.xl),
+          components,
+        ],
       ],
     );
   }

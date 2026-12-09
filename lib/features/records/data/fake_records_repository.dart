@@ -284,7 +284,7 @@ final class FakeRecordsRepository implements RecordsRepository {
       if (lockVersion != null && lockVersion != row.lockVersion) {
         return const Err(Conflict());
       }
-      if ((note?.length ?? 0) > 1000) {
+      if ((note?.runes.length ?? 0) > 1000) {
         return Err(Validation({'note': 'common.error_validation'}));
       }
       final approve = decision == RecordDecision.approve;

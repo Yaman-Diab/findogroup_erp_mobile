@@ -49,6 +49,7 @@ void registerShellDependencies(GetIt locator) {
       createRecordListCubit: (config, query) =>
           locator<RecordListCubit>(param1: config, param2: query),
       entities: locator<EntityRegistry>(),
+      recordsRepository: locator<RecordsRepository>(),
       clock: locator<Clock>(),
     ),
     dispose: (router) => router.dispose(),

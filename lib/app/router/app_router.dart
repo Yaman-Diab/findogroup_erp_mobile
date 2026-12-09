@@ -12,6 +12,8 @@ import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/domain/records_repository.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_components_gallery.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_list_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,7 @@ GoRouter createAppRouter({
   required String version,
   required EntityRegistry entities,
   required Clock clock,
+  required RecordsRepository recordsRepository,
   required RecordListFactory createRecordListCubit,
 }) {
   return GoRouter(
@@ -46,7 +49,14 @@ GoRouter createAppRouter({
                         onPressed: () => context.go(firstModulePath),
                       ),
                     ),
-                    const Expanded(child: GalleryPage()),
+                    Expanded(
+                      child: GalleryPage(
+                        recordComponents: RecordComponentsGallery(
+                          repository: recordsRepository,
+                          clock: clock,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

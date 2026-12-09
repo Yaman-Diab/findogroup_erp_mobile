@@ -43,7 +43,7 @@ class _DecisionSheetState extends State<DecisionSheet> {
 
   void _submit() {
     final text = _note.text;
-    if (text.length > DecisionSheet.noteLimit) {
+    if (text.runes.length > DecisionSheet.noteLimit) {
       setState(() => _invalid = true);
       return;
     }

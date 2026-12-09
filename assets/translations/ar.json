@@ -179,7 +179,10 @@
     "record_activity_approved": "اعتماد السجل",
     "record_activity_rejected": "رفض السجل",
     "record_activity_commented": "إضافة تعليق",
-    "record_related": "السجلات المرتبطة"
+    "record_related": "السجلات المرتبطة",
+    "record_components": "مكوّنات السجلات",
+    "record_sample_title": "تحديث بوابة العملاء",
+    "record_sample_warning": "موعد التسليم بانتظار التأكيد"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
