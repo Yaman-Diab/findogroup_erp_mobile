@@ -1,7 +1,9 @@
 import 'package:findo_erp/app/di.dart';
+import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
+import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/data/example_fake_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -18,6 +20,9 @@ void main() {
     final config = locator<AppConfig>();
     final example = locator<ExampleFakeDataSource>();
     final router = locator<GoRouter>();
+    final badgeCubit = locator<NavBadgesCubit>();
+    addTearDown(badgeCubit.close);
+    expect(badgeCubit.source, same(locator<CountsSource>()));
     final firstCubit = locator<SidebarCubit>();
     final secondCubit = locator<SidebarCubit>();
     addTearDown(firstCubit.close);

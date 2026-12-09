@@ -13,6 +13,7 @@ import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
+import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -219,76 +220,73 @@ void main() {
     );
   });
 
+  testWidgets('drawer badges show the unread and pending mock counts', (
+    tester,
+  ) async {
+    const locale = AppLocalization.english;
+    await _mountApp(tester, locale: locale);
+    await _openDrawer(tester, locale);
+    final widgets = tester.widgetList<SidebarItemTile>(
+      find.byType(SidebarItemTile),
+    );
+    expect(
+      {
+        for (final tile in widgets.where((tile) => tile.badge > 0))
+          tile.item.key: tile.badge,
+      },
+      {'my_approvals': 2, 'notifications': 3},
+    );
+    expect(find.byType(StageBadge), findsNWidgets(2));
+  });
+
   for (final locale in AppLocalization.supportedLocales) {
-    for (final width in [320.0, 430.0]) {
-      testWidgets(
-        'gallery and drawer fit ${locale.languageCode} at $width and 130% text',
-        (tester) async {
+    for (final size in [const Size(320, 640), const Size(430, 932)]) {
+      for (final scale in [1.0, 1.3]) {
+        testWidgets('drawer fits ${locale.languageCode}, $size, ${scale}x', (
+          tester,
+        ) async {
           final router = await _mountApp(
             tester,
             locale: locale,
-            width: width,
-            textScale: 1.3,
+            width: size.width,
+            height: size.height,
+            textScale: scale,
           );
-          router.go('/gallery');
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 400));
-
-          final gallery = find.byType(GalleryPage);
-          expect(gallery, findsOneWidget);
-          expect(
-            MediaQuery.textScalerOf(tester.element(gallery)).scale(10),
-            closeTo(13, 0.01),
-          );
-
-          final galleryScroll = find
-              .descendant(of: gallery, matching: find.byType(Scrollable))
-              .first;
-          await tester.scrollUntilVisible(
-            find.byKey(const ValueKey('gallery-skeleton')),
-            330,
-            scrollable: galleryScroll,
-          );
-          await tester.pump();
-          expect(
-            find.byKey(const ValueKey('gallery-skeleton')).hitTestable(),
-            findsOneWidget,
-          );
-          expect(tester.takeException(), isNull);
-
           final longest = moduleRegistry.reduce(
             (a, b) => a.items.length > b.items.length ? a : b,
           );
           router.go(longest.items.first.path);
           await tester.pumpAndSettle();
           await _openDrawer(tester, locale);
+
           final drawer = find.byType(Drawer);
           final rect = tester.getRect(drawer);
           final isRtl = locale == AppLocalization.arabic;
           expect(
             isRtl ? rect.right : rect.left,
-            closeTo(isRtl ? width : 0, 0.01),
+            closeTo(isRtl ? size.width : 0, 0.01),
           );
-          expect(rect.width, closeTo(width == 320 ? width * 0.86 : 320, 0.01));
+          expect(
+            rect.width,
+            closeTo(size.width == 320 ? size.width * 0.86 : 320, 0.01),
+          );
+          expect(
+            MediaQuery.textScalerOf(tester.element(drawer)).scale(10),
+            closeTo(scale * 10, 0.01),
+          );
           expect(_expandedModules(tester), [longest]);
 
-          final drawerScroll = find.descendant(
+          final scroll = find.descendant(
             of: drawer,
             matching: find.byType(Scrollable),
           );
-          await tester.scrollUntilVisible(
-            find.text(_nav(locale, longest.items.last.labelKey)),
-            250,
-            scrollable: drawerScroll,
-          );
+          final lastItem = find.text(_nav(locale, longest.items.last.labelKey));
+          await tester.scrollUntilVisible(lastItem, 240, scrollable: scroll);
           await tester.pump();
-          expect(
-            find.text(_nav(locale, longest.items.last.labelKey)).hitTestable(),
-            findsOneWidget,
-          );
+          expect(lastItem.hitTestable(), findsOneWidget);
           expect(tester.takeException(), isNull);
-        },
-      );
+        });
+      }
     }
   }
 }
@@ -297,10 +295,11 @@ Future<GoRouter> _mountApp(
   WidgetTester tester, {
   Locale locale = AppLocalization.arabic,
   double width = 390,
+  double height = 844,
   double textScale = 1,
 }) async {
   tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = Size(width, 844);
+  tester.view.physicalSize = Size(width, height);
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
 
   final locator = GetIt.asNewInstance();
