@@ -237,3 +237,9 @@ final moduleItemsByPath =
     });
 
 String get firstModulePath => moduleRegistry.first.items.first.path;
+
+({ModuleDef module, ModuleItemDef item})? currentModuleAndItem(
+  String location,
+) {
+  return moduleItemsByPath[Uri.tryParse(location)?.path];
+}

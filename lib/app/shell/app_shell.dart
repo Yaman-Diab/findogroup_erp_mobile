@@ -40,14 +40,14 @@ class _AppShellState extends State<AppShell> {
 
   void _showActiveModule() {
     context.read<SidebarCubit>().showActiveModule(
-      moduleItemsByPath[widget.path]?.module.key,
+      currentModuleAndItem(widget.path)?.module.key,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final titleKey =
-        moduleItemsByPath[widget.path]?.item.labelKey ?? 'common.gallery';
+        currentModuleAndItem(widget.path)?.item.labelKey ?? 'common.app_name';
     return Scaffold(
       backgroundColor: AppColors.transparent,
       drawer: Builder(

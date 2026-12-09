@@ -10,7 +10,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T01 | Project setup & core | - | ✅ | docs/ai/prompts/T01_setup_core.md |  |
 | T02 | Design tokens & theme | T01 | ✅ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
-| T04 | Navigation registry & router | T03 | 🔄 | docs/ai/prompts/T04_nav_registry_router.md | resume at step 3 |
+| T04 | Navigation registry & router | T03 | 🔄 | docs/ai/prompts/T04_nav_registry_router.md | resume at step 4 |
 | T05 | Sidebar drawer (start edge) | T04 | ⬜ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |

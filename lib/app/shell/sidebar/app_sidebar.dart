@@ -29,7 +29,7 @@ class AppSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeModule = moduleItemsByPath[activePath]?.module;
+    final activeModule = currentModuleAndItem(activePath)?.module;
     final expandedKey = context.select(
       (SidebarCubit cubit) => cubit.state.expandedModuleKey,
     );
