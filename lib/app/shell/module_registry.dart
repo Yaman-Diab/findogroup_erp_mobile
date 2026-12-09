@@ -21,12 +21,16 @@ final class ModuleItemDef {
     required this.path,
     required this.labelKey,
     this.icon,
+    this.screenBuilder,
+    this.badgeKey,
   });
 
   final String key;
   final String path;
   final String labelKey;
   final IconData? icon;
+  final WidgetBuilder? screenBuilder;
+  final String? badgeKey;
 }
 
 const moduleRegistry = [
