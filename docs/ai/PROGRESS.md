@@ -7,7 +7,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 <!-- TABLE:START -->
 | ID | Task | Depends | Status | Prompt | Note |
 |---|---|---|---|---|---|
-| T01 | Project setup & core | - | 🔄 | docs/ai/prompts/T01_setup_core.md | resume at step 7 |
+| T01 | Project setup & core | - | 🔄 | docs/ai/prompts/T01_setup_core.md | resume at step 8 |
 | T02 | Design tokens & theme | T01 | ⬜ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ⬜ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ⬜ | docs/ai/prompts/T04_nav_registry_router.md |  |
@@ -51,6 +51,8 @@ Nothing built yet. Start with T01.
 - Sales dashboard, Sales analytics, Project profitability: no endpoint; computed client-side from lists.
 - Client portal: no endpoint; information screen only. Scope of work: mapped to `requirements` (unconfirmed).
 - Auth screens (login, reset password, device list) are out of scope for this phase.
+- T01: Latin digits in Arabic and English. Currency labels are ج.م in Arabic and EGP in English.
+- T01: Existing localized shell is retained for startup. Windows checks use cached packages and --no-pub.
 <!-- ASSUMPTIONS:END -->
 
 ## Reports (appended by `progress.py report`, one per task)
