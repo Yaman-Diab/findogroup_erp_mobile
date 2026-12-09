@@ -145,7 +145,8 @@
       "few": "Overdue by {} days",
       "many": "Overdue by {} days",
       "other": "Overdue by {} days"
-    }
+    },
+    "record_move": "Move to stage"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",

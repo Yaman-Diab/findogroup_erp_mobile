@@ -10,6 +10,7 @@ abstract final class AppIcons {
   static const collapse = Icons.keyboard_arrow_up_rounded;
   static const empty = Icons.inbox_rounded;
   static const error = Icons.error_outline_rounded;
+  static const more = Icons.more_horiz_rounded;
   static const sort = Icons.sort_rounded;
   static const search = Icons.search_rounded;
   static const back = Icons.arrow_back_rounded;
