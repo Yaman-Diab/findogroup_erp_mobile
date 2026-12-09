@@ -144,6 +144,99 @@ def record_name(entity, index):
     return f"{PREFIX[entity]} {index + 1:02}"
 
 
+def stage_for(entity, statuses, index, rng):
+    if index < len(statuses):
+        return statuses[index]
+    weights = {
+        "tasks": [16, 18, 22, 11, 10, 4, 7, 12],
+        "projects": [17, 48, 14, 12, 9],
+        "notifications": [45, 55],
+        "leads": [22, 18, 13, 12, 12, 16, 7],
+        "deals": [17, 15, 12, 13, 12, 23, 8],
+        "renewals": [20, 20, 14, 12, 9, 18, 7],
+    }.get(entity, [50, 25, 17, 8] if len(statuses) == 4 else None)
+    return rng.choices(statuses, weights=weights, k=1)[0]
+
+
+
+def align_records(records, rng):
+    for contract in records["contracts"]:
+        start = TODAY - timedelta(days=rng.randint(110, 190))
+        end = TODAY + timedelta(days=rng.randint(120, 260))
+        contract.update(date=start.isoformat(), end=end.isoformat())
+
+    contracts = {row["id"]: row for row in records["contracts"]}
+    projects = {row["id"]: row for row in records["projects"]}
+    progress_ranges = {0: (0, 12), 1: (22, 84), 2: (20, 65), 3: (30, 84), 4: (100, 100)}
+    for project in projects.values():
+        contract = contracts[project["contract"]]
+        start = date.fromisoformat(contract["date"]) + timedelta(days=rng.randint(7, 28))
+        end = date.fromisoformat(contract["end"]) - timedelta(days=rng.randint(15, 45))
+        status = project["status"]
+        if status == 0:
+            start = TODAY + timedelta(days=rng.randint(3, 20))
+        elif status == 2:
+            end = TODAY + timedelta(days=rng.randint(8, 18))
+        elif status in {3, 4}:
+            end = TODAY - timedelta(days=rng.randint(5, 25))
+        project.update(
+            client=contract["client"],
+            date=start.isoformat(),
+            end=end.isoformat(),
+            progress=rng.randint(*progress_ranges[status]),
+        )
+
+    sprints = {}
+    for sprint in records["sprints"]:
+        project = projects[sprint["project"]]
+        start = max(date.fromisoformat(project["date"]), TODAY - timedelta(days=17))
+        project_end = date.fromisoformat(project["end"])
+        start = min(start, project_end - timedelta(days=14))
+        sprint.update(date=start.isoformat(), end=(start + timedelta(days=14)).isoformat())
+        sprints[sprint["project"]] = sprint
+
+    earlier_tasks = {}
+    tasks_by_project = {}
+    for task in records["tasks"]:
+        project = task["project"]
+        sprint = sprints.get(project)
+        task["sprint"] = sprint["id"] if sprint else None
+        task["dependency"] = earlier_tasks.get(project)
+        earlier_tasks[project] = task["id"]
+        tasks_by_project.setdefault(project, []).append(task)
+
+    active = [project for project in projects.values() if project["status"] == 1]
+    for index, sheet in enumerate(records["timesheets"]):
+        project = active[index % len(active)]
+        work_date = TODAY - timedelta(days=1 + index % 56)
+        choices_for_project = tasks_by_project[project["id"]]
+        task = choices_for_project[index % len(choices_for_project)]
+        sheet.update(project=project["id"], task=task["id"], date=work_date.isoformat())
+
+    employee_count = len(records["employees"])
+    for index, allocation in enumerate(records["allocations"]):
+        person = index % employee_count
+        is_second = index >= employee_count
+        total_pair = (55, 60) if person < 3 else (35 + person % 15, 40 + person % 10)
+        allocation["allocation"] = total_pair[int(is_second)]
+
+    deals = {row["id"]: row for row in records["deals"]}
+    for proposal in records["proposals"]:
+        proposal["client"] = deals[proposal["deal"]]["client"]
+    for renewal in records["renewals"]:
+        renewal["client"] = contracts[renewal["contract"]]["client"]
+    for change in records["changes"]:
+        change["client"] = projects[change["project"]]["client"]
+    milestones = {row["id"]: row for row in records["milestones"]}
+    for acceptance in records["acceptance"]:
+        project = projects[milestones[acceptance["milestone"]]["project"]]
+        acceptance.update(project=project["id"], client=project["client"])
+
+    for index, event in enumerate(records["calendar"]):
+        event["date"] = (TODAY + timedelta(days=index - 12)).isoformat()
+
+
+
 def generate(spec):
     rng = random.Random(SEED)
     ids = make_ids(rng)
@@ -159,7 +252,7 @@ def generate(spec):
                 "id": ids[entity][index],
                 "code": f"{PREFIX[entity]}-{index + 1:04}",
                 "name": record_name(entity, index),
-                "status": statuses[index % len(statuses)],
+                "status": stage_for(entity, statuses, index, rng),
                 "lock_version": 1,
                 "created_by": ids["employees"][index % len(ids["employees"])],
                 "created_at": datetime.combine(created, time(9)).isoformat(),
@@ -170,6 +263,7 @@ def generate(spec):
                     row[key] = field_value(key, field, ids, rng, index)
             rows.append(row)
         records[entity] = rows
+    align_records(records, rng)
     return records
 
 
