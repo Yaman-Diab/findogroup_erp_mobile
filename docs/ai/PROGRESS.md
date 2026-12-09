@@ -11,7 +11,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T02 | Design tokens & theme | T01 | ✅ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
-| T05 | Sidebar drawer (start edge) | T04 | 🔄 | docs/ai/prompts/T05_sidebar_drawer.md | resume at step 5 |
+| T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
@@ -42,8 +42,9 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T04: assign ModuleItemDef.screenBuilder to replace a placeholder. badgeKey is optional. Use currentModuleAndItem(location) to resolve registry routes.
-There is one ShellRoute. The debug gallery and unknown-route page are outside it. RoutePolicy.canOpen currently permits all entities.
+After T05: the drawer is on the start edge and uses SidebarCubit and NavBadgesCubit.
+CountsSource and NavCounts live in lib/core/data/counts_source.dart. T12 can replace the fake source registration in lib/app/di.dart.
+Drawer tests cover all combinations of width, text scale and language.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -93,4 +94,13 @@ Files: key paths lib/app/shell/module_registry.dart, lib/app/router/app_router.d
 Tests: exact 4 modules and 33 routes, both translations, query locations, and gallery isolation. Total passing: 23. Check: PASS.
 Assumptions: none.
 Deviations from the prompt: retained the working sidebar for T05 to verify and extend.
+Known issues: none.
+
+### T05 — Sidebar drawer (start edge) 🔄 (2026-12-09)
+Result: ✅
+Built: accordion drawer, localized version footer, registry item counts, and start-edge layout.
+Files: key paths lib/app/shell/sidebar, lib/app/shell/app_shell.dart, lib/core/data/counts_source.dart, test/app.
+Tests: badges and all 8 drawer layout combinations. Total passing: 29. Check: PASS.
+Assumptions: temporary counts are 3 notifications and 2 approvals.
+Deviations from the prompt: reused the existing drawer and accordion.
 Known issues: none.
