@@ -10,7 +10,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T01 | Project setup & core | - | ✅ | docs/ai/prompts/T01_setup_core.md |  |
 | T02 | Design tokens & theme | T01 | ✅ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
-| T04 | Navigation registry & router | T03 | 🔄 | docs/ai/prompts/T04_nav_registry_router.md | resume at step 5 |
+| T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
 | T05 | Sidebar drawer (start edge) | T04 | ⬜ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
@@ -42,9 +42,8 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T03: use core/design_system/widgets for fields, buttons, avatars, progress, status, sheets and dialogs.
-GalleryPage lives at core/design_system/gallery/gallery_page.dart.
-pumpApp and pumpLayoutMatrix live in test/helpers/pump_layout_matrix.dart. Use verify to drive scrolling and overlays with bounded pumps.
+After T04: assign ModuleItemDef.screenBuilder to replace a placeholder. badgeKey is optional. Use currentModuleAndItem(location) to resolve registry routes.
+There is one ShellRoute. The debug gallery and unknown-route page are outside it. RoutePolicy.canOpen currently permits all entities.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -84,4 +83,13 @@ Files: key paths lib/core/design_system/widgets, lib/core/design_system/gallery,
 Tests: gallery layout and overlays across 8 combinations; all badge tones. Total passing: 22. Check: PASS.
 Assumptions: none.
 Deviations from the prompt: preserved the existing debug route while relocating the gallery to core.
+Known issues: none.
+
+### T04 — Navigation registry & router 🔄 (2026-12-09)
+Result: ✅
+Built: typed registry and route lookup, generated routes with optional builders, standalone debug gallery and route policy seam.
+Files: key paths lib/app/shell/module_registry.dart, lib/app/router/app_router.dart, lib/app/router/route_policies.dart, test/app/app_shell_test.dart.
+Tests: exact 4 modules and 33 routes, both translations, query locations, and gallery isolation. Total passing: 23. Check: PASS.
+Assumptions: none.
+Deviations from the prompt: retained the working sidebar for T05 to verify and extend.
 Known issues: none.
