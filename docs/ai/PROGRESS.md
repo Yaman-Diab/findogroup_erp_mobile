@@ -16,7 +16,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ✅ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ✅ | docs/ai/prompts/T09_shared_components.md |  |
-| T10 | Generic record detail | T08, T09 | 🔄 | docs/ai/prompts/T10_generic_detail.md | resume at step 4 |
+| T10 | Generic record detail | T08, T09 | ✅ | docs/ai/prompts/T10_generic_detail.md |  |
 | T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
 | T12 | Workspace: My dashboard + counts | T05, T10 | ⬜ | docs/ai/prompts/T12_ws_dashboard.md |  |
 | T13 | Workspace: My tasks + My files | T10, T11 | ⬜ | docs/ai/prompts/T13_ws_tasks_files.md |  |
@@ -42,9 +42,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T09: PipelineBoard needs EntityConfig, RecordsRepository, records and per-record Abilities. It uses transition with lockVersion and reloads abilities after moves.
-StageTransitionSheet.show and DecisionSheet.show return selected values. Shared field and detail widgets are in records/presentation/widgets, with RecordAttachment and LineItem models in records/domain.
-RecordComponentsGallery is injected by the app debug route without coupling core to features.
+After T10: /r/:entity/:id opens RecordDetailPage via recordDetailPath. RecordDetailView reads RecordDetailCubit and handles forbidden, missing and conflict states. Comments may be null. The edit URL is reserved for T11.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -148,3 +146,12 @@ Tests: 6 added for bilingual layouts, drag and menu moves, decisions and picker 
 Assumptions: three illustrative attachments and adjacent drag targets with a menu for every permitted move.
 Deviations from the prompt: none.
 Known issues: none.
+
+### T10 — Generic record detail 🔄 (2026-12-09)
+Result: ✅
+Built: shell detail routes, facts, fields, attachments, related links, history, permission-gated actions and version conflict recovery.
+Files: record_detail_page.dart, record_detail_cubit.dart, record_detail_view.dart and tests.
+Tests: 12 added. Total passing: 69. Check: PASS.
+Assumptions: detail warning codes are translation keys. The edit URL is reserved for T11.
+Deviations: none.
+Known issues: the form is installed in T11.
