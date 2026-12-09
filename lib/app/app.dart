@@ -16,7 +16,7 @@ class App extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, _) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        onGenerateTitle: (context) => context.tr('common.app_title'),
+        onGenerateTitle: (context) => context.tr('common.app_name'),
         theme: AppTheme.light(),
         themeMode: ThemeMode.light,
         routerConfig: router,
