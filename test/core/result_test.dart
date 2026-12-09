@@ -20,7 +20,7 @@ void main() {
       isA<Err<void>>().having(
         (err) => err.failure,
         'failure',
-        isA<UnexpectedFailure>()
+        isA<Unknown>()
             .having((failure) => failure.cause, 'cause', same(exception))
             .having(
               (failure) => failure.stackTrace.toString(),

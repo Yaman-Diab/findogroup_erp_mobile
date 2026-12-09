@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:findo_erp/core/error/failure.dart';
+import 'package:findo_erp/core/error/failure_mapper.dart';
 
 sealed class Result<T> {
   const Result();
@@ -22,6 +23,6 @@ Future<Result<T>> guard<T>(FutureOr<T> Function() operation) async {
   try {
     return Ok<T>(await operation());
   } on Exception catch (cause, stackTrace) {
-    return Err<T>(UnexpectedFailure(cause, stackTrace));
+    return Err<T>(FailureMapper.fromException(cause, stackTrace));
   }
 }
