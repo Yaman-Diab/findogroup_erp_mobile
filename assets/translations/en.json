@@ -127,7 +127,25 @@
     "record_stage_order": "Stage order",
     "record_unspecified": "Unspecified",
     "record_reference_unavailable": "Related record unavailable",
-    "record_attachment": "Attachment"
+    "record_attachment": "Attachment",
+    "currency_symbol": "EGP",
+    "record_due_today": "Due today",
+    "record_due_future": {
+      "zero": "Due today",
+      "one": "Due in {} day",
+      "two": "Due in {} days",
+      "few": "Due in {} days",
+      "many": "Due in {} days",
+      "other": "Due in {} days"
+    },
+    "record_overdue": {
+      "zero": "Due today",
+      "one": "Overdue by {} day",
+      "two": "Overdue by {} days",
+      "few": "Overdue by {} days",
+      "many": "Overdue by {} days",
+      "other": "Overdue by {} days"
+    }
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",

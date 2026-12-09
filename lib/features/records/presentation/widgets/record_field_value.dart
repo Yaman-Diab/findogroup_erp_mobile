@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/widgets/app_progress_bar.dart';
+import 'package:findo_erp/core/format/app_format.dart';
 import 'package:findo_erp/features/records/domain/entity_config.dart';
 import 'package:findo_erp/features/records/domain/field_def.dart';
 import 'package:findo_erp/features/records/domain/record_dto.dart';
@@ -76,9 +77,28 @@ class RecordFieldValue extends StatelessWidget {
         }
         return context.tr('common.record_unspecified');
       case FieldType.money:
-        return '$value ${context.locale.languageCode == 'ar' ? 'ج.م' : 'EGP'}';
+        final amount = record.number(field.key);
+        return amount == null
+            ? value.toString()
+            : AppFormat.money(
+                amount,
+                symbol: context.tr('common.currency_symbol'),
+              );
       case FieldType.percent:
-        return '$value%';
+        final percentage = record.number(field.key);
+        return percentage == null
+            ? value.toString()
+            : AppFormat.percent(percentage);
+      case FieldType.number:
+        final number = record.number(field.key);
+        return number == null ? value.toString() : AppFormat.number(number);
+      case FieldType.date:
+        final date = record.date(field.key);
+        if (date == null) return value.toString();
+        if (field.key == 'due' && today != null) {
+          return AppFormat.relativeDue(context, date, today!);
+        }
+        return AppFormat.date(date);
       case FieldType.file:
         final name = value is Map<String, Object?> ? value['name'] : null;
         if (name is String) return name;

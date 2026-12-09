@@ -127,7 +127,25 @@
     "record_stage_order": "حسب المرحلة",
     "record_unspecified": "غير محدد",
     "record_reference_unavailable": "السجل المرتبط غير متاح",
-    "record_attachment": "مرفق"
+    "record_attachment": "مرفق",
+    "currency_symbol": "ج.م",
+    "record_due_today": "مستحق اليوم",
+    "record_due_future": {
+      "zero": "مستحق اليوم",
+      "one": "مستحق بعد يوم",
+      "two": "مستحق بعد يومين",
+      "few": "مستحق بعد {} أيام",
+      "many": "مستحق بعد {} يومًا",
+      "other": "مستحق بعد {} يوم"
+    },
+    "record_overdue": {
+      "zero": "مستحق اليوم",
+      "one": "متأخر يومًا",
+      "two": "متأخر يومين",
+      "few": "متأخر {} أيام",
+      "many": "متأخر {} يومًا",
+      "other": "متأخر {} يوم"
+    }
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
