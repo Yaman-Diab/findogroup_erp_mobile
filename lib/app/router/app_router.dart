@@ -4,7 +4,10 @@ import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
+import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
+import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
+import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +21,30 @@ GoRouter createAppRouter({
   return GoRouter(
     routes: [
       GoRoute(path: '/', redirect: (_, _) => firstModulePath),
+      if (kDebugMode)
+        GoRoute(
+          path: '/gallery',
+          builder: (context, _) => Scaffold(
+            body: AppBackground(
+              child: SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppPageHeader(
+                      title: context.tr('common.gallery'),
+                      leading: AppIconButton(
+                        icon: AppIcons.back,
+                        tooltip: context.tr('common.back'),
+                        onPressed: () => context.go(firstModulePath),
+                      ),
+                    ),
+                    const Expanded(child: GalleryPage()),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ShellRoute(
         builder: (context, state, child) => BlocProvider(
           create: (_) => createSidebarCubit(),
@@ -27,11 +54,12 @@ GoRouter createAppRouter({
           for (final module in moduleRegistry)
             for (final item in module.items)
               GoRoute(
+                name: item.key,
                 path: item.path,
-                builder: (_, _) => PlaceholderPage(item: item),
+                builder: (context, _) =>
+                    item.screenBuilder?.call(context) ??
+                    PlaceholderPage(item: item),
               ),
-          if (kDebugMode)
-            GoRoute(path: '/gallery', builder: (_, _) => const GalleryPage()),
         ],
       ),
     ],

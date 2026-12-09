@@ -11,6 +11,7 @@ abstract final class AppIcons {
   static const empty = Icons.inbox_rounded;
   static const error = Icons.error_outline_rounded;
   static const search = Icons.search_rounded;
+  static const back = Icons.arrow_back_rounded;
   static const next = Icons.arrow_forward_rounded;
   static const language = Icons.language_rounded;
   static const check = Icons.check_circle_outline_rounded;

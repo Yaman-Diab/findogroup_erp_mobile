@@ -1,1 +1,3 @@
-// Reserved for route permission checks when roles are introduced.
+abstract final class RoutePolicy {
+  static bool canOpen(String entityKey) => true;
+}
