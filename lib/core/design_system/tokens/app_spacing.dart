@@ -18,6 +18,7 @@ final class AppSpacing {
   static const touchTarget = 48.0;
   static const progressStroke = 2.0;
   static const skeletonRow = 64.0;
+  static const paginationThreshold = 160.0;
   static const segmentWidth = 104.0;
   static const sidebarMaxWidth = 320.0;
   static const sidebarWidthFraction = 0.86;

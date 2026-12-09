@@ -115,7 +115,16 @@
     "gallery_dialog": "تأكيد الإجراء",
     "gallery_confirm_message": "حذف السجل التجريبي؟",
     "gallery_sheet": "فتح اللوحة",
-    "nav_pending_count": "{} قيد الانتظار"
+    "nav_pending_count": "{} قيد الانتظار",
+    "record_all": "الكل",
+    "record_mine": "سجلاتي",
+    "record_sort": "الترتيب",
+    "record_create": "إضافة سجل",
+    "record_newest": "الأحدث أولًا",
+    "record_oldest": "الأقدم أولًا",
+    "record_name_asc": "الاسم تصاعديًا",
+    "record_name_desc": "الاسم تنازليًا",
+    "record_stage_order": "حسب المرحلة"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",

@@ -115,7 +115,16 @@
     "gallery_dialog": "Confirm action",
     "gallery_confirm_message": "Delete this sample record?",
     "gallery_sheet": "Open sheet",
-    "nav_pending_count": "{} pending"
+    "nav_pending_count": "{} pending",
+    "record_all": "All",
+    "record_mine": "Mine",
+    "record_sort": "Sort",
+    "record_create": "Add record",
+    "record_newest": "Newest first",
+    "record_oldest": "Oldest first",
+    "record_name_asc": "Name ascending",
+    "record_name_desc": "Name descending",
+    "record_stage_order": "Stage order"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",
