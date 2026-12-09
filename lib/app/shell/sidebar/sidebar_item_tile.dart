@@ -4,6 +4,7 @@ import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/tokens/app_radius.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
+import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:flutter/material.dart';
 
 class SidebarItemTile extends StatelessWidget {
@@ -12,11 +13,13 @@ class SidebarItemTile extends StatelessWidget {
     required this.item,
     required this.isActive,
     required this.onTap,
+    this.badge = 0,
   });
 
   final ModuleItemDef item;
   final bool isActive;
   final VoidCallback onTap;
+  final int badge;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +62,20 @@ class SidebarItemTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (badge > 0) ...[
+                    const SizedBox(width: AppSpacing.xs),
+                    Semantics(
+                      label: context.tr(
+                        'common.nav_pending_count',
+                        args: [badge.toString()],
+                      ),
+                      excludeSemantics: true,
+                      child: StageBadge(
+                        label: badge.toString(),
+                        tone: StageTone.ember,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

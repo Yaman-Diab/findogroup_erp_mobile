@@ -114,6 +114,7 @@
     "gallery_saved": "تم حفظ التغييرات",
     "gallery_dialog": "تأكيد الإجراء",
     "gallery_confirm_message": "حذف السجل التجريبي؟",
-    "gallery_sheet": "فتح اللوحة"
+    "gallery_sheet": "فتح اللوحة",
+    "nav_pending_count": "{} قيد الانتظار"
   }
 }

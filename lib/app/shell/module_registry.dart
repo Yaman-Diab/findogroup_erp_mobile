@@ -1,3 +1,4 @@
+import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:flutter/widgets.dart';
 
@@ -58,11 +59,13 @@ const moduleRegistry = [
         key: 'my_approvals',
         path: '/workspace/my-approvals',
         labelKey: 'nav.workspace.my_approvals',
+        badgeKey: NavCounts.approvalsKey,
       ),
       ModuleItemDef(
         key: 'notifications',
         path: '/workspace/notifications',
         labelKey: 'nav.workspace.notifications',
+        badgeKey: NavCounts.notificationsKey,
       ),
       ModuleItemDef(
         key: 'my_files',

@@ -1,7 +1,9 @@
 import 'package:findo_erp/app/router/app_router.dart';
+import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
+import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/data/example_fake_data_source.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
@@ -25,9 +27,14 @@ void setupCoreDependencies({GetIt? locator}) {
 
 void registerShellDependencies(GetIt locator) {
   locator.registerFactory<SidebarCubit>(SidebarCubit.new);
+  locator.registerLazySingleton<CountsSource>(FakeCountsSource.new);
+  locator.registerFactory<NavBadgesCubit>(
+    () => NavBadgesCubit(locator<CountsSource>()),
+  );
   locator.registerLazySingleton<GoRouter>(
     () => createAppRouter(
       createSidebarCubit: () => locator<SidebarCubit>(),
+      createNavBadgesCubit: () => locator<NavBadgesCubit>(),
       version: locator<AppConfig>().version,
     ),
     dispose: (router) => router.dispose(),

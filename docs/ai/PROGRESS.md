@@ -11,7 +11,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T02 | Design tokens & theme | T01 | ✅ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ✅ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ✅ | docs/ai/prompts/T04_nav_registry_router.md |  |
-| T05 | Sidebar drawer (start edge) | T04 | 🔄 | docs/ai/prompts/T05_sidebar_drawer.md | resume at step 3 |
+| T05 | Sidebar drawer (start edge) | T04 | 🔄 | docs/ai/prompts/T05_sidebar_drawer.md | resume at step 4 |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
@@ -54,6 +54,7 @@ There is one ShellRoute. The debug gallery and unknown-route page are outside it
 - Auth screens (login, reset password, device list) are out of scope for this phase.
 - T01: Latin digits in Arabic and English. Currency labels are ج.م in Arabic and EGP in English.
 - T01: Existing localized shell is retained for startup. Windows checks use cached packages and --no-pub.
+- T05: Temporary badge source returns 3 unread notifications and 2 waiting approvals. T12 will derive counts from records.
 <!-- ASSUMPTIONS:END -->
 
 ## Reports (appended by `progress.py report`, one per task)

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:findo_erp/app/shell/module_registry.dart';
+import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_footer.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_item_tile.dart';
@@ -30,6 +31,7 @@ class AppSidebar extends StatelessWidget {
     final expandedKey = context.select(
       (SidebarCubit cubit) => cubit.state.expandedModuleKey,
     );
+    final counts = context.select((NavBadgesCubit cubit) => cubit.state.counts);
     final inset = context.spacing.scaled(AppSpacing.md);
 
     return Drawer(
@@ -80,6 +82,7 @@ class AppSidebar extends StatelessWidget {
                                     for (final item in module.items)
                                       SidebarItemTile(
                                         item: item,
+                                        badge: counts.forKey(item.badgeKey),
                                         isActive: activePath == item.path,
                                         onTap: () => onSelect(item.path),
                                       ),

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/sidebar/app_sidebar.dart';
+import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
@@ -63,7 +66,10 @@ class _AppShellState extends State<AppShell> {
         ),
       ),
       onDrawerChanged: (isOpen) {
-        if (isOpen) _showActiveModule();
+        if (isOpen) {
+          _showActiveModule();
+          unawaited(context.read<NavBadgesCubit>().refresh());
+        }
       },
       body: AppBackground(
         child: SafeArea(

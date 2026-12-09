@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/app/shell/app_shell.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
+import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
@@ -16,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 GoRouter createAppRouter({
   required SidebarCubit Function() createSidebarCubit,
+  required NavBadgesCubit Function() createNavBadgesCubit,
   required String version,
 }) {
   return GoRouter(
@@ -46,8 +48,11 @@ GoRouter createAppRouter({
           ),
         ),
       ShellRoute(
-        builder: (context, state, child) => BlocProvider(
-          create: (_) => createSidebarCubit(),
+        builder: (context, state, child) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => createSidebarCubit()),
+            BlocProvider(create: (_) => createNavBadgesCubit()),
+          ],
           child: AppShell(path: state.uri.path, version: version, child: child),
         ),
         routes: [

@@ -114,6 +114,7 @@
     "gallery_saved": "Changes saved",
     "gallery_dialog": "Confirm action",
     "gallery_confirm_message": "Delete this sample record?",
-    "gallery_sheet": "Open sheet"
+    "gallery_sheet": "Open sheet",
+    "nav_pending_count": "{} pending"
   }
 }
