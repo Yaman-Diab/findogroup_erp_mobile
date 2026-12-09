@@ -7,7 +7,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 <!-- TABLE:START -->
 | ID | Task | Depends | Status | Prompt | Note |
 |---|---|---|---|---|---|
-| T01 | Project setup & core | - | 🔄 | docs/ai/prompts/T01_setup_core.md | resume at step 8 |
+| T01 | Project setup & core | - | ✅ | docs/ai/prompts/T01_setup_core.md |  |
 | T02 | Design tokens & theme | T01 | ⬜ | docs/ai/prompts/T02_tokens_theme.md |  |
 | T03 | Core widgets & gallery | T02 | ⬜ | docs/ai/prompts/T03_core_widgets.md |  |
 | T04 | Navigation registry & router | T03 | ⬜ | docs/ai/prompts/T04_nav_registry_router.md |  |
@@ -42,7 +42,10 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-Nothing built yet. Start with T01.
+After T01: sl in lib/app/di.dart registers AppConfig and Clock; FixedClock.mock() starts December 8, 2026 at 09:00.
+Failure types and FailureMapper in lib/core/error; guard() in lib/core/result.
+Existing design, sidebar and registry are from the initial project and still need each task’s acceptance checks.
+Flutter package setup is cached. Use tools/check.ps1 to validate each step.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -56,3 +59,12 @@ Nothing built yet. Start with T01.
 <!-- ASSUMPTIONS:END -->
 
 ## Reports (appended by `progress.py report`, one per task)
+
+### T01 — Project setup & core 🔄 (2026-12-09)
+Result: PASS
+Built: strict Flutter setup, feature skeleton, Clock, config, typed failures, bilingual common keys and DI.
+Files: primary paths lib/core/clock, lib/core/error, lib/core/config, lib/app/di.dart, test/core.
+Tests: fixed clock and failure mapper, extended architecture and DI. Total passing: 17. Check: PASS.
+Assumptions: Latin digits and EGP labels. Checks use cached packages.
+Deviations from the prompt: existing working shell remains the Arabic startup view. Common keys were added alongside its existing navigation translations.
+Known issues: none.
