@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+
+abstract final class AppIcons {
+  static const workspace = Icons.home_outlined;
+  static const sales = Icons.trending_up_rounded;
+  static const clients = Icons.handshake_rounded;
+  static const projects = Icons.snippet_folder_rounded;
+  static const menu = Icons.menu_rounded;
+  static const expand = Icons.keyboard_arrow_down_rounded;
+  static const collapse = Icons.keyboard_arrow_up_rounded;
+  static const empty = Icons.inbox_rounded;
+  static const error = Icons.error_outline_rounded;
+  static const search = Icons.search_rounded;
+  static const next = Icons.arrow_forward_rounded;
+  static const language = Icons.language_rounded;
+  static const check = Icons.check_circle_outline_rounded;
+  static const add = Icons.add_rounded;
+  static const mail = Icons.mail_outline_rounded;
+}

@@ -1,0 +1,24 @@
+import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
+import 'package:findo_erp/core/design_system/tokens/app_gradients.dart';
+import 'package:flutter/widgets.dart';
+
+class AppBackground extends StatelessWidget {
+  const AppBackground({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppColors.paper,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          for (final gradient in AppGradients.pageLayers)
+            DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
+          child,
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,33 @@
+import 'package:findo_erp/app/di.dart';
+import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/core/config/app_config.dart';
+import 'package:findo_erp/core/data/example_fake_data_source.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('DI resolves core services and router as singletons and cubits as factories', () async {
+    final locator = GetIt.asNewInstance();
+    addTearDown(locator.reset);
+    setupCoreDependencies(locator: locator);
+
+    final config = locator<AppConfig>();
+    final example = locator<ExampleFakeDataSource>();
+    final router = locator<GoRouter>();
+    final firstCubit = locator<SidebarCubit>();
+    final secondCubit = locator<SidebarCubit>();
+    addTearDown(firstCubit.close);
+    addTearDown(secondCubit.close);
+
+    expect(config, same(locator<AppConfig>()));
+    expect(config.isMock, isTrue);
+    expect(config.currencyCode, 'EGP');
+    expect(example, same(locator<ExampleFakeDataSource>()));
+    expect(await example.load(), {'schema_version': 1});
+    expect(router, same(locator<GoRouter>()));
+    expect(firstCubit, isNot(same(secondCubit)));
+  });
+}

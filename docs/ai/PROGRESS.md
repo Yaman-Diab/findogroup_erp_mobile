@@ -1,0 +1,56 @@
+# PROGRESS — single source of truth (maintained with `python tools/progress.py`)
+
+Legend: ⬜ todo · 🔄 doing · ✅ done · ✅* done but unverified (could not run Flutter) · ⛔ blocked
+Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `block`, `note`, `assume`, `handoff`, `report` (see `tools/progress.py`).
+
+## Task table
+<!-- TABLE:START -->
+| ID | Task | Depends | Status | Prompt | Note |
+|---|---|---|---|---|---|
+| T01 | Project setup & core | - | 🔄 | docs/ai/prompts/T01_setup_core.md |  |
+| T02 | Design tokens & theme | T01 | ⬜ | docs/ai/prompts/T02_tokens_theme.md |  |
+| T03 | Core widgets & gallery | T02 | ⬜ | docs/ai/prompts/T03_core_widgets.md |  |
+| T04 | Navigation registry & router | T03 | ⬜ | docs/ai/prompts/T04_nav_registry_router.md |  |
+| T05 | Sidebar drawer (start edge) | T04 | ⬜ | docs/ai/prompts/T05_sidebar_drawer.md |  |
+| T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ⬜ | docs/ai/prompts/T06_record_engine.md |  |
+| T07 | Mock data generator | T06 | ⬜ | docs/ai/prompts/T07_mock_data.md |  |
+| T08 | Generic record list | T03, T06, T07 | ⬜ | docs/ai/prompts/T08_generic_list.md |  |
+| T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
+| T10 | Generic record detail | T08, T09 | ⬜ | docs/ai/prompts/T10_generic_detail.md |  |
+| T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
+| T12 | Workspace: My dashboard + counts | T05, T10 | ⬜ | docs/ai/prompts/T12_ws_dashboard.md |  |
+| T13 | Workspace: My tasks + My files | T10, T11 | ⬜ | docs/ai/prompts/T13_ws_tasks_files.md |  |
+| T14 | Workspace: My calendar | T11 | ⬜ | docs/ai/prompts/T14_ws_calendar.md |  |
+| T15 | Workspace: My approvals + Notifications | T10 | ⬜ | docs/ai/prompts/T15_ws_approvals_notifs.md |  |
+| T16 | Sales: Leads + Sales activities | T10, T11 | ⬜ | docs/ai/prompts/T16_sales_leads_activities.md |  |
+| T17 | Sales: Contacts & companies + Opportunities | T16 | ⬜ | docs/ai/prompts/T17_sales_contacts_opps.md |  |
+| T18 | Sales: Sales pipeline | T09, T16 | ⬜ | docs/ai/prompts/T18_sales_pipeline.md |  |
+| T19 | Sales: Quotations & proposals + Services & prices | T11 | ⬜ | docs/ai/prompts/T19_sales_proposals_services.md |  |
+| T20 | Sales: Sales dashboard + Sales analytics | T16, T17, T18 | ⬜ | docs/ai/prompts/T20_sales_dashboard_analytics.md |  |
+| T21 | Clients: Client accounts + client 360 | T10 | ⬜ | docs/ai/prompts/T21_clients_accounts.md |  |
+| T22 | Clients: Contracts + Scope of work | T21 | ⬜ | docs/ai/prompts/T22_clients_contracts_scope.md |  |
+| T23 | Clients: Onboarding + Customer success + Change requests | T21 | ⬜ | docs/ai/prompts/T23_clients_onboarding_cs_changes.md |  |
+| T24 | Clients: Renewals & upselling + Client portal | T21, T09 | ⬜ | docs/ai/prompts/T24_clients_renewals_portal.md |  |
+| T25 | Projects: Project portfolio + Project details | T10 | ⬜ | docs/ai/prompts/T25_proj_portfolio_details.md |  |
+| T26 | Projects: Requirements + Milestones + Client acceptance | T25 | ⬜ | docs/ai/prompts/T26_proj_req_milestones_accept.md |  |
+| T27 | Projects: Tasks & sprints | T25, T09 | ⬜ | docs/ai/prompts/T27_proj_tasks_sprints.md |  |
+| T28 | Projects: Resource planning + Timesheets | T25 | ⬜ | docs/ai/prompts/T28_proj_resources_timesheets.md |  |
+| T29 | Projects: Risks & issues + Project profitability | T28 | ⬜ | docs/ai/prompts/T29_proj_risks_profitability.md |  |
+| T30 | Cross-module QA & hardening | T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29 | ⬜ | docs/ai/prompts/T30_qa_matrix.md |  |
+| T31 | Handover docs & API readiness | T30 | ⬜ | docs/ai/prompts/T31_handover_docs.md |  |
+<!-- TABLE:END -->
+
+## Current handoff (replaced by every finished task)
+<!-- HANDOFF:START -->
+Nothing built yet. Start with T01.
+<!-- HANDOFF:END -->
+
+## Assumptions & decisions (one line each; verify against the real backend later)
+- Mapping of entities to the 4 modules is ours (the real one comes from GET /catalog).
+- GET /home, /calendar, /approvals, /search have no documented response shape: mocked.
+- Sales dashboard, Sales analytics, Project profitability: no endpoint; computed client-side from lists.
+- Client portal: no endpoint; information screen only. Scope of work: mapped to `requirements` (unconfirmed).
+- Auth screens (login, reset password, device list) are out of scope for this phase.
+<!-- ASSUMPTIONS:END -->
+
+## Reports (appended by `progress.py report`, one per task)
