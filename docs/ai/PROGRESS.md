@@ -14,7 +14,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T05 | Sidebar drawer (start edge) | T04 | ✅ | docs/ai/prompts/T05_sidebar_drawer.md |  |
 | T06 | Mock engine: EntityConfig, models, FakeRecordsRepository | T04 | ✅ | docs/ai/prompts/T06_record_engine.md |  |
 | T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
-| T08 | Generic record list | T03, T06, T07 | 🔄 | docs/ai/prompts/T08_generic_list.md | resume at step 6 |
+| T08 | Generic record list | T03, T06, T07 | ✅ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ⬜ | docs/ai/prompts/T09_shared_components.md |  |
 | T10 | Generic record detail | T08, T09 | ⬜ | docs/ai/prompts/T10_generic_detail.md |  |
 | T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
@@ -42,9 +42,9 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 
 ## Current handoff (replaced by every finished task)
 <!-- HANDOFF:START -->
-After T07: all 26 entity assets and session.json exist in assets/mock. Run python tools/gen_mock.py and tools/validate_mock.py to regenerate and check.
-RecordAssetSource reads the generated data directly. The bundled assets smoke test queries every entity through RecordsRepository.
-Mock personnel IDs match MockSession by design.
+After T08: RecordListPage takes entityKey, optional RecordQuery and action callbacks. It resolves an EntityConfig from EntityRegistry and loads through the injected RecordListFactory.
+RecordListView is embeddable with a RecordListCubit provider. RecordCard and RecordFieldValue share metadata-driven formatting.
+The shell exposes /r/:entity and the Leads navigation entry uses this list. AppFormat handles EGP, Latin digits and relative due dates.
 <!-- HANDOFF:END -->
 
 ## Assumptions & decisions (one line each; verify against the real backend later)
@@ -128,3 +128,12 @@ Tests: MOCK OK, stable hashes across two runs, repository smoke test. Total pass
 Assumptions: fictional records and reserved example.invalid placeholder links.
 Deviations from the prompt: none.
 Known issues: none.
+
+### T08 — Generic record list 🔄 (2026-12-09)
+Result: ✅
+Built: paginated searchable lists, stage and mine filters, sort sheet, typed cards, formatting and Leads integration.
+Files: key paths lib/features/records/presentation, lib/core/format/app_format.dart, lib/app/router/app_router.dart, test/features.
+Tests: 12 added across formats, list logic, UI states, layout matrix and routing. Total passing: 51. Check: PASS.
+Assumptions: Latin digits and DD/MM/YYYY. Detail and form callbacks are wired when those routes are introduced.
+Deviations from the prompt: none.
+Known issues: record detail and create routes are planned in T10 and T11.
