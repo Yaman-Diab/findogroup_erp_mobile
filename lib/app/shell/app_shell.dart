@@ -3,7 +3,9 @@ import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/sidebar/app_sidebar.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
+import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
+import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -71,7 +73,11 @@ class _AppShellState extends State<AppShell> {
               Builder(
                 builder: (scaffoldContext) => AppPageHeader(
                   title: context.tr(titleKey),
-                  onMenuPressed: Scaffold.of(scaffoldContext).openDrawer,
+                  leading: AppIconButton(
+                    icon: AppIcons.menu,
+                    tooltip: context.tr('common.open_menu'),
+                    onPressed: Scaffold.of(scaffoldContext).openDrawer,
+                  ),
                 ),
               ),
               Expanded(child: widget.child),
