@@ -39,6 +39,7 @@ class RecordDetailView extends StatelessWidget {
     this.onOpenRecord,
     this.onEdit,
     this.onDeleted,
+    this.onBackToList,
   });
 
   final EntityConfig config;
@@ -46,6 +47,7 @@ class RecordDetailView extends StatelessWidget {
   final OpenRecord? onOpenRecord;
   final VoidCallback? onEdit;
   final VoidCallback? onDeleted;
+  final VoidCallback? onBackToList;
 
   @override
   Widget build(BuildContext context) {

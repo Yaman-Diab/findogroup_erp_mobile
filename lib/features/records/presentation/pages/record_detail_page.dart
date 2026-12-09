@@ -51,6 +51,7 @@ class RecordDetailPage extends StatelessWidget {
         onEdit: () =>
             unawaited(context.push<void>(recordEditPath(entityKey, id))),
         onDeleted: () => context.go(recordListPath(entityKey)),
+        onBackToList: () => context.go(recordListPath(entityKey)),
       ),
     );
   }

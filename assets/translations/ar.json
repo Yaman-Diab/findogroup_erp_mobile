@@ -188,7 +188,8 @@
     "record_confirm_delete": "هل تريد حذف هذا السجل؟",
     "record_deleted": "تم حذف السجل",
     "record_action_done": "تم تحديث السجل",
-    "record_reload": "إعادة تحميل السجل"
+    "record_reload": "إعادة تحميل السجل",
+    "record_back_to_list": "العودة إلى القائمة"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
