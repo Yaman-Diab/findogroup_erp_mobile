@@ -10,7 +10,9 @@ import 'package:findo_erp/features/records/data/mock_behavior.dart';
 import 'package:findo_erp/features/records/data/record_asset_source.dart';
 import 'package:findo_erp/features/records/domain/default_entity_registry.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
+import 'package:findo_erp/features/records/domain/record_query.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
+import 'package:findo_erp/features/records/presentation/cubit/record_list_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +38,13 @@ void main() {
 
     expect(config, same(locator<AppConfig>()));
     expect(config.isMock, isTrue);
+    final leadConfig = defaultEntityRegistry['leads']!;
+    final listCubit = locator<RecordListCubit>(
+      param1: leadConfig,
+      param2: const RecordQuery(),
+    );
+    addTearDown(listCubit.close);
+    expect(listCubit.config, same(leadConfig));
     expect(locator<EntityRegistry>(), same(defaultEntityRegistry));
     expect(locator<MockBehavior>(), same(locator<MockBehavior>()));
     expect(locator<RecordAssetSource>(), same(locator<RecordAssetSource>()));

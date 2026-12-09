@@ -16,6 +16,7 @@ import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:findo_erp/features/records/data/mock_behavior.dart';
+import 'package:findo_erp/features/records/presentation/widgets/record_card.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_list_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -224,6 +225,28 @@ void main() {
     expect(
       find.ancestor(of: gallery, matching: find.byType(Scaffold)),
       findsOneWidget,
+    );
+  });
+
+  testWidgets('the record route and Leads screen use the same mock records', (
+    tester,
+  ) async {
+    final router = await _mountApp(tester, locale: AppLocalization.english);
+    router.go('/r/leads');
+    await tester.pumpAndSettle();
+    expect(find.byType(RecordListView), findsOneWidget);
+    expect(find.byType(RecordCard), findsWidgets);
+    expect(
+      tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+      'Leads',
+    );
+
+    router.go('/sales/leads');
+    await tester.pumpAndSettle();
+    expect(find.byType(RecordCard), findsWidgets);
+    expect(
+      tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+      'Leads',
     );
   });
 
