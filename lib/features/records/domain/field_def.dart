@@ -40,7 +40,13 @@ final class FieldDef {
   final String? entityKey;
   final List<FieldChoice> choices;
 
-  String labelKey(String entity) => 'field.$entity.$key';
+  String get _labelSegment => key.replaceAllMapped(
+    RegExp(r'[A-Z]'),
+    (match) => '_${match[0]!.toLowerCase()}',
+  );
 
-  String choiceKey(String entity, int value) => 'choice.$entity.$key.$value';
+  String labelKey(String entity) => 'field.$entity.$_labelSegment';
+
+  String choiceKey(String entity, int value) =>
+      'choice.$entity.$_labelSegment.$value';
 }

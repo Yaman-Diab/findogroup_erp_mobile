@@ -27,7 +27,7 @@ final class EntityConfig {
     this.isPipeline = false,
     this.pickerOnly = false,
     this.relatedEntities = const [],
-  }) : assert(cardFields.length <= 3);
+  });
 
   final String key;
   final String labelKey;
