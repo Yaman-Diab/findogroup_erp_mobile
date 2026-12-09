@@ -26,15 +26,19 @@ void main() {
       ...items.map((item) => item.labelKey),
     ];
 
-    expect(moduleRegistry.length, greaterThanOrEqualTo(4));
-    expect(items.length, greaterThanOrEqualTo(33));
+    expect(moduleRegistry, hasLength(4));
+    expect(items, hasLength(33));
     expect(keys.toSet(), hasLength(keys.length));
     expect(labels.toSet(), hasLength(labels.length));
     expect(moduleItemsByPath, hasLength(items.length));
     expect(firstModulePath, moduleRegistry.first.items.first.path);
     for (final item in items) {
       expect(Uri.parse(item.path).pathSegments, hasLength(2));
-      expect(moduleItemsByPath[item.path]?.item, same(item));
+      expect(currentModuleAndItem(item.path)?.item, same(item));
+      expect(
+        currentModuleAndItem('${item.path}?tab=summary')?.item,
+        same(item),
+      );
     }
     expect(arabic.keys, containsAll(labels));
     expect(english.keys, containsAll(labels));

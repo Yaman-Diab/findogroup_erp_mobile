@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:findo_erp/app/app.dart';
 import 'package:findo_erp/app/di.dart';
+import 'package:findo_erp/app/shell/app_shell.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_item_tile.dart';
@@ -196,6 +197,26 @@ void main() {
     await tester.tap(find.text(_common(locale, 'go_home')));
     await tester.pumpAndSettle();
     expect(router.routeInformationProvider.value.uri.path, firstModulePath);
+  });
+
+  testWidgets('the debug gallery has its own scaffold outside the shell', (
+    tester,
+  ) async {
+    final router = await _mountApp(tester);
+    router.go('/gallery');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final gallery = find.byType(GalleryPage);
+    expect(gallery, findsOneWidget);
+    expect(
+      find.ancestor(of: gallery, matching: find.byType(AppShell)),
+      findsNothing,
+    );
+    expect(
+      find.ancestor(of: gallery, matching: find.byType(Scaffold)),
+      findsOneWidget,
+    );
   });
 
   for (final locale in AppLocalization.supportedLocales) {
