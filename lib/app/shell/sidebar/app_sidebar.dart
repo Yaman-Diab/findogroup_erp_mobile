@@ -1,19 +1,16 @@
 import 'dart:math' as math;
 
-import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/app/shell/sidebar/sidebar_footer.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_item_tile.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_module_tile.dart';
 import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
-import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
-import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppSidebar extends StatelessWidget {
   const AppSidebar({
@@ -33,14 +30,7 @@ class AppSidebar extends StatelessWidget {
     final expandedKey = context.select(
       (SidebarCubit cubit) => cubit.state.expandedModuleKey,
     );
-    final inset = AppSpacing.md.w;
-    final isArabic = context.locale == AppLocalization.arabic;
-    final nextLocale = isArabic
-        ? AppLocalization.english
-        : AppLocalization.arabic;
-    final languageLabel = context.tr(
-      isArabic ? 'common.language_en' : 'common.language_ar',
-    );
+    final inset = context.spacing.scaled(AppSpacing.md);
 
     return Drawer(
       width: math.min(
@@ -103,36 +93,7 @@ class AppSidebar extends StatelessWidget {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacing.lg,
-                    AppSpacing.xs,
-                    AppSpacing.lg,
-                    AppSpacing.md,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Divider(
-                        height: AppSpacing.xs,
-                        color: AppColors.line,
-                      ),
-                      TextButton.icon(
-                        onPressed: () => context.setLocale(nextLocale),
-                        icon: const Icon(AppIcons.language),
-                        label: Text(
-                          languageLabel,
-                          semanticsLabel:
-                              '${context.tr('common.language')} $languageLabel',
-                        ),
-                      ),
-                      Text(
-                        context.tr('common.version', args: [version]),
-                        style: context.texts.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
+                SidebarFooter(version: version),
               ],
             ),
           ),
