@@ -16,7 +16,7 @@ Do not edit the table by hand. Commands: `next`, `status`, `start`, `done`, `blo
 | T07 | Mock data generator | T06 | ✅ | docs/ai/prompts/T07_mock_data.md |  |
 | T08 | Generic record list | T03, T06, T07 | ✅ | docs/ai/prompts/T08_generic_list.md |  |
 | T09 | Shared components: board, sheets, pickers | T03, T06 | ✅ | docs/ai/prompts/T09_shared_components.md |  |
-| T10 | Generic record detail | T08, T09 | 🔄 | docs/ai/prompts/T10_generic_detail.md | resume at step 3 |
+| T10 | Generic record detail | T08, T09 | 🔄 | docs/ai/prompts/T10_generic_detail.md | resume at step 4 |
 | T11 | Generic record form | T09, T10 | ⬜ | docs/ai/prompts/T11_generic_form.md |  |
 | T12 | Workspace: My dashboard + counts | T05, T10 | ⬜ | docs/ai/prompts/T12_ws_dashboard.md |  |
 | T13 | Workspace: My tasks + My files | T10, T11 | ⬜ | docs/ai/prompts/T13_ws_tasks_files.md |  |

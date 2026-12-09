@@ -17,6 +17,7 @@ import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:findo_erp/features/records/data/mock_behavior.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_card.dart';
+import 'package:findo_erp/features/records/presentation/widgets/record_detail_view.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_list_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -250,6 +251,24 @@ void main() {
     );
   });
 
+  testWidgets('opening a mock lead shows its detail through the shell', (
+    tester,
+  ) async {
+    final router = await _mountApp(tester, locale: AppLocalization.english);
+    router.go('/sales/leads');
+    await tester.pumpAndSettle();
+
+    final first = tester.widget<RecordCard>(find.byType(RecordCard).first);
+    await tester.tap(find.text(first.record.name));
+    await tester.pumpAndSettle();
+    expect(
+      GoRouterState.of(tester.element(find.byType(RecordDetailView))).uri.path,
+      '/r/leads/${first.record.id}',
+    );
+    expect(find.byType(RecordDetailView), findsOneWidget);
+    expect(find.text(first.record.name).hitTestable(), findsOneWidget);
+  });
+
   testWidgets('drawer badges show the unread and pending mock counts', (
     tester,
   ) async {
@@ -344,7 +363,13 @@ Future<GoRouter> _mountApp(
         File('assets/translations/${locale.languageCode}.json')
             .readAsBytesSync(),
       ),
-    for (final entity in ['leads', 'employees', 'campaigns'])
+    for (final entity in [
+      'leads',
+      'employees',
+      'campaigns',
+      'activities',
+      'deals',
+    ])
       'assets/mock/$entity.json': ByteData.sublistView(
         File('assets/mock/$entity.json').readAsBytesSync(),
       ),

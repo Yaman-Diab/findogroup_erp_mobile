@@ -62,12 +62,18 @@ class RecordDetailView extends StatelessWidget {
           );
         }
         if (detail == null) {
+          final failure = state.failure;
+          final permanent =
+              failure is NotFound ||
+              failure is Forbidden ||
+              failure is Unauthorized;
           return Center(
             child: ErrorState(
-              title: context.tr(
-                state.failure?.messageKey ?? 'common.error_generic',
-              ),
-              onAction: cubit.load,
+              title: context.tr(failure?.messageKey ?? 'common.error_generic'),
+              actionLabel: permanent
+                  ? context.tr('common.record_back_to_list')
+                  : null,
+              onAction: permanent ? onBackToList : cubit.load,
             ),
           );
         }
