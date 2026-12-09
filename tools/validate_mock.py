@@ -164,7 +164,8 @@ def main():
     issues = []
     tables = read_records(issues)
     validate_schema(load(), tables, issues)
-    validate_relationships(tables, issues)
+    if not issues:
+        validate_relationships(tables, issues)
     if issues:
         for issue in issues[:12]:
             print(issue)

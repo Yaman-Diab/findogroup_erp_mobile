@@ -1,0 +1,579 @@
+{
+  "data": [
+    {
+      "id": "01M9AE35M00000133MG2TDV39D",
+      "code": "PRP-0001",
+      "name": "عرض تطوير الواجهة 1",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-08-25T09:00:00",
+      "updated_at": "2026-09-13T14:00:00",
+      "client": "01M9AE35M0000005KJ948ZM3VW",
+      "deal": "01M9AE35M000000VJZ67ECG2CJ",
+      "due": "2026-12-22",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": {
+        "id": "01M9AE35M00002E429QCKR410W",
+        "name": "details-1.pdf",
+        "size": 48128,
+        "mime": "application/pdf",
+        "url": "https://files.example.invalid/01M9AE35M00002E429QCKR410W.pdf",
+        "image": false
+      },
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000013BFNGYW8N1D",
+      "code": "PRP-0002",
+      "name": "عرض تشغيل المنصة 1",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000002",
+      "created_at": "2026-09-08T09:00:00",
+      "updated_at": "2026-10-03T14:00:00",
+      "client": "01M9AE35M0000005THBK3FWSXC",
+      "deal": "01M9AE35M000000VVHEFFPVEQE",
+      "due": "2026-12-14",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000013N6YV7DFWQ4",
+      "code": "PRP-0003",
+      "name": "عرض دعم ربع سنوي 1",
+      "status": 2,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000003",
+      "created_at": "2026-07-24T09:00:00",
+      "updated_at": "2026-09-30T14:00:00",
+      "client": "01M9AE35M00000065P2TBZ9743",
+      "deal": "01M9AE35M000000W04TYCR25J0",
+      "due": "2027-01-08",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000013ZH19GK22R1",
+      "code": "PRP-0004",
+      "name": "عرض تطوير الواجهة 2",
+      "status": 3,
+      "lock_version": 1,
+      "created_by": "01M9AE35M00000012XC2PDX6ED",
+      "created_at": "2026-08-03T09:00:00",
+      "updated_at": "2026-08-23T14:00:00",
+      "client": "01M9AE35M000000697T2M5VNK8",
+      "deal": "01M9AE35M000000WDFBGNNYEAW",
+      "due": "2026-11-24",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M00000141Z5DWA3G6V",
+      "code": "PRP-0005",
+      "name": "عرض تشغيل المنصة 2",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01M9AE35M00000018Y018G06PX",
+      "created_at": "2026-10-16T09:00:00",
+      "updated_at": "2026-12-08T14:00:00",
+      "client": "01M9AE35M0000006HCJM74XV8Z",
+      "deal": "01M9AE35M000000WJ7F6WF8W2D",
+      "due": "2026-12-22",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": {
+        "id": "01M9AE35M00002E5453V1ADNWE",
+        "name": "details-5.pdf",
+        "size": 48128,
+        "mime": "application/pdf",
+        "url": "https://files.example.invalid/01M9AE35M00002E5453V1ADNWE.pdf",
+        "image": false
+      },
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M00000149BRZ3BBMK9",
+      "code": "PRP-0006",
+      "name": "عرض دعم ربع سنوي 2",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000001KJPJEZD3K9",
+      "created_at": "2026-08-01T09:00:00",
+      "updated_at": "2026-10-01T14:00:00",
+      "client": "01M9AE35M0000006SC1M3PWNV9",
+      "deal": "01M9AE35M000000WZCBYDV2KQ7",
+      "due": "2026-12-14",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000014JBXVX10TBZ",
+      "code": "PRP-0007",
+      "name": "عرض تطوير الواجهة 3",
+      "status": 3,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000001WSTMXY5T3W",
+      "created_at": "2026-07-21T09:00:00",
+      "updated_at": "2026-10-25T14:00:00",
+      "client": "01M9AE35M00000071QDHBCHEHK",
+      "deal": "01M9AE35M000000X7GWJNAJ922",
+      "due": "2026-12-19",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000014RQ2MNAKYPP",
+      "code": "PRP-0008",
+      "name": "عرض تشغيل المنصة 3",
+      "status": 2,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000002473P2A878Z",
+      "created_at": "2026-08-25T09:00:00",
+      "updated_at": "2026-10-14T14:00:00",
+      "client": "01M9AE35M0000007976YXG1CMQ",
+      "deal": "01M9AE35M000000XD245BATC21",
+      "due": "2026-12-13",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M00000150QEMQ5GWKT",
+      "code": "PRP-0009",
+      "name": "عرض دعم ربع سنوي 3",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000002EWJYCQG9CG",
+      "created_at": "2026-10-19T09:00:00",
+      "updated_at": "2026-11-08T14:00:00",
+      "client": "01M9AE35M0000007HG139TXGVX",
+      "deal": "01M9AE35M000000XNM36RZFD05",
+      "due": "2026-12-01",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": {
+        "id": "01M9AE35M00002E649ZHZ3B6B5",
+        "name": "details-9.pdf",
+        "size": 48128,
+        "mime": "application/pdf",
+        "url": "https://files.example.invalid/01M9AE35M00002E649ZHZ3B6B5.pdf",
+        "image": false
+      },
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000015END28GKYDR",
+      "code": "PRP-0010",
+      "name": "عرض تطوير الواجهة 4",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000002N7PAJGHMHN",
+      "created_at": "2026-11-06T09:00:00",
+      "updated_at": "2026-12-08T14:00:00",
+      "client": "01M9AE35M0000007YT9MB13PW4",
+      "deal": "01M9AE35M000000XYJZ5EMBDF9",
+      "due": "2026-11-26",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000015H7DN93FARK",
+      "code": "PRP-0011",
+      "name": "عرض تشغيل المنصة 4",
+      "status": 3,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000002T3P2FA8ZJK",
+      "created_at": "2026-09-12T09:00:00",
+      "updated_at": "2026-12-08T14:00:00",
+      "client": "01M9AE35M000000807S0NVK27F",
+      "deal": "01M9AE35M000000Y3D0P4HB9MS",
+      "due": "2026-11-22",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000015SJAWQ4R1GC",
+      "code": "PRP-0012",
+      "name": "عرض دعم ربع سنوي 4",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01M9AE35M000000371DJ91E1H6",
+      "created_at": "2026-07-18T09:00:00",
+      "updated_at": "2026-10-13T14:00:00",
+      "client": "01M9AE35M0000008A1A9MMP6MM",
+      "deal": "01M9AE35M000000Y9FZ4RHVVWZ",
+      "due": "2026-12-29",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M000001664KEGBESMY",
+      "code": "PRP-0013",
+      "name": "عرض تطوير الواجهة 5",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000003F8GSR0B96R",
+      "created_at": "2026-07-12T09:00:00",
+      "updated_at": "2026-07-18T14:00:00",
+      "client": "01M9AE35M0000008G1NWZHC6AE",
+      "deal": "01M9AE35M000000YKHHD84QR11",
+      "due": "2026-12-12",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": {
+        "id": "01M9AE35M00002E763Z8KGD718",
+        "name": "details-13.pdf",
+        "size": 48128,
+        "mime": "application/pdf",
+        "url": "https://files.example.invalid/01M9AE35M00002E763Z8KGD718.pdf",
+        "image": false
+      },
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000016FFMGP1P91W",
+      "code": "PRP-0014",
+      "name": "عرض تشغيل المنصة 5",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000003QFJPBZDM9F",
+      "created_at": "2026-09-18T09:00:00",
+      "updated_at": "2026-10-13T14:00:00",
+      "client": "01M9AE35M0000008T5AZRH4XMM",
+      "deal": "01M9AE35M000000YVYTZ1RZPPR",
+      "due": "2026-12-21",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000016H9WE0BE198",
+      "code": "PRP-0015",
+      "name": "عرض دعم ربع سنوي 5",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01M9AE35M0000003V4CPGWGVVZ",
+      "created_at": "2026-09-12T09:00:00",
+      "updated_at": "2026-10-12T14:00:00",
+      "client": "01M9AE35M00000092JN2K60PHY",
+      "deal": "01M9AE35M000000Z75JNYA8W94",
+      "due": "2026-12-16",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000016YGGKZQWMAJ",
+      "code": "PRP-0016",
+      "name": "عرض تطوير الواجهة 6",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000001",
+      "created_at": "2026-10-25T09:00:00",
+      "updated_at": "2026-12-08T14:00:00",
+      "client": "01M9AE35M0000009B8TQP2MJ3J",
+      "deal": "01M9AE35M000000ZCV3QVJME72",
+      "due": "2027-01-06",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M00000172TKGZMBA3N",
+      "code": "PRP-0017",
+      "name": "عرض تشغيل المنصة 6",
+      "status": 2,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000002",
+      "created_at": "2026-07-29T09:00:00",
+      "updated_at": "2026-11-20T14:00:00",
+      "client": "01M9AE35M0000009JC9H9XY0BG",
+      "deal": "01M9AE35M000000ZM2PJQVBQH2",
+      "due": "2026-11-29",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": {
+        "id": "01M9AE35M00002E81XK55THM26",
+        "name": "details-17.pdf",
+        "size": 48128,
+        "mime": "application/pdf",
+        "url": "https://files.example.invalid/01M9AE35M00002E81XK55THM26.pdf",
+        "image": false
+      },
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000017BDRKQ850VN",
+      "code": "PRP-0018",
+      "name": "عرض دعم ربع سنوي 6",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01KD0000000000000000000003",
+      "created_at": "2026-10-26T09:00:00",
+      "updated_at": "2026-12-08T14:00:00",
+      "client": "01M9AE35M0000009VWJKW9B3WB",
+      "deal": "01M9AE35M000000ZR4AG3Y6J1Q",
+      "due": "2027-01-09",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000017G9CSD696CW",
+      "code": "PRP-0019",
+      "name": "عرض تطوير الواجهة 7",
+      "status": 1,
+      "lock_version": 1,
+      "created_by": "01M9AE35M00000012XC2PDX6ED",
+      "created_at": "2026-07-13T09:00:00",
+      "updated_at": "2026-11-06T14:00:00",
+      "client": "01M9AE35M0000005KJ948ZM3VW",
+      "deal": "01M9AE35M000001014V0S3NE5M",
+      "due": "2026-12-08",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    },
+    {
+      "id": "01M9AE35M0000017XE9YBMD30T",
+      "code": "PRP-0020",
+      "name": "عرض تشغيل المنصة 7",
+      "status": 0,
+      "lock_version": 1,
+      "created_by": "01M9AE35M00000018Y018G06PX",
+      "created_at": "2026-07-24T09:00:00",
+      "updated_at": "2026-10-22T14:00:00",
+      "client": "01M9AE35M0000005THBK3FWSXC",
+      "deal": "01M9AE35M0000010BG0V6RNTAE",
+      "due": "2027-01-03",
+      "items": [
+        {
+          "name": "جلسة تخطيط",
+          "qty": 2,
+          "price": 3500
+        },
+        {
+          "name": "مراجعة التصميم",
+          "qty": 1,
+          "price": 4800
+        }
+      ],
+      "attachment": null,
+      "notes": "متابعة في الاجتماع القادم."
+    }
+  ]
+}

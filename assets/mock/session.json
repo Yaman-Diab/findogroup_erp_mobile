@@ -1,0 +1,19 @@
+{
+  "personas": [
+    {
+      "role": "pm",
+      "employee_id": "01KD0000000000000000000001",
+      "name": "مريم حسن"
+    },
+    {
+      "role": "sales_manager",
+      "employee_id": "01KD0000000000000000000002",
+      "name": "عمر خالد"
+    },
+    {
+      "role": "developer",
+      "employee_id": "01KD0000000000000000000003",
+      "name": "سلمى شريف"
+    }
+  ]
+}

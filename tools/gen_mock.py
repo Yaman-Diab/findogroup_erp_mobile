@@ -207,6 +207,10 @@ def stage_for(entity, statuses, index, rng):
 
 
 def align_records(records, rng):
+    for campaign in records["campaigns"]:
+        start = date.fromisoformat(campaign["date"])
+        campaign["end"] = (start + timedelta(days=rng.randint(28, 84))).isoformat()
+
     for contract in records["contracts"]:
         start = TODAY - timedelta(days=rng.randint(110, 190))
         end = TODAY + timedelta(days=rng.randint(120, 260))
