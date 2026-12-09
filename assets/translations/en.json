@@ -99,6 +99,21 @@
     "error_forbidden": "You do not have permission for this action",
     "error_not_found": "Record not found",
     "error_conflict": "The record changed. Refresh and try again",
-    "error_validation": "Check the required fields"
+    "error_validation": "Check the required fields",
+    "gallery_notes": "Notes",
+    "gallery_notes_hint": "Add a short note",
+    "gallery_filters": "Filters",
+    "gallery_all": "All",
+    "gallery_done": "Done",
+    "gallery_list": "List",
+    "gallery_board": "Board",
+    "gallery_progress": "Progress",
+    "gallery_person": "Sara Ali",
+    "gallery_actions": "Actions",
+    "gallery_toast": "Show message",
+    "gallery_saved": "Changes saved",
+    "gallery_dialog": "Confirm action",
+    "gallery_confirm_message": "Delete this sample record?",
+    "gallery_sheet": "Open sheet"
   }
 }

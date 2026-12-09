@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/app/shell/app_shell.dart';
-import 'package:findo_erp/app/shell/gallery_page.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:flutter/foundation.dart';

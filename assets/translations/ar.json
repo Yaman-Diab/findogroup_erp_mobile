@@ -99,6 +99,21 @@
     "error_forbidden": "ليس لديك صلاحية لهذا الإجراء",
     "error_not_found": "السجل غير موجود",
     "error_conflict": "تغيّر السجل. حدّث الصفحة وحاول مجددًا",
-    "error_validation": "راجع الحقول المطلوبة"
+    "error_validation": "راجع الحقول المطلوبة",
+    "gallery_notes": "ملاحظات",
+    "gallery_notes_hint": "أضف ملاحظة قصيرة",
+    "gallery_filters": "عوامل التصفية",
+    "gallery_all": "الكل",
+    "gallery_done": "مكتمل",
+    "gallery_list": "قائمة",
+    "gallery_board": "لوحة",
+    "gallery_progress": "التقدم",
+    "gallery_person": "سارة علي",
+    "gallery_actions": "الإجراءات",
+    "gallery_toast": "عرض رسالة",
+    "gallery_saved": "تم حفظ التغييرات",
+    "gallery_dialog": "تأكيد الإجراء",
+    "gallery_confirm_message": "حذف السجل التجريبي؟",
+    "gallery_sheet": "فتح اللوحة"
   }
 }

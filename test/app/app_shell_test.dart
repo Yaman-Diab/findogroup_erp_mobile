@@ -4,15 +4,14 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:findo_erp/app/app.dart';
 import 'package:findo_erp/app/di.dart';
-import 'package:findo_erp/app/shell/gallery_page.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_item_tile.dart';
 import 'package:findo_erp/app/shell/sidebar/sidebar_module_tile.dart';
+import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
 import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
-import 'package:findo_erp/core/design_system/widgets/skeleton_box.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -225,12 +224,15 @@ void main() {
               .descendant(of: gallery, matching: find.byType(Scrollable))
               .first;
           await tester.scrollUntilVisible(
-            find.byType(SkeletonBox),
+            find.byKey(const ValueKey('gallery-skeleton')),
             330,
             scrollable: galleryScroll,
           );
           await tester.pump();
-          expect(find.byType(SkeletonBox).hitTestable(), findsOneWidget);
+          expect(
+            find.byKey(const ValueKey('gallery-skeleton')).hitTestable(),
+            findsOneWidget,
+          );
           expect(tester.takeException(), isNull);
 
           final longest = moduleRegistry.reduce(
