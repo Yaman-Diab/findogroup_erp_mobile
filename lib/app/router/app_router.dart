@@ -10,6 +10,7 @@ import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
 import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
+import 'package:findo_erp/core/design_system/widgets/empty_state.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
@@ -99,6 +100,12 @@ GoRouter createAppRouter({
                 RecordListPage(entityKey: state.pathParameters['entity']!),
           ),
 
+          GoRoute(
+            path: '/r/:entity/:id/edit',
+            builder: (context, _) => Center(
+              child: EmptyState(title: context.tr('common.record_edit')),
+            ),
+          ),
           GoRoute(
             name: 'record-detail',
             path: '/r/:entity/:id',

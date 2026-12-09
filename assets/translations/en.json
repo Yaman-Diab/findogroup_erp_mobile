@@ -183,7 +183,12 @@
     "record_components": "Record components",
     "record_sample_title": "Customer portal update",
     "record_sample_warning": "The delivery date is awaiting confirmation",
-    "record_attachments": "Attachments"
+    "record_attachments": "Attachments",
+    "record_edit": "Edit record",
+    "record_confirm_delete": "Delete this record?",
+    "record_deleted": "Record deleted",
+    "record_action_done": "Record updated",
+    "record_reload": "Reload record"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",

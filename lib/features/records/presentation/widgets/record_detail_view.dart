@@ -2,11 +2,15 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/widgets/app_avatar.dart';
+import 'package:findo_erp/core/design_system/widgets/app_button.dart';
+import 'package:findo_erp/core/design_system/widgets/app_toast.dart';
+import 'package:findo_erp/core/design_system/widgets/confirm_dialog.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/core/design_system/widgets/glass_card.dart';
 import 'package:findo_erp/core/design_system/widgets/section_header.dart';
 import 'package:findo_erp/core/design_system/widgets/skeleton_list.dart';
 import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
+import 'package:findo_erp/core/error/failure.dart';
 import 'package:findo_erp/core/state/load_status.dart';
 import 'package:findo_erp/features/records/domain/entity_config.dart';
 import 'package:findo_erp/features/records/domain/field_def.dart';
@@ -16,9 +20,11 @@ import 'package:findo_erp/features/records/presentation/cubit/record_detail_cubi
 import 'package:findo_erp/features/records/presentation/widgets/activity_timeline.dart';
 import 'package:findo_erp/features/records/presentation/widgets/attachment_tile.dart';
 import 'package:findo_erp/features/records/presentation/widgets/comments_section.dart';
+import 'package:findo_erp/features/records/presentation/widgets/decision_sheet.dart';
 import 'package:findo_erp/features/records/presentation/widgets/key_value_rows.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_field_value.dart';
 import 'package:findo_erp/features/records/presentation/widgets/related_records_section.dart';
+import 'package:findo_erp/features/records/presentation/widgets/stage_transition_sheet.dart';
 import 'package:findo_erp/features/records/presentation/widgets/warning_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,12 +94,24 @@ class RecordDetailView extends StatelessWidget {
       (field) => field.key != 'name' && field.type != FieldType.file,
     );
     return RefreshIndicator(
-      onRefresh: () => cubit.load(preserve: true),
+      onRefresh: state.busy ? () async {} : () => cubit.load(preserve: true),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
         children: [
           _header(context, detail),
+          const SizedBox(height: AppSpacing.md),
+          if (state.actionFailure is Conflict) ...[
+            WarningBanner(message: context.tr('common.error_conflict')),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                label: context.tr('common.record_reload'),
+                onPressed: cubit.load,
+              ),
+            ),
+          ],
+          _actions(context, cubit, state, detail),
           const SizedBox(height: AppSpacing.md),
           for (final warning in detail.warnings) ...[
             WarningBanner(message: context.tr(warning)),
@@ -146,6 +164,102 @@ class RecordDetailView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _actions(
+    BuildContext context,
+    RecordDetailCubit cubit,
+    RecordDetailState state,
+    RecordDetail detail,
+  ) {
+    final abilities = detail.abilities;
+    final blocked = state.busy || state.actionFailure is Conflict;
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      children: [
+        if (abilities.edit && onEdit != null)
+          AppButton(
+            label: context.tr('common.record_edit'),
+            tone: AppButtonTone.ghost,
+            onPressed: blocked ? null : onEdit,
+          ),
+        if (abilities.delete)
+          AppButton(
+            label: context.tr('common.delete'),
+            tone: AppButtonTone.danger,
+            onPressed: blocked ? null : () => _delete(context, cubit),
+          ),
+        if (abilities.transitions.isNotEmpty)
+          AppButton(
+            label: context.tr('common.record_move'),
+            tone: AppButtonTone.ghost,
+            onPressed: blocked
+                ? null
+                : () async {
+                    final stage = await StageTransitionSheet.show(
+                      context,
+                      config: config,
+                      abilities: abilities,
+                    );
+                    if (stage != null && context.mounted) {
+                      await _report(context, cubit, cubit.move(stage));
+                    }
+                  },
+          ),
+        if (abilities.approve)
+          AppButton(
+            label: context.tr('common.record_decision'),
+            onPressed: blocked
+                ? null
+                : () async {
+                    final decision = await DecisionSheet.show(context);
+                    if (decision != null && context.mounted) {
+                      await _report(
+                        context,
+                        cubit,
+                        cubit.decide(decision.decision, decision.note),
+                      );
+                    }
+                  },
+          ),
+      ],
+    );
+  }
+
+  Future<bool> _report(
+    BuildContext context,
+    RecordDetailCubit cubit,
+    Future<bool> operation, {
+    String successKey = 'common.record_action_done',
+  }) async {
+    final success = await operation;
+    if (!context.mounted) return success;
+    if (success) {
+      showAppToast(context, context.tr(successKey));
+    } else if (cubit.state.actionFailure case final Failure failure
+        when failure is! Conflict) {
+      showAppToast(context, context.tr(failure.messageKey));
+    }
+    return success;
+  }
+
+  Future<void> _delete(BuildContext context, RecordDetailCubit cubit) async {
+    final confirmed = await showConfirmDialog(
+      context,
+      title: context.tr('common.delete'),
+      message: context.tr('common.record_confirm_delete'),
+      confirmLabel: context.tr('common.delete'),
+      danger: true,
+    );
+    if (!confirmed || !context.mounted) return;
+    final removed = await _report(
+      context,
+      cubit,
+      cubit.delete(),
+      successKey: 'common.record_deleted',
+    );
+    if (removed && context.mounted) onDeleted?.call();
   }
 
   Widget _header(BuildContext context, RecordDetail detail) {

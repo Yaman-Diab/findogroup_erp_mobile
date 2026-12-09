@@ -47,7 +47,9 @@ class RecordDetailPage extends StatelessWidget {
         config: config,
         today: context.read<Clock>().now(),
         onOpenRecord: (entity, recordId) =>
-            context.go(recordDetailPath(entity, recordId)),
+            unawaited(context.push<void>(recordDetailPath(entity, recordId))),
+        onEdit: () =>
+            unawaited(context.push<void>(recordEditPath(entityKey, id))),
         onDeleted: () => context.go(recordListPath(entityKey)),
       ),
     );

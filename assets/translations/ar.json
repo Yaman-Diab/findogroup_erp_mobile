@@ -183,7 +183,12 @@
     "record_components": "مكوّنات السجلات",
     "record_sample_title": "تحديث بوابة العملاء",
     "record_sample_warning": "موعد التسليم بانتظار التأكيد",
-    "record_attachments": "المرفقات"
+    "record_attachments": "المرفقات",
+    "record_edit": "تعديل السجل",
+    "record_confirm_delete": "هل تريد حذف هذا السجل؟",
+    "record_deleted": "تم حذف السجل",
+    "record_action_done": "تم تحديث السجل",
+    "record_reload": "إعادة تحميل السجل"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
