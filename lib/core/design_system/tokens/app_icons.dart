@@ -9,6 +9,7 @@ abstract final class AppIcons {
   static const expand = Icons.keyboard_arrow_down_rounded;
   static const collapse = Icons.keyboard_arrow_up_rounded;
   static const empty = Icons.inbox_rounded;
+  static const warning = Icons.warning_amber_rounded;
   static const error = Icons.error_outline_rounded;
   static const delete = Icons.delete_outline_rounded;
   static const file = Icons.description_outlined;
