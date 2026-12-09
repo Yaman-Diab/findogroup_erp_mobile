@@ -14,6 +14,7 @@ class AppBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // Paint the warm foreground wash over the other radial layers.
           for (final gradient in AppGradients.pageBackground)
             DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
           child,

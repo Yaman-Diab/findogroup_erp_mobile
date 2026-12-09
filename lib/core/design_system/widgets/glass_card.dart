@@ -27,17 +27,7 @@ class GlassCard extends StatelessWidget {
               padding: const EdgeInsetsDirectional.all(AppSpacing.xl),
               child: child,
             ),
-            const PositionedDirectional(
-              start: 0,
-              end: 0,
-              top: 0,
-              child: IgnorePointer(
-                child: SizedBox(
-                  height: AppSpacing.highlightWidth,
-                  child: ColoredBox(color: AppColors.highlight),
-                ),
-              ),
-            ),
+            AppShadows.insetHighlight,
           ],
         ),
       ),
