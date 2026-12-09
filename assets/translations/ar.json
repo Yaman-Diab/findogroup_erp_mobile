@@ -61,7 +61,7 @@
     "required_field": "هذا الحقل مطلوب",
     "stages": "الحالات",
     "neutral": "قيد الانتظار",
-    "ok": "جاهز",
+    "ok": "موافق",
     "warn": "يقترب موعده",
     "bad": "متأخر",
     "violet": "قيد المراجعة",
@@ -83,6 +83,22 @@
       "few": "{} عناصر",
       "many": "{} عنصرًا",
       "other": "{} عنصر"
-    }
+    },
+    "app_name": "نظام FindoGroup ERP",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "error_generic": "حدث خطأ غير متوقع",
+    "empty_generic": "لا توجد عناصر",
+    "yes": "نعم",
+    "no": "لا",
+    "back": "رجوع",
+    "error_offline": "الاتصال غير متاح",
+    "error_server": "الخادم غير متاح",
+    "error_unauthorized": "انتهت الجلسة",
+    "error_forbidden": "ليس لديك صلاحية لهذا الإجراء",
+    "error_not_found": "السجل غير موجود",
+    "error_conflict": "تغيّر السجل. حدّث الصفحة وحاول مجددًا",
+    "error_validation": "راجع الحقول المطلوبة"
   }
 }

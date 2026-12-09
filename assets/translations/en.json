@@ -61,7 +61,7 @@
     "required_field": "This field is required",
     "stages": "Stages",
     "neutral": "Pending",
-    "ok": "Ready",
+    "ok": "OK",
     "warn": "Due soon",
     "bad": "Overdue",
     "violet": "In review",
@@ -83,6 +83,22 @@
       "few": "{} items",
       "many": "{} items",
       "other": "{} items"
-    }
+    },
+    "app_name": "FindoGroup ERP",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "error_generic": "Something went wrong",
+    "empty_generic": "No items",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "error_offline": "Connection unavailable",
+    "error_server": "Server unavailable",
+    "error_unauthorized": "The session has expired",
+    "error_forbidden": "You do not have permission for this action",
+    "error_not_found": "Record not found",
+    "error_conflict": "The record changed. Refresh and try again",
+    "error_validation": "Check the required fields"
   }
 }
