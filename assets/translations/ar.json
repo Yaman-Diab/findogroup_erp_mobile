@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "nav.workspace": "مساحة العمل",
   "nav.workspace.my_dashboard": "لوحتي",
   "nav.workspace.my_tasks": "مهامي",
@@ -572,4 +573,85 @@
   "field.campaigns.spend": "الإنفاق (EGP)",
   "field.campaigns.objective": "الهدف",
   "field.campaigns.notes": "التفاصيل"
+=======
+  "app": {
+    "name": "فيندو جروب ERP"
+  },
+  "common": {
+    "yes": "نعم",
+    "no": "لا",
+    "all": "الكل",
+    "search_hint": "بحث بالاسم أو الرمز",
+    "clear": "مسح",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "send": "إرسال",
+    "close": "إغلاق",
+    "empty_title": "لا توجد سجلات",
+    "empty_message": "لم نجد شيئاً هنا بعد.",
+    "empty_search_title": "لا نتائج",
+    "empty_search_message": "جرّب كلمة بحث مختلفة أو غيّر الفلتر.",
+    "not_found_title": "غير موجود",
+    "not_found_message": "هذه الصفحة أو السجل غير متاح لحسابك.",
+    "soon_title": "قريباً",
+    "soon_message": "هذه الشاشة قيد التجهيز في التطبيق."
+  },
+  "auth": {
+    "title": "تسجيل الدخول",
+    "subtitle": "ادخل إلى نظام فيندو جروب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "show_password": "إظهار كلمة المرور",
+    "hide_password": "إخفاء كلمة المرور",
+    "forgot": "نسيت كلمة المرور؟",
+    "forgot_title": "استعادة كلمة المرور",
+    "forgot_message": "أدخل بريدك وسنرسل لك رابط تعيين كلمة مرور جديدة.",
+    "forgot_send": "إرسال الرابط",
+    "email_required": "البريد الإلكتروني مطلوب",
+    "password_required": "كلمة المرور مطلوبة",
+    "sign_in": "دخول",
+    "demo_hint": "نسخة تجريبية ببيانات وهمية: أي بريد وكلمة مرور من 6 أحرف فأكثر."
+  },
+  "modules": {
+    "greeting": "مرحباً، {name}",
+    "subtitle": "اختر القسم الذي تريد العمل عليه",
+    "pages_count": "{count} صفحات"
+  },
+  "record": {
+    "details": "التفاصيل",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "approve_title": "اعتماد الطلب",
+    "reject_title": "رفض الطلب",
+    "note_label": "ملاحظة",
+    "note_hint": "اختياري",
+    "move_to": "نقل إلى",
+    "comments": "التعليقات",
+    "no_comments": "لا توجد تعليقات بعد.",
+    "write_comment": "اكتب تعليقاً…",
+    "activity": "النشاط",
+    "action_created": "تم إنشاء السجل",
+    "action_status": "تم تغيير المرحلة",
+    "action_approved": "تم الاعتماد",
+    "action_rejected": "تم الرفض",
+    "action_comment": "تمت إضافة تعليق"
+  },
+  "account": {
+    "title": "حسابي",
+    "sign_out": "تسجيل الخروج",
+    "sign_out_title": "تسجيل الخروج؟",
+    "sign_out_message": "ستحتاج إلى تسجيل الدخول مرة أخرى للمتابعة."
+  },
+  "settings": {
+    "language": "اللغة",
+    "theme": "المظهر",
+    "theme_system": "حسب الجهاز",
+    "theme_light": "فاتح",
+    "theme_dark": "داكن",
+    "arabic": "العربية",
+    "english": "English",
+    "reduce_motion": "تقليل الحركة",
+    "reduce_motion_hint": "إيقاف الحركات غير الضرورية داخل التطبيق."
+  }
+>>>>>>> d3d5d5fbdddd0a6721ec99cf41a74357416607d5
 }

@@ -1,0 +1,6779 @@
+{
+  "version": 1,
+  "currency": "EGP",
+  "modules": [
+    {
+      "key": "home",
+      "label": {
+        "ar": "مساحة العمل",
+        "en": "Workspace"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحتي",
+            "en": "My dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "tasks",
+          "label": {
+            "ar": "مهامي",
+            "en": "My tasks"
+          },
+          "kind": "tasks"
+        },
+        {
+          "key": "calendar",
+          "label": {
+            "ar": "تقويمي",
+            "en": "My calendar"
+          },
+          "kind": "calendar"
+        },
+        {
+          "key": "approvals",
+          "label": {
+            "ar": "موافقاتي",
+            "en": "My approvals"
+          },
+          "kind": "approvals"
+        },
+        {
+          "key": "notifications",
+          "label": {
+            "ar": "الإشعارات",
+            "en": "Notifications"
+          },
+          "kind": "notifications"
+        },
+        {
+          "key": "files",
+          "label": {
+            "ar": "ملفاتي",
+            "en": "My files"
+          },
+          "kind": "files"
+        }
+      ]
+    },
+    {
+      "key": "sales",
+      "label": {
+        "ar": "المبيعات",
+        "en": "Sales & CRM"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة المبيعات",
+            "en": "Sales dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "leads",
+          "label": {
+            "ar": "العملاء المحتملون",
+            "en": "Leads"
+          },
+          "kind": "leads"
+        },
+        {
+          "key": "contacts",
+          "label": {
+            "ar": "جهات الاتصال والشركات",
+            "en": "Contacts & companies"
+          },
+          "kind": "contacts"
+        },
+        {
+          "key": "opportunities",
+          "label": {
+            "ar": "الفرص",
+            "en": "Opportunities"
+          },
+          "kind": "deals"
+        },
+        {
+          "key": "pipeline",
+          "label": {
+            "ar": "مسار المبيعات",
+            "en": "Sales pipeline"
+          },
+          "kind": "board:deals"
+        },
+        {
+          "key": "proposals",
+          "label": {
+            "ar": "العروض والأسعار",
+            "en": "Quotations & proposals"
+          },
+          "kind": "proposals"
+        },
+        {
+          "key": "services",
+          "label": {
+            "ar": "الخدمات والأسعار",
+            "en": "Services & prices"
+          },
+          "kind": "services"
+        },
+        {
+          "key": "activities",
+          "label": {
+            "ar": "أنشطة المبيعات",
+            "en": "Sales activities"
+          },
+          "kind": "activities"
+        },
+        {
+          "key": "analytics",
+          "label": {
+            "ar": "تحليلات المبيعات",
+            "en": "Sales analytics"
+          },
+          "kind": "dash"
+        }
+      ]
+    },
+    {
+      "key": "clients",
+      "label": {
+        "ar": "العملاء والعقود",
+        "en": "Clients & contracts"
+      },
+      "pages": [
+        {
+          "key": "accounts",
+          "label": {
+            "ar": "حسابات العملاء",
+            "en": "Client accounts"
+          },
+          "kind": "clients"
+        },
+        {
+          "key": "contracts",
+          "label": {
+            "ar": "العقود",
+            "en": "Contracts"
+          },
+          "kind": "contracts"
+        },
+        {
+          "key": "scope",
+          "label": {
+            "ar": "نطاق العمل",
+            "en": "Scope of work"
+          },
+          "kind": "requirements"
+        },
+        {
+          "key": "onboarding",
+          "label": {
+            "ar": "تهيئة العملاء",
+            "en": "Client onboarding"
+          },
+          "kind": "onboarding"
+        },
+        {
+          "key": "success",
+          "label": {
+            "ar": "نجاح العملاء",
+            "en": "Customer success"
+          },
+          "kind": "health"
+        },
+        {
+          "key": "renewals",
+          "label": {
+            "ar": "التجديد والتوسعة",
+            "en": "Renewals & upselling"
+          },
+          "kind": "renewals"
+        },
+        {
+          "key": "changes",
+          "label": {
+            "ar": "طلبات التغيير",
+            "en": "Change requests"
+          },
+          "kind": "changes"
+        },
+        {
+          "key": "portal",
+          "label": {
+            "ar": "معاينة بوابة العميل",
+            "en": "Client portal"
+          },
+          "kind": "portal"
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "label": {
+        "ar": "المشاريع والتسليم",
+        "en": "Projects & delivery"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "محفظة المشاريع",
+            "en": "Project portfolio"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "details",
+          "label": {
+            "ar": "مساحة المشروع",
+            "en": "Project details"
+          },
+          "kind": "project"
+        },
+        {
+          "key": "requirements",
+          "label": {
+            "ar": "المتطلبات والنطاق",
+            "en": "Requirements & scope"
+          },
+          "kind": "requirements"
+        },
+        {
+          "key": "tasks",
+          "label": {
+            "ar": "المهام والسبرنت",
+            "en": "Tasks & sprints"
+          },
+          "kind": "tasks"
+        },
+        {
+          "key": "milestones",
+          "label": {
+            "ar": "المراحل والتسليمات",
+            "en": "Milestones & deliverables"
+          },
+          "kind": "milestones"
+        },
+        {
+          "key": "resources",
+          "label": {
+            "ar": "تخطيط الموارد",
+            "en": "Resource planning"
+          },
+          "kind": "allocations"
+        },
+        {
+          "key": "timesheets",
+          "label": {
+            "ar": "ساعات العمل",
+            "en": "Timesheets"
+          },
+          "kind": "timesheets"
+        },
+        {
+          "key": "risks",
+          "label": {
+            "ar": "المخاطر والمعوقات",
+            "en": "Risks & issues"
+          },
+          "kind": "risks"
+        },
+        {
+          "key": "acceptance",
+          "label": {
+            "ar": "قبول العميل",
+            "en": "Client acceptance"
+          },
+          "kind": "acceptance"
+        },
+        {
+          "key": "profit",
+          "label": {
+            "ar": "ربحية المشاريع",
+            "en": "Project profitability"
+          },
+          "kind": "costing"
+        }
+      ]
+    },
+    {
+      "key": "engineering",
+      "label": {
+        "ar": "الهندسة والتقنية",
+        "en": "Engineering & IT"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة الهندسة",
+            "en": "Engineering dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "repos",
+          "label": {
+            "ar": "المستودعات",
+            "en": "Repositories"
+          },
+          "kind": "repos"
+        },
+        {
+          "key": "workflow",
+          "label": {
+            "ar": "مسار التطوير",
+            "en": "Development workflow"
+          },
+          "kind": "board:tasks"
+        },
+        {
+          "key": "qa",
+          "label": {
+            "ar": "الجودة والاختبارات",
+            "en": "QA & testing"
+          },
+          "kind": "qa"
+        },
+        {
+          "key": "builds",
+          "label": {
+            "ar": "خطوط CI/CD",
+            "en": "CI/CD pipelines"
+          },
+          "kind": "builds"
+        },
+        {
+          "key": "releases",
+          "label": {
+            "ar": "النشر والإصدارات",
+            "en": "Deployments & releases"
+          },
+          "kind": "releases"
+        },
+        {
+          "key": "environments",
+          "label": {
+            "ar": "البيئات",
+            "en": "Environments"
+          },
+          "kind": "environments"
+        },
+        {
+          "key": "incidents",
+          "label": {
+            "ar": "الحوادث التقنية",
+            "en": "Incidents"
+          },
+          "kind": "incidents"
+        },
+        {
+          "key": "docs",
+          "label": {
+            "ar": "التوثيق التقني",
+            "en": "Technical documentation"
+          },
+          "kind": "docs"
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "label": {
+        "ar": "الدعم الفني",
+        "en": "Service desk"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة الدعم",
+            "en": "Support dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "tickets",
+          "label": {
+            "ar": "التذاكر",
+            "en": "Tickets"
+          },
+          "kind": "tickets"
+        },
+        {
+          "key": "sla",
+          "label": {
+            "ar": "اتفاقيات الخدمة",
+            "en": "SLA management"
+          },
+          "kind": "sla"
+        },
+        {
+          "key": "escalations",
+          "label": {
+            "ar": "التصعيدات",
+            "en": "Escalations"
+          },
+          "kind": "escalations"
+        },
+        {
+          "key": "maintenance",
+          "label": {
+            "ar": "عقود الصيانة",
+            "en": "Maintenance contracts"
+          },
+          "kind": "maintenance"
+        },
+        {
+          "key": "knowledge",
+          "label": {
+            "ar": "قاعدة المعرفة",
+            "en": "Knowledge base"
+          },
+          "kind": "articles"
+        },
+        {
+          "key": "feedback",
+          "label": {
+            "ar": "آراء العملاء",
+            "en": "Customer feedback"
+          },
+          "kind": "feedback"
+        }
+      ]
+    },
+    {
+      "key": "am",
+      "label": {
+        "ar": "إدارة الحسابات",
+        "en": "Client accounts"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة AM",
+            "en": "AM dashboard"
+          },
+          "kind": "dash",
+          "requires": "clients"
+        },
+        {
+          "key": "calendar",
+          "label": {
+            "ar": "تقويم AM",
+            "en": "AM calendar"
+          },
+          "kind": "calendar",
+          "requires": "clients"
+        },
+        {
+          "key": "clients",
+          "label": {
+            "ar": "العملاء",
+            "en": "Clients"
+          },
+          "kind": "clients"
+        },
+        {
+          "key": "design",
+          "label": {
+            "ar": "التصميم الجرافيكي",
+            "en": "Graphic design"
+          },
+          "kind": "creative"
+        },
+        {
+          "key": "motion",
+          "label": {
+            "ar": "الموشن والفيديو",
+            "en": "Motion & video"
+          },
+          "kind": "videos"
+        },
+        {
+          "key": "approvals",
+          "label": {
+            "ar": "موافقات الإبداع",
+            "en": "Creative approvals"
+          },
+          "kind": "creativeApprovals"
+        }
+      ]
+    },
+    {
+      "key": "marketing",
+      "label": {
+        "ar": "التسويق",
+        "en": "Marketing"
+      },
+      "pages": [
+        {
+          "key": "publish",
+          "label": {
+            "ar": "النشر والجدولة",
+            "en": "Publishing"
+          },
+          "kind": "publish"
+        },
+        {
+          "key": "content",
+          "label": {
+            "ar": "أداء المحتوى",
+            "en": "Content performance"
+          },
+          "kind": "socialPosts"
+        },
+        {
+          "key": "meta",
+          "label": {
+            "ar": "حملات ميتا",
+            "en": "Meta campaigns"
+          },
+          "kind": "ads",
+          "requires": "campaigns"
+        },
+        {
+          "key": "tiktok",
+          "label": {
+            "ar": "حملات تيك توك",
+            "en": "TikTok campaigns"
+          },
+          "kind": "ads",
+          "requires": "campaigns"
+        },
+        {
+          "key": "google",
+          "label": {
+            "ar": "حملات جوجل",
+            "en": "Google campaigns"
+          },
+          "kind": "ads",
+          "requires": "campaigns"
+        },
+        {
+          "key": "snap",
+          "label": {
+            "ar": "حملات سناب",
+            "en": "Snapchat campaigns"
+          },
+          "kind": "ads",
+          "requires": "campaigns"
+        },
+        {
+          "key": "linkedin",
+          "label": {
+            "ar": "حملات لينكدإن",
+            "en": "LinkedIn campaigns"
+          },
+          "kind": "ads",
+          "requires": "campaigns"
+        },
+        {
+          "key": "budgets",
+          "label": {
+            "ar": "طلبات زيادة الميزانية",
+            "en": "Budget requests"
+          },
+          "kind": "budgetChanges"
+        }
+      ]
+    },
+    {
+      "key": "finance",
+      "label": {
+        "ar": "المالية والمحاسبة",
+        "en": "Finance & accounting"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة المالية",
+            "en": "Financial dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "invoices",
+          "label": {
+            "ar": "الفواتير",
+            "en": "Invoices"
+          },
+          "kind": "invoices"
+        },
+        {
+          "key": "payments",
+          "label": {
+            "ar": "المدفوعات والتحصيل",
+            "en": "Payments & collections"
+          },
+          "kind": "payments"
+        },
+        {
+          "key": "expenses",
+          "label": {
+            "ar": "المصروفات",
+            "en": "Expenses"
+          },
+          "kind": "expenses"
+        },
+        {
+          "key": "costing",
+          "label": {
+            "ar": "تكلفة المشاريع",
+            "en": "Project costing"
+          },
+          "kind": "costing"
+        },
+        {
+          "key": "budgets",
+          "label": {
+            "ar": "الميزانيات",
+            "en": "Budgets"
+          },
+          "kind": "budgets"
+        },
+        {
+          "key": "ledger",
+          "label": {
+            "ar": "الحسابات ودفتر الأستاذ",
+            "en": "Accounts & ledger"
+          },
+          "kind": "ledger"
+        },
+        {
+          "key": "reports",
+          "label": {
+            "ar": "التقارير المالية",
+            "en": "Financial reports"
+          },
+          "kind": "dash"
+        }
+      ]
+    },
+    {
+      "key": "hr",
+      "label": {
+        "ar": "الموارد البشرية",
+        "en": "HR & people"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة الموارد البشرية",
+            "en": "HR dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "employees",
+          "label": {
+            "ar": "الموظفون",
+            "en": "Employees"
+          },
+          "kind": "employees"
+        },
+        {
+          "key": "org",
+          "label": {
+            "ar": "الهيكل التنظيمي",
+            "en": "Organization chart"
+          },
+          "kind": "org"
+        },
+        {
+          "key": "attendance",
+          "label": {
+            "ar": "الحضور والانصراف",
+            "en": "Attendance"
+          },
+          "kind": "attendance"
+        },
+        {
+          "key": "leave",
+          "label": {
+            "ar": "الإجازات والعطلات",
+            "en": "Leaves & holidays"
+          },
+          "kind": "leave"
+        },
+        {
+          "key": "payroll",
+          "label": {
+            "ar": "الرواتب",
+            "en": "Payroll"
+          },
+          "kind": "payroll"
+        },
+        {
+          "key": "recruitment",
+          "label": {
+            "ar": "التوظيف",
+            "en": "Recruitment"
+          },
+          "kind": "recruitment"
+        },
+        {
+          "key": "reviews",
+          "label": {
+            "ar": "مراجعات الأداء",
+            "en": "Performance reviews"
+          },
+          "kind": "reviews"
+        },
+        {
+          "key": "training",
+          "label": {
+            "ar": "التدريب والمهارات",
+            "en": "Training & skills"
+          },
+          "kind": "training"
+        },
+        {
+          "key": "assets",
+          "label": {
+            "ar": "عُهد الموظفين",
+            "en": "Employee assets"
+          },
+          "kind": "assets"
+        }
+      ]
+    },
+    {
+      "key": "comms",
+      "label": {
+        "ar": "الاتصالات",
+        "en": "Communications"
+      },
+      "pages": [
+        {
+          "key": "inbox",
+          "label": {
+            "ar": "صندوق الوارد الموحد",
+            "en": "Unified inbox"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "whatsapp",
+          "label": {
+            "ar": "واتساب",
+            "en": "WhatsApp"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "messenger",
+          "label": {
+            "ar": "ماسنجر",
+            "en": "Messenger"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "facebook",
+          "label": {
+            "ar": "تعليقات فيسبوك",
+            "en": "Facebook comments"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "instagram",
+          "label": {
+            "ar": "رسائل إنستجرام",
+            "en": "Instagram Direct"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "linkedin",
+          "label": {
+            "ar": "تعليقات لينكدإن",
+            "en": "LinkedIn comments"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "x",
+          "label": {
+            "ar": "إكس (تويتر)",
+            "en": "X (Twitter)"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email"
+          },
+          "kind": "inbox"
+        },
+        {
+          "key": "meetings",
+          "label": {
+            "ar": "الاجتماعات والمكالمات",
+            "en": "Meetings & calls"
+          },
+          "kind": "calendar"
+        },
+        {
+          "key": "templates",
+          "label": {
+            "ar": "القوالب",
+            "en": "Templates"
+          },
+          "kind": "templates"
+        },
+        {
+          "key": "logs",
+          "label": {
+            "ar": "سجلات التواصل",
+            "en": "Communication logs"
+          },
+          "kind": "messages"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "label": {
+        "ar": "عمليات الذكاء الاصطناعي",
+        "en": "AI operations"
+      },
+      "pages": [
+        {
+          "key": "overview",
+          "label": {
+            "ar": "لوحة الذكاء الاصطناعي",
+            "en": "AI dashboard"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "agents",
+          "label": {
+            "ar": "الوكلاء",
+            "en": "AI agents"
+          },
+          "kind": "agents"
+        },
+        {
+          "key": "workspaces",
+          "label": {
+            "ar": "مساحات الوكلاء",
+            "en": "Agent workspaces"
+          },
+          "kind": "workspaces"
+        },
+        {
+          "key": "flows",
+          "label": {
+            "ar": "التدفقات",
+            "en": "AI workflows"
+          },
+          "kind": "flow"
+        },
+        {
+          "key": "knowledge",
+          "label": {
+            "ar": "قواعد المعرفة",
+            "en": "Knowledge bases"
+          },
+          "kind": "knowledge"
+        },
+        {
+          "key": "tools",
+          "label": {
+            "ar": "الأدوات والتكاملات",
+            "en": "Tools & integrations"
+          },
+          "kind": "integrations"
+        },
+        {
+          "key": "logs",
+          "label": {
+            "ar": "سجل التنفيذ",
+            "en": "Execution logs"
+          },
+          "kind": "runs"
+        },
+        {
+          "key": "usage",
+          "label": {
+            "ar": "الاستخدام والتكاليف",
+            "en": "Usage & costs"
+          },
+          "kind": "dash"
+        },
+        {
+          "key": "governance",
+          "label": {
+            "ar": "حوكمة الذكاء الاصطناعي",
+            "en": "AI governance"
+          },
+          "kind": "governance"
+        }
+      ]
+    },
+    {
+      "key": "admin",
+      "label": {
+        "ar": "الإدارة والإعدادات",
+        "en": "Admin & settings"
+      },
+      "pages": [
+        {
+          "key": "company",
+          "label": {
+            "ar": "الشركة والفروع",
+            "en": "Company & branches"
+          },
+          "kind": "branches"
+        },
+        {
+          "key": "users",
+          "label": {
+            "ar": "المستخدمون والأدوار",
+            "en": "Users & roles"
+          },
+          "kind": "users"
+        },
+        {
+          "key": "permissions",
+          "label": {
+            "ar": "الصلاحيات",
+            "en": "Permissions"
+          },
+          "kind": "permissions"
+        },
+        {
+          "key": "workspaces",
+          "label": {
+            "ar": "مساحات العمل",
+            "en": "Workspaces"
+          },
+          "kind": "workspaces"
+        },
+        {
+          "key": "integrations",
+          "label": {
+            "ar": "التكاملات",
+            "en": "Integrations"
+          },
+          "kind": "integrations"
+        },
+        {
+          "key": "exchange",
+          "label": {
+            "ar": "استيراد وتصدير",
+            "en": "Data import / export"
+          },
+          "kind": "exchange"
+        },
+        {
+          "key": "audit",
+          "label": {
+            "ar": "سجل التدقيق",
+            "en": "Audit logs"
+          },
+          "kind": "audit"
+        },
+        {
+          "key": "security",
+          "label": {
+            "ar": "الأمان والامتثال",
+            "en": "Security & compliance"
+          },
+          "kind": "security"
+        },
+        {
+          "key": "backup",
+          "label": {
+            "ar": "النسخ والاستعادة",
+            "en": "Backup & recovery"
+          },
+          "kind": "exchange"
+        },
+        {
+          "key": "settings",
+          "label": {
+            "ar": "إعدادات النظام",
+            "en": "System settings"
+          },
+          "kind": "settings"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "key": "super",
+      "label": {
+        "ar": "مدير النظام",
+        "en": "Super Admin"
+      }
+    },
+    {
+      "key": "ceo",
+      "label": {
+        "ar": "المدير التنفيذي",
+        "en": "CEO"
+      }
+    },
+    {
+      "key": "pm",
+      "label": {
+        "ar": "مدير المشاريع البرمجية",
+        "en": "Software Project Manager"
+      }
+    },
+    {
+      "key": "developer",
+      "label": {
+        "ar": "مطوّر",
+        "en": "Developer"
+      }
+    },
+    {
+      "key": "qa",
+      "label": {
+        "ar": "مختبر جودة (تيستر)",
+        "en": "QA Tester"
+      }
+    },
+    {
+      "key": "sales_manager",
+      "label": {
+        "ar": "مدير المبيعات",
+        "en": "Sales Manager"
+      }
+    },
+    {
+      "key": "sales",
+      "label": {
+        "ar": "مسؤول مبيعات",
+        "en": "Sales Executive"
+      }
+    },
+    {
+      "key": "account",
+      "label": {
+        "ar": "أكاونت مانجر (سوشيال ميديا)",
+        "en": "Account Manager (Social Media)"
+      },
+      "nav": [
+        "home",
+        "am",
+        "marketing"
+      ]
+    },
+    {
+      "key": "designer",
+      "label": {
+        "ar": "جرافيك ديزاينر",
+        "en": "Graphic Designer"
+      },
+      "nav": [
+        "home",
+        "am"
+      ]
+    },
+    {
+      "key": "motion",
+      "label": {
+        "ar": "موشن جرافيك",
+        "en": "Motion Designer"
+      },
+      "nav": [
+        "home",
+        "am"
+      ]
+    },
+    {
+      "key": "media_buyer",
+      "label": {
+        "ar": "ميديا باير",
+        "en": "Media Buyer"
+      },
+      "nav": [
+        "home",
+        "am",
+        "marketing"
+      ]
+    }
+  ],
+  "stages": {
+    "fileCategory": [
+      {
+        "ar": "عام",
+        "en": "General"
+      },
+      {
+        "ar": "المشاريع",
+        "en": "Projects"
+      },
+      {
+        "ar": "المالية",
+        "en": "Finance"
+      },
+      {
+        "ar": "العقود",
+        "en": "Contracts"
+      },
+      {
+        "ar": "الموارد البشرية",
+        "en": "Human Resources"
+      },
+      {
+        "ar": "التسويق",
+        "en": "Marketing"
+      },
+      {
+        "ar": "شخصي",
+        "en": "Personal"
+      }
+    ],
+    "active": [
+      {
+        "ar": "نشط",
+        "en": "Active"
+      },
+      {
+        "ar": "معلّق",
+        "en": "Pending"
+      },
+      {
+        "ar": "مكتمل",
+        "en": "Completed"
+      },
+      {
+        "ar": "مؤرشف",
+        "en": "Archived"
+      }
+    ],
+    "tasks": [
+      {
+        "ar": "لم تبدأ",
+        "en": "Not started"
+      },
+      {
+        "ar": "بدأت",
+        "en": "In progress"
+      },
+      {
+        "ar": "مكتمل",
+        "en": "Completed"
+      }
+    ],
+    "deals": [
+      {
+        "ar": "جديد",
+        "en": "New"
+      },
+      {
+        "ar": "مؤهل",
+        "en": "Qualified"
+      },
+      {
+        "ar": "اجتماع",
+        "en": "Meeting"
+      },
+      {
+        "ar": "عرض",
+        "en": "Proposal"
+      },
+      {
+        "ar": "تفاوض",
+        "en": "Negotiation"
+      },
+      {
+        "ar": "تم الفوز",
+        "en": "Won"
+      },
+      {
+        "ar": "مغلق دون اتفاق",
+        "en": "Lost"
+      }
+    ],
+    "tickets": [
+      {
+        "ar": "مفتوح",
+        "en": "Open"
+      },
+      {
+        "ar": "مسند",
+        "en": "Assigned"
+      },
+      {
+        "ar": "قيد التنفيذ",
+        "en": "In progress"
+      },
+      {
+        "ar": "بانتظار العميل",
+        "en": "Waiting for client"
+      },
+      {
+        "ar": "تم الحل",
+        "en": "Resolved"
+      },
+      {
+        "ar": "مغلق",
+        "en": "Closed"
+      }
+    ],
+    "changes": [
+      {
+        "ar": "مطلوب",
+        "en": "Requested"
+      },
+      {
+        "ar": "تحليل الأثر",
+        "en": "Impact analysis"
+      },
+      {
+        "ar": "تم التسعير",
+        "en": "Quoted"
+      },
+      {
+        "ar": "معتمد",
+        "en": "Approved"
+      },
+      {
+        "ar": "قيد التنفيذ",
+        "en": "In progress"
+      },
+      {
+        "ar": "تم التسليم",
+        "en": "Delivered"
+      },
+      {
+        "ar": "مغلق",
+        "en": "Closed"
+      }
+    ],
+    "creative": [
+      {
+        "ar": "لم تبدأ",
+        "en": "Not started"
+      },
+      {
+        "ar": "بدأت",
+        "en": "In progress"
+      },
+      {
+        "ar": "قيد المراجعة",
+        "en": "In review"
+      },
+      {
+        "ar": "مكتمل",
+        "en": "Completed"
+      }
+    ],
+    "approval": [
+      {
+        "ar": "مسودة",
+        "en": "Draft"
+      },
+      {
+        "ar": "بانتظار الموافقة",
+        "en": "Pending approval"
+      },
+      {
+        "ar": "معتمد",
+        "en": "Approved"
+      },
+      {
+        "ar": "مرفوض",
+        "en": "Rejected"
+      }
+    ],
+    "project": [
+      {
+        "ar": "مخطط",
+        "en": "Planned"
+      },
+      {
+        "ar": "قيد التنفيذ",
+        "en": "Active"
+      },
+      {
+        "ar": "معرض للخطر",
+        "en": "At risk"
+      },
+      {
+        "ar": "متأخر",
+        "en": "Delayed"
+      },
+      {
+        "ar": "مكتمل",
+        "en": "Completed"
+      }
+    ],
+    "invoice": [
+      {
+        "ar": "مسودة",
+        "en": "Draft"
+      },
+      {
+        "ar": "صادرة",
+        "en": "Issued"
+      },
+      {
+        "ar": "مدفوعة جزئياً",
+        "en": "Partially paid"
+      },
+      {
+        "ar": "مدفوعة",
+        "en": "Paid"
+      }
+    ],
+    "release": [
+      {
+        "ar": "مجدول",
+        "en": "Scheduled"
+      },
+      {
+        "ar": "قيد التشغيل",
+        "en": "Running"
+      },
+      {
+        "ar": "ناجح",
+        "en": "Succeeded"
+      },
+      {
+        "ar": "فشل",
+        "en": "Failed"
+      }
+    ],
+    "priority": [
+      {
+        "ar": "منخفضة",
+        "en": "Low"
+      },
+      {
+        "ar": "عادية",
+        "en": "Normal"
+      },
+      {
+        "ar": "عالية",
+        "en": "High"
+      },
+      {
+        "ar": "حرجة",
+        "en": "Critical"
+      }
+    ],
+    "health": [
+      {
+        "ar": "مستقر",
+        "en": "Healthy"
+      },
+      {
+        "ar": "يحتاج متابعة",
+        "en": "Needs attention"
+      },
+      {
+        "ar": "معرض للخطر",
+        "en": "At risk"
+      }
+    ],
+    "attendance": [
+      {
+        "ar": "حاضر",
+        "en": "Present"
+      },
+      {
+        "ar": "متأخر",
+        "en": "Late"
+      },
+      {
+        "ar": "إجازة",
+        "en": "On leave"
+      }
+    ],
+    "notification": [
+      {
+        "ar": "غير مقروء",
+        "en": "Unread"
+      },
+      {
+        "ar": "مقروء",
+        "en": "Read"
+      }
+    ],
+    "channel": [
+      {
+        "ar": "البريد الإلكتروني",
+        "en": "Email"
+      },
+      {
+        "ar": "واتساب",
+        "en": "WhatsApp"
+      },
+      {
+        "ar": "الموقع",
+        "en": "Website"
+      },
+      {
+        "ar": "إحالة",
+        "en": "Referral"
+      },
+      {
+        "ar": "إعلان",
+        "en": "Paid ads"
+      },
+      {
+        "ar": "داخلي",
+        "en": "Internal"
+      },
+      {
+        "ar": "فيسبوك",
+        "en": "Facebook"
+      },
+      {
+        "ar": "إنستجرام",
+        "en": "Instagram"
+      },
+      {
+        "ar": "تيك توك",
+        "en": "TikTok"
+      },
+      {
+        "ar": "لينكدإن",
+        "en": "LinkedIn"
+      },
+      {
+        "ar": "سناب شات",
+        "en": "Snapchat"
+      },
+      {
+        "ar": "جوجل",
+        "en": "Google"
+      },
+      {
+        "ar": "ماسنجر",
+        "en": "Messenger"
+      },
+      {
+        "ar": "إكس (تويتر)",
+        "en": "X (Twitter)"
+      }
+    ],
+    "leaveType": [
+      {
+        "ar": "سنوية",
+        "en": "Annual"
+      },
+      {
+        "ar": "عارضة",
+        "en": "Casual"
+      },
+      {
+        "ar": "مرضية",
+        "en": "Sick"
+      },
+      {
+        "ar": "بدون أجر",
+        "en": "Unpaid"
+      },
+      {
+        "ar": "أخرى",
+        "en": "Other"
+      }
+    ],
+    "adPlatform": [
+      {
+        "ar": "ميتا",
+        "en": "Meta"
+      },
+      {
+        "ar": "تيك توك",
+        "en": "TikTok"
+      },
+      {
+        "ar": "جوجل",
+        "en": "Google"
+      },
+      {
+        "ar": "سناب شات",
+        "en": "Snapchat"
+      },
+      {
+        "ar": "لينكدإن",
+        "en": "LinkedIn"
+      }
+    ],
+    "adStatus": [
+      {
+        "ar": "نشطة",
+        "en": "Active"
+      },
+      {
+        "ar": "متوقفة",
+        "en": "Paused"
+      },
+      {
+        "ar": "منتهية",
+        "en": "Completed"
+      },
+      {
+        "ar": "مؤرشفة",
+        "en": "Archived"
+      }
+    ],
+    "leadTemp": [
+      {
+        "ar": "ساخن",
+        "en": "Hot"
+      },
+      {
+        "ar": "دافئ",
+        "en": "Warm"
+      },
+      {
+        "ar": "بارد",
+        "en": "Cold"
+      }
+    ],
+    "leadFit": [
+      {
+        "ar": "مناسب",
+        "en": "Fit"
+      },
+      {
+        "ar": "غير مناسب",
+        "en": "Not fit"
+      }
+    ],
+    "publish": [
+      {
+        "ar": "مجدول",
+        "en": "Scheduled"
+      },
+      {
+        "ar": "جاري النشر",
+        "en": "Publishing"
+      },
+      {
+        "ar": "اتنشر",
+        "en": "Published"
+      },
+      {
+        "ar": "فشل",
+        "en": "Failed"
+      },
+      {
+        "ar": "اتنشر جزئياً",
+        "en": "Partly published"
+      },
+      {
+        "ar": "ملغي",
+        "en": "Cancelled"
+      }
+    ]
+  },
+  "entities": {
+    "employees": {
+      "label": {
+        "ar": "الموظفون",
+        "en": "Employees"
+      },
+      "table": "employees",
+      "module": "hr",
+      "prefix": "EMP",
+      "status": "active",
+      "fields": [
+        {
+          "key": "department",
+          "label": {
+            "ar": "القسم",
+            "en": "Department"
+          },
+          "type": "text"
+        },
+        {
+          "key": "job",
+          "label": {
+            "ar": "المسمى الوظيفي",
+            "en": "Job title"
+          },
+          "type": "text"
+        },
+        {
+          "key": "manager",
+          "label": {
+            "ar": "المدير",
+            "en": "Manager"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد",
+            "en": "Email"
+          },
+          "type": "email"
+        },
+        {
+          "key": "phone",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "type": "phone"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "leaveBalance",
+          "label": {
+            "ar": "رصيد الإجازة",
+            "en": "Leave balance"
+          },
+          "type": "number"
+        },
+        {
+          "key": "rate",
+          "label": {
+            "ar": "تكلفة الساعة (EGP)",
+            "en": "Hourly cost (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "department",
+        "job",
+        "manager"
+      ]
+    },
+    "clients": {
+      "label": {
+        "ar": "العملاء",
+        "en": "Clients"
+      },
+      "table": "clients",
+      "module": "clients",
+      "prefix": "CLI",
+      "status": "health",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "industry",
+          "label": {
+            "ar": "القطاع",
+            "en": "Industry"
+          },
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد",
+            "en": "Email"
+          },
+          "type": "email"
+        },
+        {
+          "key": "phone",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "type": "phone"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "industry",
+        "owner",
+        "email"
+      ],
+      "comments": true
+    },
+    "projects": {
+      "label": {
+        "ar": "المشاريع",
+        "en": "Projects"
+      },
+      "table": "projects",
+      "module": "projects",
+      "prefix": "PRJ",
+      "status": "project",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "contract",
+          "label": {
+            "ar": "العقد",
+            "en": "Contract"
+          },
+          "type": "ref",
+          "ref": "contracts",
+          "filterBy": "client"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "technical",
+          "label": {
+            "ar": "القائد التقني",
+            "en": "Technical lead"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "progress",
+          "label": {
+            "ar": "التقدم %",
+            "en": "Progress %"
+          },
+          "type": "percent"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "client",
+        "owner",
+        "date",
+        "end",
+        "amount"
+      ],
+      "columns": [
+        "client",
+        "owner",
+        "progress",
+        "end"
+      ],
+      "comments": true
+    },
+    "tasks": {
+      "label": {
+        "ar": "المهام",
+        "en": "Tasks"
+      },
+      "table": "tasks",
+      "module": "projects",
+      "prefix": "TSK",
+      "status": "tasks",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "reporter",
+          "label": {
+            "ar": "مقدّم الطلب",
+            "en": "Reporter"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "sprint",
+          "label": {
+            "ar": "السبرنت",
+            "en": "Sprint"
+          },
+          "type": "ref",
+          "ref": "sprints",
+          "filterBy": "project"
+        },
+        {
+          "key": "dependency",
+          "label": {
+            "ar": "المهمة السابقة",
+            "en": "Dependency"
+          },
+          "type": "ref",
+          "ref": "tasks"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "points",
+          "label": {
+            "ar": "نقاط القصة",
+            "en": "Story points"
+          },
+          "type": "number"
+        },
+        {
+          "key": "estimate",
+          "label": {
+            "ar": "تقدير الساعات",
+            "en": "Estimated hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "hours",
+          "label": {
+            "ar": "الساعات",
+            "en": "Hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "external",
+          "label": {
+            "ar": "مفتاح Jira",
+            "en": "Jira key"
+          },
+          "type": "text"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفقات",
+            "en": "Attachments"
+          },
+          "type": "files"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "project",
+        "owner"
+      ],
+      "columns": [
+        "project",
+        "owner",
+        "priority",
+        "due"
+      ],
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "comments": true
+    },
+    "sprints": {
+      "label": {
+        "ar": "السبرنت",
+        "en": "Sprints"
+      },
+      "table": "sprints",
+      "module": "projects",
+      "prefix": "SPR",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "date",
+        "end"
+      ]
+    },
+    "leads": {
+      "label": {
+        "ar": "العملاء المحتملون",
+        "en": "Leads"
+      },
+      "table": "leads",
+      "module": "sales",
+      "prefix": "LED",
+      "status": "deals",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد",
+            "en": "Email"
+          },
+          "type": "email"
+        },
+        {
+          "key": "phone",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "type": "phone"
+        },
+        {
+          "key": "campaign",
+          "label": {
+            "ar": "الحملة",
+            "en": "Campaign"
+          },
+          "type": "ref",
+          "ref": "campaigns"
+        },
+        {
+          "key": "temperature",
+          "label": {
+            "ar": "حرارة العميل",
+            "en": "Temperature"
+          },
+          "type": "enum",
+          "enum": "leadTemp"
+        },
+        {
+          "key": "fit",
+          "label": {
+            "ar": "الملاءمة",
+            "en": "Fit"
+          },
+          "type": "enum",
+          "enum": "leadFit"
+        },
+        {
+          "key": "score",
+          "label": {
+            "ar": "التقييم (من 100)",
+            "en": "Score (out of 100)"
+          },
+          "type": "number"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "owner"
+      ],
+      "columns": [
+        "owner",
+        "channel",
+        "email",
+        "due"
+      ],
+      "comments": true,
+      "transitions": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    "contacts": {
+      "label": {
+        "ar": "جهات الاتصال",
+        "en": "Contacts"
+      },
+      "table": "contacts",
+      "module": "sales",
+      "prefix": "CNT",
+      "status": "active",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "job",
+          "label": {
+            "ar": "المسمى الوظيفي",
+            "en": "Job title"
+          },
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد",
+            "en": "Email"
+          },
+          "type": "email"
+        },
+        {
+          "key": "phone",
+          "label": {
+            "ar": "الهاتف",
+            "en": "Phone"
+          },
+          "type": "phone"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "job",
+        "email",
+        "phone"
+      ]
+    },
+    "deals": {
+      "label": {
+        "ar": "الفرص",
+        "en": "Opportunities"
+      },
+      "table": "deals",
+      "module": "sales",
+      "prefix": "OPP",
+      "status": "deals",
+      "fields": [
+        {
+          "key": "lead",
+          "label": {
+            "ar": "العميل المحتمل",
+            "en": "Lead"
+          },
+          "type": "ref",
+          "ref": "leads"
+        },
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "probability",
+          "label": {
+            "ar": "الاحتمال %",
+            "en": "Probability %"
+          },
+          "type": "percent"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "lead",
+        "amount"
+      ],
+      "columns": [
+        "client",
+        "owner",
+        "amount",
+        "due"
+      ],
+      "transitions": [
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [],
+        [
+          0
+        ]
+      ],
+      "comments": true
+    },
+    "proposals": {
+      "label": {
+        "ar": "العروض",
+        "en": "Proposals"
+      },
+      "table": "proposals",
+      "module": "sales",
+      "prefix": "PRP",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "deal",
+          "label": {
+            "ar": "الفرصة",
+            "en": "Opportunity"
+          },
+          "type": "ref",
+          "ref": "deals"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "items",
+          "label": {
+            "ar": "بنود الخدمات",
+            "en": "Service line items"
+          },
+          "type": "items"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "client",
+        "due",
+        "items"
+      ],
+      "columns": [
+        "client",
+        "deal",
+        "due"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "comments": true,
+      "printable": true
+    },
+    "services": {
+      "label": {
+        "ar": "الخدمات والأسعار",
+        "en": "Services & prices"
+      },
+      "table": "services",
+      "module": "sales",
+      "prefix": "SRV",
+      "status": "active",
+      "fields": [
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "price",
+          "label": {
+            "ar": "السعر (EGP)",
+            "en": "Price (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "unit",
+          "label": {
+            "ar": "الوحدة",
+            "en": "Unit"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "الوصف",
+            "en": "Description"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "price"
+      ],
+      "columns": [
+        "category",
+        "price",
+        "unit"
+      ]
+    },
+    "activities": {
+      "label": {
+        "ar": "أنشطة المتابعة",
+        "en": "Follow-ups"
+      },
+      "table": "sales_activities",
+      "module": "sales",
+      "prefix": "ACT",
+      "status": "active",
+      "fields": [
+        {
+          "key": "lead",
+          "label": {
+            "ar": "العميل المحتمل",
+            "en": "Lead"
+          },
+          "type": "ref",
+          "ref": "leads"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "lead",
+        "owner",
+        "channel",
+        "due"
+      ]
+    },
+    "contracts": {
+      "label": {
+        "ar": "العقود",
+        "en": "Contracts"
+      },
+      "table": "contracts",
+      "module": "clients",
+      "prefix": "CTR",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "schedule",
+          "label": {
+            "ar": "جدول الدفع",
+            "en": "Payment schedule"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "client",
+        "date",
+        "end",
+        "amount"
+      ],
+      "columns": [
+        "client",
+        "category",
+        "date",
+        "end"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "comments": true,
+      "printable": true
+    },
+    "requirements": {
+      "label": {
+        "ar": "المتطلبات",
+        "en": "Requirements"
+      },
+      "table": "requirements",
+      "module": "projects",
+      "prefix": "REQ",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "priority"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "comments": true
+    },
+    "onboarding": {
+      "label": {
+        "ar": "تهيئة العملاء",
+        "en": "Onboarding"
+      },
+      "table": "client_onboardings",
+      "module": "clients",
+      "prefix": "ONB",
+      "status": "active",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "owner",
+        "due"
+      ]
+    },
+    "health": {
+      "label": {
+        "ar": "صحة الحساب",
+        "en": "Account health"
+      },
+      "table": "account_health_checks",
+      "module": "clients",
+      "prefix": "HLT",
+      "status": "health",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "owner",
+        "due"
+      ]
+    },
+    "renewals": {
+      "label": {
+        "ar": "التجديدات",
+        "en": "Renewals"
+      },
+      "table": "renewals",
+      "module": "clients",
+      "prefix": "RNW",
+      "status": "deals",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "contract",
+          "label": {
+            "ar": "العقد",
+            "en": "Contract"
+          },
+          "type": "ref",
+          "ref": "contracts"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "contract",
+        "owner",
+        "due"
+      ]
+    },
+    "changes": {
+      "label": {
+        "ar": "طلبات التغيير",
+        "en": "Change requests"
+      },
+      "table": "change_requests",
+      "module": "clients",
+      "prefix": "CHG",
+      "status": "changes",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "original",
+          "label": {
+            "ar": "النطاق الأصلي",
+            "en": "Original scope"
+          },
+          "type": "text"
+        },
+        {
+          "key": "impact",
+          "label": {
+            "ar": "الأثر التقني",
+            "en": "Technical impact"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "days",
+          "label": {
+            "ar": "تأثير المدة بالأيام",
+            "en": "Schedule impact in days"
+          },
+          "type": "number"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "client",
+        "owner",
+        "original"
+      ],
+      "transitions": [
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        []
+      ],
+      "approval": {
+        "pending": 2,
+        "approve": 3,
+        "reject": 1
+      },
+      "comments": true
+    },
+    "milestones": {
+      "label": {
+        "ar": "التسليمات",
+        "en": "Deliverables"
+      },
+      "table": "milestones",
+      "module": "projects",
+      "prefix": "MLS",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "due"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "comments": true
+    },
+    "allocations": {
+      "label": {
+        "ar": "تخصيص الموارد",
+        "en": "Allocations"
+      },
+      "table": "resource_allocations",
+      "module": "projects",
+      "prefix": "ALC",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "allocation",
+          "label": {
+            "ar": "التخصيص %",
+            "en": "Allocation %"
+          },
+          "type": "percent"
+        },
+        {
+          "key": "hours",
+          "label": {
+            "ar": "الساعات",
+            "en": "Hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "project",
+        "employee"
+      ],
+      "columns": [
+        "project",
+        "employee",
+        "allocation",
+        "hours"
+      ]
+    },
+    "timesheets": {
+      "label": {
+        "ar": "ساعات العمل",
+        "en": "Timesheets"
+      },
+      "table": "timesheets",
+      "module": "projects",
+      "prefix": "TMS",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "task",
+          "label": {
+            "ar": "المهمة",
+            "en": "Task"
+          },
+          "type": "ref",
+          "ref": "tasks"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "hours",
+          "label": {
+            "ar": "الساعات",
+            "en": "Hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "employee",
+        "project",
+        "hours",
+        "date"
+      ],
+      "columns": [
+        "employee",
+        "project",
+        "task",
+        "date"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "selfService": true,
+      "lockOnApproval": true
+    },
+    "risks": {
+      "label": {
+        "ar": "المخاطر",
+        "en": "Risks"
+      },
+      "table": "risks",
+      "module": "projects",
+      "prefix": "RSK",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "priority",
+        "due"
+      ],
+      "comments": true
+    },
+    "acceptance": {
+      "label": {
+        "ar": "قبول العميل",
+        "en": "Client acceptance"
+      },
+      "table": "client_acceptances",
+      "module": "projects",
+      "prefix": "ACP",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "milestone",
+          "label": {
+            "ar": "التسليم",
+            "en": "Deliverable"
+          },
+          "type": "ref",
+          "ref": "milestones"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "project",
+        "milestone",
+        "due"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      }
+    },
+    "repos": {
+      "label": {
+        "ar": "المستودعات",
+        "en": "Repositories"
+      },
+      "table": "repositories",
+      "module": "engineering",
+      "prefix": "REP",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "branch",
+          "label": {
+            "ar": "الفرع الرئيسي",
+            "en": "Default branch"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "branch"
+      ]
+    },
+    "qa": {
+      "label": {
+        "ar": "سجلات الجودة",
+        "en": "QA records"
+      },
+      "table": "qa_records",
+      "module": "engineering",
+      "prefix": "QAR",
+      "status": "release",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "task",
+          "label": {
+            "ar": "المهمة",
+            "en": "Task"
+          },
+          "type": "ref",
+          "ref": "tasks"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "regression",
+          "label": {
+            "ar": "اختبار الانحدار",
+            "en": "Regression suite"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "category",
+        "priority",
+        "date"
+      ]
+    },
+    "builds": {
+      "label": {
+        "ar": "خطوط CI/CD",
+        "en": "CI/CD pipelines"
+      },
+      "table": "builds",
+      "module": "engineering",
+      "prefix": "BLD",
+      "status": "release",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "repo",
+          "label": {
+            "ar": "المستودع",
+            "en": "Repository"
+          },
+          "type": "ref",
+          "ref": "repos"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "version",
+          "label": {
+            "ar": "الإصدار",
+            "en": "Version"
+          },
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "repo",
+        "owner",
+        "version"
+      ]
+    },
+    "releases": {
+      "label": {
+        "ar": "الإصدارات",
+        "en": "Releases"
+      },
+      "table": "releases",
+      "module": "engineering",
+      "prefix": "REL",
+      "status": "release",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "environment",
+          "label": {
+            "ar": "البيئة",
+            "en": "Environment"
+          },
+          "type": "ref",
+          "ref": "environments"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "version",
+          "label": {
+            "ar": "الإصدار",
+            "en": "Version"
+          },
+          "type": "text"
+        },
+        {
+          "key": "timestamp",
+          "label": {
+            "ar": "وقت النشر",
+            "en": "Deployment timestamp"
+          },
+          "type": "datetime"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "environment",
+        "version",
+        "timestamp"
+      ]
+    },
+    "environments": {
+      "label": {
+        "ar": "البيئات",
+        "en": "Environments"
+      },
+      "table": "environments",
+      "module": "engineering",
+      "prefix": "ENV",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "category"
+      ]
+    },
+    "incidents": {
+      "label": {
+        "ar": "الحوادث",
+        "en": "Incidents"
+      },
+      "table": "incidents",
+      "module": "engineering",
+      "prefix": "INC",
+      "status": "tickets",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner",
+        "priority",
+        "date"
+      ],
+      "comments": true
+    },
+    "docs": {
+      "label": {
+        "ar": "التوثيق",
+        "en": "Documentation"
+      },
+      "table": "technical_docs",
+      "module": "engineering",
+      "prefix": "DOC",
+      "status": "active",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "owner"
+      ]
+    },
+    "tickets": {
+      "label": {
+        "ar": "تذاكر الدعم",
+        "en": "Tickets"
+      },
+      "table": "tickets",
+      "module": "support",
+      "prefix": "TKT",
+      "status": "tickets",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "sla",
+          "label": {
+            "ar": "اتفاقية الخدمة",
+            "en": "SLA policy"
+          },
+          "type": "ref",
+          "ref": "sla"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "owner",
+        "priority",
+        "due"
+      ],
+      "transitions": [
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      "comments": true
+    },
+    "sla": {
+      "label": {
+        "ar": "سياسات الخدمة",
+        "en": "SLA policies"
+      },
+      "table": "sla_policies",
+      "module": "support",
+      "prefix": "SLA",
+      "status": "active",
+      "fields": [
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "hours",
+          "label": {
+            "ar": "الساعات",
+            "en": "Hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "response",
+          "label": {
+            "ar": "هدف الاستجابة بالساعات",
+            "en": "Response target in hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "priority",
+        "hours",
+        "response"
+      ]
+    },
+    "escalations": {
+      "label": {
+        "ar": "التصعيدات",
+        "en": "Escalations"
+      },
+      "table": "escalations",
+      "module": "support",
+      "prefix": "ESC",
+      "status": "tickets",
+      "fields": [
+        {
+          "key": "ticket",
+          "label": {
+            "ar": "التذكرة",
+            "en": "Ticket"
+          },
+          "type": "ref",
+          "ref": "tickets"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "ticket",
+        "owner",
+        "priority",
+        "due"
+      ]
+    },
+    "maintenance": {
+      "label": {
+        "ar": "عقود الصيانة",
+        "en": "Maintenance contracts"
+      },
+      "table": "maintenance_contracts",
+      "module": "support",
+      "prefix": "MNT",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "contract",
+          "label": {
+            "ar": "العقد",
+            "en": "Contract"
+          },
+          "type": "ref",
+          "ref": "contracts"
+        },
+        {
+          "key": "sla",
+          "label": {
+            "ar": "اتفاقية الخدمة",
+            "en": "SLA policy"
+          },
+          "type": "ref",
+          "ref": "sla"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "contract",
+        "sla",
+        "end"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      }
+    },
+    "articles": {
+      "label": {
+        "ar": "مقالات الدعم",
+        "en": "Knowledge articles"
+      },
+      "table": "knowledge_articles",
+      "module": "support",
+      "prefix": "KBA",
+      "status": "active",
+      "fields": [
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "category",
+        "owner"
+      ]
+    },
+    "feedback": {
+      "label": {
+        "ar": "آراء العملاء",
+        "en": "Feedback"
+      },
+      "table": "customer_feedback",
+      "module": "support",
+      "prefix": "FBK",
+      "status": "active",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "ticket",
+          "label": {
+            "ar": "التذكرة",
+            "en": "Ticket"
+          },
+          "type": "ref",
+          "ref": "tickets"
+        },
+        {
+          "key": "score",
+          "label": {
+            "ar": "الدرجة من 5",
+            "en": "Score out of 5"
+          },
+          "type": "rating"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "ticket",
+        "score"
+      ]
+    },
+    "campaigns": {
+      "label": {
+        "ar": "الحملات",
+        "en": "Campaigns"
+      },
+      "table": "campaigns",
+      "module": "marketing",
+      "prefix": "CMP",
+      "status": "adStatus",
+      "fields": [
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "platform",
+          "label": {
+            "ar": "منصة الإعلان",
+            "en": "Ad platform"
+          },
+          "type": "enum",
+          "enum": "adPlatform"
+        },
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "daily",
+          "label": {
+            "ar": "الميزانية اليومية",
+            "en": "Daily budget"
+          },
+          "type": "money"
+        },
+        {
+          "key": "external",
+          "label": {
+            "ar": "رقم الحملة على المنصة",
+            "en": "Platform campaign ID"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "spend",
+          "label": {
+            "ar": "الإنفاق (EGP)",
+            "en": "Spend (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "objective",
+          "label": {
+            "ar": "الهدف",
+            "en": "Objective"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "platform",
+        "client",
+        "daily",
+        "spend"
+      ]
+    },
+    "channels": {
+      "label": {
+        "ar": "قنوات الإعلان",
+        "en": "Ads channels"
+      },
+      "table": "ad_channels",
+      "module": "marketing",
+      "prefix": "CHN",
+      "status": "active",
+      "fields": [
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "campaign",
+          "label": {
+            "ar": "الحملة",
+            "en": "Campaign"
+          },
+          "type": "ref",
+          "ref": "campaigns"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "channel",
+        "campaign",
+        "amount"
+      ]
+    },
+    "creative": {
+      "label": {
+        "ar": "طلبات التصميم",
+        "en": "Design requests"
+      },
+      "table": "design_requests",
+      "module": "am",
+      "prefix": "DSN",
+      "status": "creative",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "campaign",
+          "label": {
+            "ar": "الحملة",
+            "en": "Campaign"
+          },
+          "type": "ref",
+          "ref": "campaigns"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "link",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          },
+          "type": "url"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفقات",
+            "en": "Attachments"
+          },
+          "type": "files"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "campaign",
+        "owner",
+        "due"
+      ],
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "approval": {
+        "pending": 2,
+        "approve": 3,
+        "reject": 1
+      },
+      "requesterApproves": true,
+      "comments": true
+    },
+    "videos": {
+      "label": {
+        "ar": "طلبات الفيديو",
+        "en": "Video requests"
+      },
+      "table": "video_requests",
+      "module": "am",
+      "prefix": "VID",
+      "status": "creative",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "campaign",
+          "label": {
+            "ar": "الحملة",
+            "en": "Campaign"
+          },
+          "type": "ref",
+          "ref": "campaigns"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "script",
+          "label": {
+            "ar": "النص ومخطط اللقطات",
+            "en": "Script and storyboard"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "link",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          },
+          "type": "url"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفقات",
+            "en": "Attachments"
+          },
+          "type": "files"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "client",
+        "campaign",
+        "owner",
+        "due"
+      ],
+      "transitions": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "approval": {
+        "pending": 2,
+        "approve": 3,
+        "reject": 1
+      },
+      "requesterApproves": true,
+      "comments": true
+    },
+    "invoices": {
+      "label": {
+        "ar": "الفواتير",
+        "en": "Invoices"
+      },
+      "table": "invoices",
+      "module": "finance",
+      "prefix": "INV",
+      "status": "invoice",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "items",
+          "label": {
+            "ar": "بنود الفاتورة",
+            "en": "Invoice line items"
+          },
+          "type": "items"
+        },
+        {
+          "key": "recognized",
+          "label": {
+            "ar": "الاعتراف بالإيراد",
+            "en": "Revenue recognized"
+          },
+          "type": "boolean"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "client",
+        "project",
+        "date",
+        "due",
+        "items"
+      ],
+      "columns": [
+        "client",
+        "project",
+        "items",
+        "due"
+      ],
+      "printable": true
+    },
+    "payments": {
+      "label": {
+        "ar": "التحصيلات",
+        "en": "Payments"
+      },
+      "table": "payments",
+      "module": "finance",
+      "prefix": "PAY",
+      "status": "active",
+      "fields": [
+        {
+          "key": "invoice",
+          "label": {
+            "ar": "الفاتورة",
+            "en": "Invoice"
+          },
+          "type": "ref",
+          "ref": "invoices",
+          "pickStatus": [
+            1,
+            2
+          ]
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "method",
+          "label": {
+            "ar": "طريقة التحصيل",
+            "en": "Payment method"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "invoice",
+        "amount",
+        "date"
+      ],
+      "columns": [
+        "invoice",
+        "amount",
+        "date",
+        "method"
+      ],
+      "printable": true
+    },
+    "expenses": {
+      "label": {
+        "ar": "المصروفات",
+        "en": "Expenses"
+      },
+      "table": "expenses",
+      "module": "finance",
+      "prefix": "EXP",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "department",
+          "label": {
+            "ar": "القسم",
+            "en": "Department"
+          },
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "vendor",
+          "label": {
+            "ar": "المورد",
+            "en": "Vendor"
+          },
+          "type": "text"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "amount",
+        "date"
+      ],
+      "columns": [
+        "project",
+        "department",
+        "category",
+        "date"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "selfService": true,
+      "lockOnApproval": true
+    },
+    "budgets": {
+      "label": {
+        "ar": "الميزانيات",
+        "en": "Budgets"
+      },
+      "table": "budgets",
+      "module": "finance",
+      "prefix": "BDG",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "department",
+          "label": {
+            "ar": "القسم",
+            "en": "Department"
+          },
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "department",
+        "date",
+        "end"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "lockOnApproval": true
+    },
+    "ledger": {
+      "label": {
+        "ar": "القيود المحاسبية",
+        "en": "Journal entries"
+      },
+      "table": "journal_entries",
+      "module": "finance",
+      "prefix": "JRN",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "debit",
+          "label": {
+            "ar": "الحساب المدين",
+            "en": "Debit account"
+          },
+          "type": "text"
+        },
+        {
+          "key": "credit",
+          "label": {
+            "ar": "الحساب الدائن",
+            "en": "Credit account"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "project",
+        "date",
+        "amount",
+        "debit"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "lockOnApproval": true
+    },
+    "attendance": {
+      "label": {
+        "ar": "الحضور",
+        "en": "Attendance"
+      },
+      "table": "attendance_records",
+      "module": "hr",
+      "prefix": "ATT",
+      "status": "attendance",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "checkIn",
+          "label": {
+            "ar": "الحضور",
+            "en": "Check-in"
+          },
+          "type": "time"
+        },
+        {
+          "key": "checkOut",
+          "label": {
+            "ar": "الانصراف",
+            "en": "Check-out"
+          },
+          "type": "time"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "employee",
+        "date"
+      ],
+      "columns": [
+        "employee",
+        "date",
+        "checkIn",
+        "checkOut"
+      ]
+    },
+    "leave": {
+      "label": {
+        "ar": "الإجازات والعطلات",
+        "en": "Leaves & holidays"
+      },
+      "table": "leave_requests",
+      "module": "hr",
+      "prefix": "LVE",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "نوع الإجازة",
+            "en": "Leave type"
+          },
+          "type": "enum",
+          "enum": "leaveType"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "employee",
+        "date",
+        "end"
+      ],
+      "columns": [
+        "employee",
+        "category",
+        "date",
+        "end"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "selfService": true,
+      "lockOnApproval": true
+    },
+    "payroll": {
+      "label": {
+        "ar": "مسيرات الرواتب",
+        "en": "Payroll entries"
+      },
+      "table": "payroll_entries",
+      "module": "hr",
+      "prefix": "PYR",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "base",
+          "label": {
+            "ar": "الراتب الأساسي (EGP)",
+            "en": "Base salary (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "allowances",
+          "label": {
+            "ar": "البدلات (EGP)",
+            "en": "Allowances (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "deductions",
+          "label": {
+            "ar": "الاستقطاعات (EGP)",
+            "en": "Deductions (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "employee",
+        "date",
+        "end",
+        "base"
+      ],
+      "columns": [
+        "employee",
+        "base",
+        "allowances",
+        "deductions"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "printable": true,
+      "restricted": [
+        "super",
+        "ceo"
+      ],
+      "lockOnApproval": true
+    },
+    "recruitment": {
+      "label": {
+        "ar": "الشواغر",
+        "en": "Open positions"
+      },
+      "table": "job_openings",
+      "module": "hr",
+      "prefix": "JOB",
+      "status": "active",
+      "fields": [
+        {
+          "key": "department",
+          "label": {
+            "ar": "القسم",
+            "en": "Department"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "department",
+        "owner",
+        "due"
+      ]
+    },
+    "reviews": {
+      "label": {
+        "ar": "مراجعات الأداء",
+        "en": "Performance reviews"
+      },
+      "table": "performance_reviews",
+      "module": "hr",
+      "prefix": "PRV",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "score",
+          "label": {
+            "ar": "الدرجة من 5",
+            "en": "Score out of 5"
+          },
+          "type": "rating"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "employee",
+        "owner",
+        "due",
+        "score"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      }
+    },
+    "training": {
+      "label": {
+        "ar": "التدريب والمهارات",
+        "en": "Training & skills"
+      },
+      "table": "training_records",
+      "module": "hr",
+      "prefix": "TRN",
+      "status": "active",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "end",
+          "label": {
+            "ar": "تاريخ الانتهاء",
+            "en": "End date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "hours",
+          "label": {
+            "ar": "الساعات",
+            "en": "Hours"
+          },
+          "type": "number"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "employee",
+        "category",
+        "end",
+        "hours"
+      ]
+    },
+    "assets": {
+      "label": {
+        "ar": "العُهد",
+        "en": "Employee assets"
+      },
+      "table": "employee_assets",
+      "module": "hr",
+      "prefix": "AST",
+      "status": "active",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "serial",
+          "label": {
+            "ar": "الرقم التسلسلي",
+            "en": "Serial"
+          },
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "employee",
+        "category",
+        "serial",
+        "date"
+      ]
+    },
+    "calendar": {
+      "label": {
+        "ar": "الفعاليات",
+        "en": "Events"
+      },
+      "table": "calendar_events",
+      "module": "home",
+      "prefix": "EVT",
+      "status": "active",
+      "fields": [
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "time",
+          "label": {
+            "ar": "الوقت",
+            "en": "Time"
+          },
+          "type": "time"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "date",
+        "time",
+        "category"
+      ],
+      "columns": [
+        "category",
+        "owner",
+        "project",
+        "date"
+      ]
+    },
+    "files": {
+      "label": {
+        "ar": "الملفات",
+        "en": "Files"
+      },
+      "table": "documents",
+      "module": "home",
+      "prefix": "FIL",
+      "status": "active",
+      "fields": [
+        {
+          "key": "folder",
+          "label": {
+            "ar": "المجلد",
+            "en": "Folder"
+          },
+          "type": "ref",
+          "ref": "folders"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "link",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          },
+          "type": "url"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "folder",
+        "project",
+        "owner",
+        "link"
+      ]
+    },
+    "conversations": {
+      "label": {
+        "ar": "المحادثات",
+        "en": "Conversations"
+      },
+      "table": "conversations",
+      "module": "comms",
+      "prefix": "CNV",
+      "status": "tickets",
+      "fields": [
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "client",
+        "channel",
+        "owner"
+      ],
+      "columns": [
+        "client",
+        "owner",
+        "channel",
+        "priority"
+      ]
+    },
+    "messages": {
+      "label": {
+        "ar": "سجلات الرسائل",
+        "en": "Message logs"
+      },
+      "table": "messages",
+      "module": "comms",
+      "prefix": "MSG",
+      "status": "active",
+      "fields": [
+        {
+          "key": "conversation",
+          "label": {
+            "ar": "المحادثة",
+            "en": "Conversation"
+          },
+          "type": "ref",
+          "ref": "conversations"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "files",
+          "label": {
+            "ar": "المرفقات",
+            "en": "Attachments"
+          },
+          "type": "files"
+        }
+      ],
+      "required": [
+        "conversation"
+      ],
+      "columns": [
+        "conversation",
+        "owner",
+        "channel",
+        "date"
+      ]
+    },
+    "templates": {
+      "label": {
+        "ar": "قوالب الرسائل",
+        "en": "Message templates"
+      },
+      "table": "message_templates",
+      "module": "comms",
+      "prefix": "TPL",
+      "status": "active",
+      "fields": [
+        {
+          "key": "channel",
+          "label": {
+            "ar": "القناة",
+            "en": "Channel"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "channel"
+      ]
+    },
+    "agents": {
+      "label": {
+        "ar": "وكلاء الذكاء الاصطناعي",
+        "en": "AI agents"
+      },
+      "table": "ai_agents",
+      "module": "ai",
+      "prefix": "AGT",
+      "status": "active",
+      "fields": [
+        {
+          "key": "workspace",
+          "label": {
+            "ar": "مساحة العمل",
+            "en": "Workspace"
+          },
+          "type": "ref",
+          "ref": "workspaces"
+        },
+        {
+          "key": "knowledge",
+          "label": {
+            "ar": "مصدر المعرفة",
+            "en": "Knowledge source"
+          },
+          "type": "ref",
+          "ref": "knowledge"
+        },
+        {
+          "key": "tools",
+          "label": {
+            "ar": "الأدوات المسموحة",
+            "en": "Allowed tools"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "workspace",
+        "knowledge",
+        "tools",
+        "owner"
+      ]
+    },
+    "workspaces": {
+      "label": {
+        "ar": "مساحات العمل",
+        "en": "Workspaces"
+      },
+      "table": "agent_workspaces",
+      "module": "ai",
+      "prefix": "WSP",
+      "status": "active",
+      "fields": [
+        {
+          "key": "department",
+          "label": {
+            "ar": "القسم",
+            "en": "Department"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "department",
+        "owner"
+      ]
+    },
+    "flows": {
+      "label": {
+        "ar": "تدفقات العمل",
+        "en": "Workflows"
+      },
+      "table": "workflows",
+      "module": "ai",
+      "prefix": "FLW",
+      "status": "active",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "agent",
+          "label": {
+            "ar": "الوكيل",
+            "en": "Agent"
+          },
+          "type": "ref",
+          "ref": "agents"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "owner",
+        "agent"
+      ]
+    },
+    "knowledge": {
+      "label": {
+        "ar": "مصادر المعرفة",
+        "en": "Knowledge sources"
+      },
+      "table": "knowledge_sources",
+      "module": "ai",
+      "prefix": "KNW",
+      "status": "active",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "attachment",
+          "label": {
+            "ar": "المرفق",
+            "en": "Attachment"
+          },
+          "type": "file"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "owner",
+        "category"
+      ]
+    },
+    "integrations": {
+      "label": {
+        "ar": "التكاملات المحاكية",
+        "en": "Simulated integrations"
+      },
+      "table": "integrations",
+      "module": "admin",
+      "prefix": "INT",
+      "status": "release",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "owner",
+        "category"
+      ]
+    },
+    "runs": {
+      "label": {
+        "ar": "مرات التنفيذ",
+        "en": "Workflow runs"
+      },
+      "table": "workflow_runs",
+      "module": "ai",
+      "prefix": "RUN",
+      "status": "release",
+      "fields": [
+        {
+          "key": "agent",
+          "label": {
+            "ar": "الوكيل",
+            "en": "Agent"
+          },
+          "type": "ref",
+          "ref": "agents"
+        },
+        {
+          "key": "flow",
+          "label": {
+            "ar": "التدفق",
+            "en": "Workflow"
+          },
+          "type": "ref",
+          "ref": "flows"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "تاريخ البداية",
+            "en": "Start date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "seconds",
+          "label": {
+            "ar": "المدة بالثواني",
+            "en": "Duration in seconds"
+          },
+          "type": "number"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "القيمة (EGP)",
+            "en": "Amount (EGP)"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "agent",
+        "flow",
+        "date",
+        "seconds"
+      ],
+      "approval": {
+        "pending": 0,
+        "approve": 2,
+        "reject": 3
+      }
+    },
+    "governance": {
+      "label": {
+        "ar": "قواعد الحوكمة",
+        "en": "Governance policies"
+      },
+      "table": "governance_policies",
+      "module": "ai",
+      "prefix": "GOV",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "agent",
+          "label": {
+            "ar": "الوكيل",
+            "en": "Agent"
+          },
+          "type": "ref",
+          "ref": "agents"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "agent",
+        "owner",
+        "category"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      }
+    },
+    "branches": {
+      "label": {
+        "ar": "الفروع",
+        "en": "Branches"
+      },
+      "table": "branches",
+      "module": "admin",
+      "prefix": "BRN",
+      "status": "active",
+      "fields": [
+        {
+          "key": "city",
+          "label": {
+            "ar": "المدينة",
+            "en": "City"
+          },
+          "type": "text"
+        },
+        {
+          "key": "timezone",
+          "label": {
+            "ar": "المنطقة الزمنية",
+            "en": "Time zone"
+          },
+          "type": "text"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "city",
+        "timezone",
+        "owner"
+      ]
+    },
+    "users": {
+      "label": {
+        "ar": "المستخدمون",
+        "en": "Users"
+      },
+      "table": "users",
+      "module": "admin",
+      "prefix": "USR",
+      "status": "active",
+      "fields": [
+        {
+          "key": "employee",
+          "label": {
+            "ar": "الموظف",
+            "en": "Employee"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "email",
+          "label": {
+            "ar": "البريد",
+            "en": "Email"
+          },
+          "type": "email"
+        },
+        {
+          "key": "role",
+          "label": {
+            "ar": "الدور",
+            "en": "Role"
+          },
+          "type": "role"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "email",
+        "role"
+      ],
+      "columns": [
+        "employee",
+        "email",
+        "role"
+      ]
+    },
+    "security": {
+      "label": {
+        "ar": "ضوابط الأمان",
+        "en": "Security controls"
+      },
+      "table": "security_controls",
+      "module": "admin",
+      "prefix": "SEC",
+      "status": "active",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "text"
+        },
+        {
+          "key": "due",
+          "label": {
+            "ar": "تاريخ الاستحقاق",
+            "en": "Due date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "owner",
+        "category",
+        "due"
+      ]
+    },
+    "notifications": {
+      "label": {
+        "ar": "الإشعارات",
+        "en": "Notifications"
+      },
+      "table": "user_notifications",
+      "module": "home",
+      "prefix": "NTF",
+      "status": "notification",
+      "fields": [
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "priority",
+          "label": {
+            "ar": "الأولوية",
+            "en": "Priority"
+          },
+          "type": "enum",
+          "enum": "priority"
+        },
+        {
+          "key": "date",
+          "label": {
+            "ar": "التاريخ",
+            "en": "Date"
+          },
+          "type": "date"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "priority",
+        "date"
+      ]
+    },
+    "audit": {
+      "label": {
+        "ar": "سجل التدقيق",
+        "en": "Audit log"
+      },
+      "table": "audit_logs",
+      "module": "admin",
+      "prefix": "AUD",
+      "status": "active",
+      "fields": [
+        {
+          "key": "actor",
+          "label": {
+            "ar": "المستخدم",
+            "en": "User"
+          },
+          "type": "text"
+        },
+        {
+          "key": "action",
+          "label": {
+            "ar": "الإجراء",
+            "en": "Action"
+          },
+          "type": "text"
+        },
+        {
+          "key": "module",
+          "label": {
+            "ar": "الوحدة",
+            "en": "Module"
+          },
+          "type": "text"
+        },
+        {
+          "key": "record",
+          "label": {
+            "ar": "السجل",
+            "en": "Record"
+          },
+          "type": "text"
+        },
+        {
+          "key": "timestamp",
+          "label": {
+            "ar": "التوقيت",
+            "en": "Timestamp"
+          },
+          "type": "datetime"
+        },
+        {
+          "key": "result",
+          "label": {
+            "ar": "النتيجة",
+            "en": "Result"
+          },
+          "type": "text"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "التفاصيل",
+            "en": "Details"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "actor",
+        "action",
+        "module",
+        "record",
+        "timestamp",
+        "result"
+      ],
+      "readonly": true
+    },
+    "budgetChanges": {
+      "label": {
+        "ar": "طلبات زيادة الميزانية",
+        "en": "Budget increase requests"
+      },
+      "table": "budget_changes",
+      "module": "marketing",
+      "prefix": "BGT",
+      "status": "approval",
+      "fields": [
+        {
+          "key": "campaign",
+          "label": {
+            "ar": "الحملة",
+            "en": "Campaign"
+          },
+          "type": "ref",
+          "ref": "campaigns"
+        },
+        {
+          "key": "amount",
+          "label": {
+            "ar": "الميزانية اليومية الحالية",
+            "en": "Current daily budget"
+          },
+          "type": "money"
+        },
+        {
+          "key": "target",
+          "label": {
+            "ar": "الميزانية اليومية المطلوبة",
+            "en": "Requested daily budget"
+          },
+          "type": "money"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "السبب",
+            "en": "Reason"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [
+        "campaign",
+        "target"
+      ],
+      "columns": [
+        "campaign",
+        "amount",
+        "target"
+      ],
+      "approval": {
+        "pending": 1,
+        "approve": 2,
+        "reject": 3
+      },
+      "comments": true,
+      "lockOnApproval": true
+    },
+    "folders": {
+      "label": {
+        "ar": "المجلدات",
+        "en": "Folders"
+      },
+      "table": "folders",
+      "module": "home",
+      "prefix": "FLD",
+      "status": "active",
+      "required": [],
+      "columns": [
+        "owner",
+        "project"
+      ],
+      "fields": [
+        {
+          "key": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          },
+          "type": "enum",
+          "enum": "fileCategory"
+        },
+        {
+          "key": "owner",
+          "label": {
+            "ar": "المسؤول",
+            "en": "Owner"
+          },
+          "type": "ref",
+          "ref": "employees"
+        },
+        {
+          "key": "project",
+          "label": {
+            "ar": "المشروع",
+            "en": "Project"
+          },
+          "type": "ref",
+          "ref": "projects"
+        },
+        {
+          "key": "notes",
+          "label": {
+            "ar": "وصف",
+            "en": "Description"
+          },
+          "type": "textarea"
+        }
+      ]
+    },
+    "socialPosts": {
+      "label": {
+        "ar": "أداء المحتوى",
+        "en": "Content performance"
+      },
+      "table": "social_posts",
+      "module": "marketing",
+      "prefix": "PST",
+      "status": "active",
+      "fields": [
+        {
+          "key": "channel",
+          "label": {
+            "ar": "المنصة",
+            "en": "Platform"
+          },
+          "type": "enum",
+          "enum": "channel"
+        },
+        {
+          "key": "account",
+          "label": {
+            "ar": "الحساب",
+            "en": "Account"
+          },
+          "type": "text"
+        },
+        {
+          "key": "published",
+          "label": {
+            "ar": "تاريخ النشر",
+            "en": "Published"
+          },
+          "type": "datetime"
+        },
+        {
+          "key": "reach",
+          "label": {
+            "ar": "الوصول (Reach)",
+            "en": "Reach"
+          },
+          "type": "number"
+        },
+        {
+          "key": "views",
+          "label": {
+            "ar": "المشاهدات",
+            "en": "Views"
+          },
+          "type": "number"
+        },
+        {
+          "key": "likes",
+          "label": {
+            "ar": "الإعجابات والتفاعلات",
+            "en": "Likes & reactions"
+          },
+          "type": "number"
+        },
+        {
+          "key": "comments",
+          "label": {
+            "ar": "التعليقات",
+            "en": "Comments"
+          },
+          "type": "number"
+        },
+        {
+          "key": "shares",
+          "label": {
+            "ar": "المشاركات",
+            "en": "Shares"
+          },
+          "type": "number"
+        },
+        {
+          "key": "saves",
+          "label": {
+            "ar": "الحفظ",
+            "en": "Saves"
+          },
+          "type": "number"
+        },
+        {
+          "key": "engagement",
+          "label": {
+            "ar": "معدل التفاعل",
+            "en": "Engagement rate"
+          },
+          "type": "percent"
+        },
+        {
+          "key": "link",
+          "label": {
+            "ar": "رابط البوست",
+            "en": "Post link"
+          },
+          "type": "url"
+        },
+        {
+          "key": "caption",
+          "label": {
+            "ar": "نص البوست",
+            "en": "Caption"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "external",
+          "label": {
+            "ar": "رقم البوست على المنصة",
+            "en": "Platform post ID"
+          },
+          "type": "text"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "channel",
+        "account",
+        "published",
+        "reach",
+        "likes",
+        "comments",
+        "shares",
+        "engagement"
+      ],
+      "readonly": true
+    },
+    "publishing": {
+      "label": {
+        "ar": "النشر والجدولة",
+        "en": "Publishing"
+      },
+      "table": "social_publications",
+      "module": "marketing",
+      "prefix": "PUB",
+      "status": "publish",
+      "fields": [
+        {
+          "key": "accounts",
+          "label": {
+            "ar": "الحسابات",
+            "en": "Accounts"
+          },
+          "type": "text"
+        },
+        {
+          "key": "publish_at",
+          "label": {
+            "ar": "موعد النشر",
+            "en": "Publish at"
+          },
+          "type": "datetime"
+        },
+        {
+          "key": "caption",
+          "label": {
+            "ar": "النص",
+            "en": "Caption"
+          },
+          "type": "textarea"
+        },
+        {
+          "key": "media",
+          "label": {
+            "ar": "الصور والفيديوهات",
+            "en": "Images and videos"
+          },
+          "type": "files"
+        },
+        {
+          "key": "client",
+          "label": {
+            "ar": "العميل",
+            "en": "Client"
+          },
+          "type": "ref",
+          "ref": "clients"
+        },
+        {
+          "key": "link",
+          "label": {
+            "ar": "لينك المنشور",
+            "en": "Post link"
+          },
+          "type": "url"
+        },
+        {
+          "key": "result",
+          "label": {
+            "ar": "النتيجة",
+            "en": "Result"
+          },
+          "type": "textarea"
+        }
+      ],
+      "required": [],
+      "columns": [
+        "accounts",
+        "publish_at",
+        "client",
+        "link"
+      ],
+      "readonly": true
+    }
+  }
+}

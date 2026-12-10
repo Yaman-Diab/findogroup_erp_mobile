@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "nav.workspace": "Workspace",
   "nav.workspace.my_dashboard": "My dashboard",
   "nav.workspace.my_tasks": "My tasks",
@@ -572,4 +573,85 @@
   "field.campaigns.spend": "Spend (EGP)",
   "field.campaigns.objective": "Objective",
   "field.campaigns.notes": "Details"
+=======
+  "app": {
+    "name": "FindoGroup ERP"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "all": "All",
+    "search_hint": "Search by name or code",
+    "clear": "Clear",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "send": "Send",
+    "close": "Close",
+    "empty_title": "No records",
+    "empty_message": "Nothing here yet.",
+    "empty_search_title": "No results",
+    "empty_search_message": "Try a different search or change the filter.",
+    "not_found_title": "Not found",
+    "not_found_message": "This page or record is not available to your account.",
+    "soon_title": "Coming soon",
+    "soon_message": "This screen is being prepared for the app."
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Access the FindoGroup system",
+    "email": "Email",
+    "password": "Password",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "forgot": "Forgot password?",
+    "forgot_title": "Reset your password",
+    "forgot_message": "Enter your email and we will send a link to set a new password.",
+    "forgot_send": "Send link",
+    "email_required": "Email is required",
+    "password_required": "Password is required",
+    "sign_in": "Sign in",
+    "demo_hint": "Demo build with mock data: any email and a password of 6+ characters."
+  },
+  "modules": {
+    "greeting": "Hello, {name}",
+    "subtitle": "Choose the area you want to work on",
+    "pages_count": "{count} pages"
+  },
+  "record": {
+    "details": "Details",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approve_title": "Approve request",
+    "reject_title": "Reject request",
+    "note_label": "Note",
+    "note_hint": "Optional",
+    "move_to": "Move to",
+    "comments": "Comments",
+    "no_comments": "No comments yet.",
+    "write_comment": "Write a comment…",
+    "activity": "Activity",
+    "action_created": "Record created",
+    "action_status": "Stage changed",
+    "action_approved": "Approved",
+    "action_rejected": "Rejected",
+    "action_comment": "Comment added"
+  },
+  "account": {
+    "title": "My account",
+    "sign_out": "Sign out",
+    "sign_out_title": "Sign out?",
+    "sign_out_message": "You will need to sign in again to continue."
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Appearance",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "arabic": "العربية",
+    "english": "English",
+    "reduce_motion": "Reduce motion",
+    "reduce_motion_hint": "Turn off non-essential animation in the app."
+  }
+>>>>>>> d3d5d5fbdddd0a6721ec99cf41a74357416607d5
 }
