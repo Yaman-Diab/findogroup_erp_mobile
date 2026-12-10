@@ -364,6 +364,9 @@ final class FakeRecordsRepository implements RecordsRepository {
       for (final key in entity.requiredOnCreate)
         if (_missing(fields[key])) key: 'common.required_field',
     };
+    if (fields['name'] == 'FAIL422') {
+      errors['name'] = 'common.form_fail422';
+    }
     return errors.isEmpty ? null : Validation(errors);
   }
 
