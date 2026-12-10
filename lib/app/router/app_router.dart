@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/app/shell/app_shell.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
@@ -10,13 +12,14 @@ import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/widgets/app_background.dart';
 import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
-import 'package:findo_erp/core/design_system/widgets/empty_state.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/features/records/domain/entity_registry.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_components_gallery.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_detail_page.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_form_page.dart';
 import 'package:findo_erp/features/records/presentation/pages/record_list_page.dart';
+import 'package:findo_erp/features/records/presentation/record_paths.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +34,7 @@ GoRouter createAppRouter({
   required RecordsRepository recordsRepository,
   required RecordListFactory createRecordListCubit,
   required RecordDetailFactory createRecordDetailCubit,
+  required RecordFormFactory createRecordFormCubit,
 }) {
   return GoRouter(
     routes: [
@@ -77,6 +81,9 @@ GoRouter createAppRouter({
             RepositoryProvider<RecordDetailFactory>.value(
               value: createRecordDetailCubit,
             ),
+            RepositoryProvider<RecordFormFactory>.value(
+              value: createRecordFormCubit,
+            ),
           ],
           child: MultiBlocProvider(
             providers: [
@@ -96,14 +103,32 @@ GoRouter createAppRouter({
           GoRoute(
             name: 'record-list',
             path: '/r/:entity',
-            builder: (context, state) =>
-                RecordListPage(entityKey: state.pathParameters['entity']!),
+            builder: (context, state) => RecordListPage(
+              entityKey: state.pathParameters['entity']!,
+              onCreate: () => unawaited(
+                context.push<void>(
+                  recordCreatePath(state.pathParameters['entity']!),
+                ),
+              ),
+            ),
           ),
-
           GoRoute(
+            name: 'record-create',
+            path: '/r/:entity/new',
+            builder: (context, state) {
+              final extra = state.extra;
+              return RecordFormPage(
+                entityKey: state.pathParameters['entity']!,
+                prefill: extra is Map<String, Object?> ? extra : const {},
+              );
+            },
+          ),
+          GoRoute(
+            name: 'record-edit',
             path: '/r/:entity/:id/edit',
-            builder: (context, _) => Center(
-              child: EmptyState(title: context.tr('common.record_edit')),
+            builder: (context, state) => RecordFormPage(
+              entityKey: state.pathParameters['entity']!,
+              id: state.pathParameters['id'],
             ),
           ),
           GoRoute(

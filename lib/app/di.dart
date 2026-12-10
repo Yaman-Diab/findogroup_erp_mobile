@@ -14,7 +14,9 @@ import 'package:findo_erp/features/records/domain/entity_registry.dart';
 import 'package:findo_erp/features/records/domain/record_query.dart';
 import 'package:findo_erp/features/records/domain/records_repository.dart';
 import 'package:findo_erp/features/records/presentation/cubit/record_detail_cubit.dart';
+import 'package:findo_erp/features/records/presentation/cubit/record_form_cubit.dart';
 import 'package:findo_erp/features/records/presentation/cubit/record_list_cubit.dart';
+import 'package:findo_erp/features/records/presentation/pages/record_form_page.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -51,6 +53,7 @@ void registerShellDependencies(GetIt locator) {
           locator<RecordListCubit>(param1: config, param2: query),
       createRecordDetailCubit: (config, id) =>
           locator<RecordDetailCubit>(param1: config, param2: id),
+      createRecordFormCubit: locator<RecordFormFactory>(),
       entities: locator<EntityRegistry>(),
       recordsRepository: locator<RecordsRepository>(),
       clock: locator<Clock>(),
@@ -71,6 +74,15 @@ void registerRecords(GetIt locator) {
   locator.registerFactoryParam<RecordListCubit, EntityConfig, RecordQuery>(
     (config, query) =>
         RecordListCubit(config, locator<RecordsRepository>(), query),
+  );
+  locator.registerLazySingleton<RecordFormFactory>(
+    () =>
+        (config, id, prefill) => RecordFormCubit(
+          config,
+          locator<RecordsRepository>(),
+          id: id,
+          prefill: prefill,
+        ),
   );
   locator.registerLazySingleton<RecordsRepository>(
     () => FakeRecordsRepository(
