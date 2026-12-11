@@ -1,6 +1,102 @@
 # STATUS
 
-_Last updated: 2026-12-08 (motion added to the module screens)_
+_Last updated: 2026-12-11 (Today + Attendance tabs: steps 1–4 and 6 of 7 done; sidebar removed, More tab, floating bottom bar; Today screen and polish remain)_
+
+## Today + Attendance bottom-nav tabs (user request 2026-12-11) — steps 1, 2, 3, 4, 6 of 7 done
+
+Reference: `Findo-ERP-Mobile-App/Findo-ERP-Mobile-Prototype.html` (screens `today()`,
+`attendance()`, `dock()`) and the root `mobile-api.md` + `API_REFERENCE.md` §5–§6.
+Plan (7 steps): 1 data layer · 2 Cubits · 3 shared widgets · 4 Attendance screen ·
+5 Today screen · 6 navigation (5 tabs, back/top bar) · 7 translations + tests.
+
+**User decision 2026-12-11:** the six things the API does not provide stay **FAKE** in the mock
+(1 check-in opening time, 2 shift end, 3 daily/weekly attendance %, 4 recent-files count,
+5 weekly-activity chart, 6 Today stat counts as one call). They are marked `FAKE` in
+`attendance_extras.dart`, `today_models.dart` and the fakes; they must become backend requests in
+`MOBILE_API_REQUIREMENTS.md` (not yet written) or be dropped before wiring.
+
+API gap report for both tabs (2026-12-11): `docs/flutter-migration/MOBILE_API_REQUIREMENTS.md` §4.1
+(A1–A9, T1–T12, requests G16–G20). Key finding: the server has **no check-in opening time**
+(any self check-in before the cut-off is accepted), so the "before opening" state needs G16 decided.
+
+Step 1 (done): `lib/features/workspace/domain/` — `clock_time.dart`, `attendance_today.dart`
+(`AttendanceToday`, `AttendanceRecord`, `Geofence`, `Brief`, `ServerTime`, `PunchRequest`),
+`attendance_extras.dart` (FAKE), `attendance_repository.dart`, `today_models.dart`,
+`today_repository.dart`; `data/fake_attendance_repository.dart` (9 prototype scenarios, plays the
+server's punch rules, idempotency replay, 422 on `action`), `data/fake_today_repository.dart`;
+`lib/core/id/uuid.dart`; DI `registerWorkspace`; `attendance.errors.*` keys; en.json gained the
+missing `attendance` / `bottom_nav` keys. 14 new tests.
+
+Step 2 (done): `presentation/cubit/attendance_cubit.dart` — `AttendanceState` with `ShiftPhase`
+(onLeave · early · ready · late · checkedIn · completed · cutoff, display-only reading of the
+server's answer), `nextAction`, `needsLocation`, `shownTime`; `punch()` returns `bool`, keeps the
+`Idempotency-Key` across a dropped connection and drops it once the server answered; refusals
+kept as `punchFailure` (server message on `action`). No timers in the Cubit (reload on refresh /
+resume instead). `presentation/cubit/today_cubit.dart` — `TodayAudience` (employee → `tasks`,
+manager → `approvals`), optional sections (`counts`, `extras`, `project`) hide on failure.
+Both registered in `registerWorkspace` (audience from the mock role until `/me` is wired).
+The draft model `attendance_models.dart` was deleted; draft widgets/page were adapted minimally
+(no confirm sheet, no location fix, SnackBar for results — step 4 redoes them). 19 new tests.
+
+Step 3 (done): `lib/core/design_system/widgets/` — `hero_card.dart` (`HeroCard`, `HeroAction`,
+`HeroBadgeTone`), `metric_tiles_row.dart` (`MetricTile(s)Row`, `MetricTint`),
+`quick_tiles_grid.dart`, `week_bars_card.dart` (selectable bars, badge = selected % or summary),
+`confirm_sheet.dart` (`showConfirmSheet` → bool). Feature-agnostic (strings and numbers only).
+New tokens: `AppColors.heroChip/heroOutline/heroStripe`, `AppTextStyles.display` →
+`displaySmall`, `AppMotion.quick`, icons `info/location/team/history/leave/trend`. Gallery
+section "Dashboard blocks". 6 new tests (8-combination layout matrix, taps, busy, semantics,
+bar selection, sheet result). The draft attendance card now uses the hero tokens (colour test
+passes). Now: 109 pass / 14 fail (app_shell ×13 + registry count, draft navigation → step 6).
+
+Real response used (2026-12-11): the user ran `GET /attendance/today` on the live server.
+It has two keys missing from every doc: `opens` ("09:00", the check-in opening time — G16 is
+answered) and `recent` (`[{date, check_in, check_out, status}]`, snake_case). The model, the
+mock (`todayJson()` returns that exact shape) and a fixture test follow it. `punch()` now
+returns `Result<void>` (the 200 body is unspecified in `openapi.json`); the Cubit reloads today.
+The week chart rows come from `recent`; only the ratios/percent stay FAKE.
+
+Step 4 (done): `features/workspace/presentation/pages/attendance_page.dart` (`AttendancePage`
+takes a Cubit factory from the router) + `widgets/shift_hero.dart` (state → `HeroCard`, every
+phase, offline card with retry). Confirm sheet before each punch, toast with the result or the
+server's refusal, pull-to-refresh, reload on app resume. Draft widgets deleted. No location
+package: a geofenced office shows a hint and the server's refusal (package needs approval).
+
+Step 6 (done): `AppShell` keeps the sidebar drawer **and** adds `AppBottomNav` (Today ·
+Attendance · My tasks · Projects · More; "More" opens the drawer). Attendance is a shell route
+`/attendance` (+ `/history`, `/leave` as "coming soon"), not a registry item, so the registry is
+back to 4 modules / 33 items with Today first. `shell_routes.dart` gives titles and the back
+target of sub-pages. Bottom bar rebuilt on tokens. The draft's Projects tab → projects list was
+kept; the shell test now loads the `projects/clients/contracts` mocks it needs.
+
+No sidebar, floating bar (user request 2026-12-11): the sidebar drawer and everything it used
+are gone (`lib/app/shell/sidebar/`, `SidebarCubit`, the menu button, `AppPageHeader.onMenuPressed`,
+`common.open_menu`, `AppIcons.menu`, `AppSpacing.sidebar*`). "More" is now a real tab:
+`/more` → `shell/more/more_page.dart` (every module and its pages, with the badge counts, then the
+language toggle and version). `NavBadgesCubit` moved to `shell/nav_badges_cubit.dart`. Tab roots
+have no leading button. Other pages get a back button that pops like the system back gesture
+(so the form's unsaved-changes guard still asks) or goes to `ShellRoutes.parentOf` (More by default).
+The shell's `Scaffold` uses `extendBody`, so pages scroll on behind the bottom bar. Every
+scrolling page ends with `context.bottomInset` (new in `theme_context.dart`) of free space:
+attendance, More, the record list and the record detail. The record form already sits above
+the bar.
+
+`docs/api/openapi.json` (edited on the user's request, although its README says not to): the
+`GET /attendance/today` 200 now references new schemas `AttendanceToday` and
+`AttendanceDaySummary`, built from the live Postman response (personal values redacted in the
+example). A backend `erp:openapi` regeneration would drop this until the backend documents it.
+
+**All 132 tests pass; `flutter analyze` clean.** (The sidebar Cubit test was removed. The drawer
+tests are now More tests: navigation and back, language, badges, and an 8-case layout matrix
+that checks the page scrolls clear of the floating bar.)
+
+Note: `docs/flutter-migration/MOBILE_API_REQUIREMENTS.md` was deleted from the working tree
+outside this session's edits (with its uncommitted §4.1 gap report). Not restored — ask the user.
+
+(Historical) Pre-existing draft (uncommitted, not by this session): attendance page/widgets, bottom nav,
+registry entry. **15 tests still fail because of that draft** (app_shell ×13: missing
+`nav.workspace.attendance` key and the attendance entry is now the first registry item; registry
+count 34 vs 33; raw colours in `attendance_hero_card.dart`) — fixed in steps 4 and 6.
+Now: 102 pass / 15 fail; `flutter analyze` clean.
 
 ## Current phase
 

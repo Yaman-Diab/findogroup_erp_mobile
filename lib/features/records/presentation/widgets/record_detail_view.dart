@@ -105,7 +105,12 @@ class RecordDetailView extends StatelessWidget {
       onRefresh: state.busy ? () async {} : () => cubit.load(preserve: true),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+        padding: EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.lg,
+          AppSpacing.lg,
+          AppSpacing.lg,
+          AppSpacing.lg + context.bottomInset,
+        ),
         children: [
           _header(context, detail),
           const SizedBox(height: AppSpacing.md),

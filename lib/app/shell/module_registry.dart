@@ -184,6 +184,7 @@ const moduleRegistry = [
         key: 'project_portfolio',
         path: '/projects/project-portfolio',
         labelKey: 'nav.projects.project_portfolio',
+        screenBuilder: _projectsScreen,
       ),
       ModuleItemDef(
         key: 'project_details',
@@ -251,3 +252,6 @@ String get firstModulePath => moduleRegistry.first.items.first.path;
 
 Widget _leadsScreen(BuildContext context) =>
     const RecordListPage(entityKey: 'leads');
+
+Widget _projectsScreen(BuildContext context) =>
+    const RecordListPage(entityKey: 'projects');

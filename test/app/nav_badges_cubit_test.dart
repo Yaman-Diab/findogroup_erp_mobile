@@ -1,5 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
+import 'package:findo_erp/app/shell/nav_badges_cubit.dart';
 import 'package:findo_erp/core/data/counts_source.dart';
 import 'package:findo_erp/core/state/load_status.dart';
 

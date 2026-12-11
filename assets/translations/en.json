@@ -38,7 +38,6 @@
   "nav.projects.project_profitability": "Project profitability",
   "common": {
     "app_title": "FindoGroup ERP",
-    "open_menu": "Open navigation menu",
     "language": "Language",
     "language_ar": "العربية",
     "language_en": "English",
@@ -207,7 +206,9 @@
     "form_section_schedule": "Numbers & dates",
     "form_section_notes": "Notes",
     "form_section_attachments": "Attachments",
-    "form_section_items": "Line items"
+    "form_section_items": "Line items",
+    "gallery_dashboard": "Dashboard blocks",
+    "coming_soon": "Coming soon"
   },
   "entity.tasks": "Tasks",
   "stage.tasks.0": "Backlog",
@@ -589,5 +590,70 @@
   "field.campaigns.amount": "Amount (EGP)",
   "field.campaigns.spend": "Spend (EGP)",
   "field.campaigns.objective": "Objective",
-  "field.campaigns.notes": "Details"
+  "field.campaigns.notes": "Details",
+  "attendance": {
+    "subtitle": "Shift time from the server · Cairo time",
+    "today_shift": "Today's shift",
+    "status": {
+      "on_leave": "On leave today",
+      "early": "Check-in not open yet",
+      "ready": "Ready to check in",
+      "late": "Late check-in",
+      "checked_in": "Checked in",
+      "completed": "Shift complete",
+      "cutoff": "Self check-in closed",
+      "offline": "No connection"
+    },
+    "window": "Check-in is open from {from} to {to}",
+    "check_in": "Check in",
+    "log": "My log",
+    "shifts_title": "Shift times",
+    "shift_start": "Shift starts",
+    "shift_late": "Late after",
+    "shift_close": "Check-in closes",
+    "history": "Attendance log",
+    "leaves": "Leave",
+    "weekly": "Attendance this week",
+    "errors": {
+      "not_open": "Check-in is not open yet.",
+      "cutoff": "Self check-in is closed for today. Contact HR.",
+      "on_leave": "You have approved leave today.",
+      "already_in": "You have already checked in today.",
+      "no_open_shift": "There is no open shift to check out from.",
+      "location_required": "Allow location access to check in."
+    },
+    "check_out": "Check out",
+    "checked_in_toast": "Checked in",
+    "checked_out_toast": "Checked out",
+    "title": "Attendance",
+    "view_log": "View my log",
+    "view_leaves": "View leave",
+    "time_semantics": "Time {time}",
+    "message": {
+      "early": "Check-in opens at {time}",
+      "late": "The grace period ended at {time}",
+      "checked_in": "Your shift has started. Check out when you finish.",
+      "completed": "In {in} · Out {out}",
+      "cutoff": "Check-in closed at {time}",
+      "on_leave": "You have approved leave today",
+      "location": "Check-in requires you to be within the office area.",
+      "offline": "The server could not be reached. Check your connection and try again."
+    }
+  },
+  "weekday_letter": {
+    "sat": "S",
+    "sun": "S",
+    "mon": "M",
+    "tue": "T",
+    "wed": "W",
+    "thu": "T",
+    "fri": "F"
+  },
+  "bottom_nav": {
+    "today": "Today",
+    "attendance": "Attendance",
+    "tasks": "My tasks",
+    "projects": "Projects",
+    "more": "More"
+  }
 }

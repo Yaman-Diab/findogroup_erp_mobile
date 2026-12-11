@@ -7,11 +7,11 @@ import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:flutter/material.dart';
 
-class SidebarItemTile extends StatelessWidget {
-  const SidebarItemTile({
+class MoreItemTile extends StatelessWidget {
+  const MoreItemTile({
     super.key,
     required this.item,
-    required this.isActive,
+    this.isActive = false,
     required this.onTap,
     this.badge = 0,
   });

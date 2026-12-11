@@ -6,8 +6,8 @@ import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:flutter/material.dart';
 
-class SidebarFooter extends StatelessWidget {
-  const SidebarFooter({super.key, required this.version});
+class MoreFooter extends StatelessWidget {
+  const MoreFooter({super.key, required this.version});
 
   final String version;
 

@@ -13,3 +13,20 @@ class PlaceholderPage extends StatelessWidget {
     return Center(child: EmptyState(title: context.tr(item.labelKey)));
   }
 }
+
+/// A screen that is routed but not built yet.
+class ComingSoonPage extends StatelessWidget {
+  const ComingSoonPage({super.key, required this.titleKey});
+
+  final String titleKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: EmptyState(
+        title: context.tr(titleKey),
+        message: context.tr('common.coming_soon'),
+      ),
+    );
+  }
+}

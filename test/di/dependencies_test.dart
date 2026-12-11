@@ -1,6 +1,5 @@
 import 'package:findo_erp/app/di.dart';
-import 'package:findo_erp/app/shell/sidebar/nav_badges_cubit.dart';
-import 'package:findo_erp/app/shell/sidebar/sidebar_cubit.dart';
+import 'package:findo_erp/app/shell/nav_badges_cubit.dart';
 import 'package:findo_erp/core/clock/clock.dart';
 import 'package:findo_erp/core/config/app_config.dart';
 import 'package:findo_erp/core/data/counts_source.dart';
@@ -31,10 +30,8 @@ void main() {
     final badgeCubit = locator<NavBadgesCubit>();
     addTearDown(badgeCubit.close);
     expect(badgeCubit.source, same(locator<CountsSource>()));
-    final firstCubit = locator<SidebarCubit>();
-    final secondCubit = locator<SidebarCubit>();
-    addTearDown(firstCubit.close);
-    addTearDown(secondCubit.close);
+    final secondBadgeCubit = locator<NavBadgesCubit>();
+    addTearDown(secondBadgeCubit.close);
 
     expect(config, same(locator<AppConfig>()));
     expect(config.isMock, isTrue);
@@ -57,6 +54,6 @@ void main() {
     expect(example, same(locator<ExampleFakeDataSource>()));
     expect(await example.load(), {'schema_version': 1});
     expect(router, same(locator<GoRouter>()));
-    expect(firstCubit, isNot(same(secondCubit)));
+    expect(badgeCubit, isNot(same(secondBadgeCubit)));
   });
 }

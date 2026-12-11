@@ -38,7 +38,6 @@
   "nav.projects.project_profitability": "ربحية المشروع",
   "common": {
     "app_title": "نظام FindoGroup ERP",
-    "open_menu": "فتح قائمة التنقل",
     "language": "اللغة",
     "language_ar": "العربية",
     "language_en": "English",
@@ -207,7 +206,9 @@
     "form_section_schedule": "الأرقام والتواريخ",
     "form_section_notes": "ملاحظات",
     "form_section_attachments": "المرفقات",
-    "form_section_items": "بنود الخدمة"
+    "form_section_items": "بنود الخدمة",
+    "gallery_dashboard": "لوحات اليوم",
+    "coming_soon": "قريبًا"
   },
   "entity.tasks": "المهام",
   "stage.tasks.0": "قائمة الانتظار",
@@ -589,5 +590,70 @@
   "field.campaigns.amount": "القيمة (EGP)",
   "field.campaigns.spend": "الإنفاق (EGP)",
   "field.campaigns.objective": "الهدف",
-  "field.campaigns.notes": "التفاصيل"
+  "field.campaigns.notes": "التفاصيل",
+  "attendance": {
+    "subtitle": "وقت الوردية من السيرفر · توقيت القاهرة",
+    "today_shift": "وردية اليوم",
+    "status": {
+      "on_leave": "إجازة اليوم",
+      "early": "الحضور لم يبدأ",
+      "ready": "جاهز للحضور",
+      "late": "حضور متأخر",
+      "checked_in": "تم تسجيل الحضور",
+      "completed": "اكتملت الوردية",
+      "cutoff": "أُغلق الحضور الذاتي",
+      "offline": "الاتصال غير متاح"
+    },
+    "window": "الحضور متاح من {from} إلى {to}",
+    "check_in": "تسجيل الحضور",
+    "log": "سجلي",
+    "shifts_title": "مواعيد الوردية",
+    "shift_start": "بداية الدوام",
+    "shift_late": "التأخر بعد",
+    "shift_close": "إغلاق الحضور",
+    "history": "سجل الحضور",
+    "leaves": "الإجازات",
+    "weekly": "الحضور خلال الأسبوع",
+    "errors": {
+      "not_open": "لم تُفتح نافذة الحضور بعد.",
+      "cutoff": "أُغلق تسجيل الحضور الذاتي لهذا اليوم. تواصل مع الموارد البشرية.",
+      "on_leave": "لديك إجازة معتمدة اليوم.",
+      "already_in": "سجّلت حضورك اليوم بالفعل.",
+      "no_open_shift": "لا توجد وردية مفتوحة لتسجيل الانصراف.",
+      "location_required": "اسمح بالوصول إلى الموقع لتسجيل الحضور."
+    },
+    "check_out": "تسجيل الانصراف",
+    "checked_in_toast": "تم تسجيل الحضور",
+    "checked_out_toast": "تم تسجيل الانصراف",
+    "title": "الحضور والانصراف",
+    "view_log": "عرض سجلي",
+    "view_leaves": "عرض الإجازات",
+    "time_semantics": "الوقت {time}",
+    "message": {
+      "early": "تفتح نافذة الحضور الساعة {time}",
+      "late": "انتهت فترة السماح الساعة {time}",
+      "checked_in": "بدأت الوردية. سجّل الانصراف عند الانتهاء.",
+      "completed": "حضور {in} · انصراف {out}",
+      "cutoff": "أُغلقت نافذة الحضور الساعة {time}",
+      "on_leave": "يوجد طلب إجازة معتمد لهذا اليوم",
+      "location": "يتطلب التسجيل أن تكون داخل نطاق المكتب.",
+      "offline": "تعذّر الوصول إلى الخادم. تحقّق من الاتصال ثم أعد المحاولة."
+    }
+  },
+  "weekday_letter": {
+    "sat": "س",
+    "sun": "ح",
+    "mon": "ن",
+    "tue": "ث",
+    "wed": "ر",
+    "thu": "خ",
+    "fri": "ج"
+  },
+  "bottom_nav": {
+    "today": "اليوم",
+    "attendance": "الحضور",
+    "tasks": "مهامي",
+    "projects": "المشاريع",
+    "more": "المزيد"
+  }
 }

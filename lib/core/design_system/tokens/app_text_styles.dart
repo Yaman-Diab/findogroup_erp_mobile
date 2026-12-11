@@ -18,8 +18,24 @@ abstract final class AppTextStyles {
   static const small = TextStyle(fontSize: 13, fontWeight: FontWeight.w400);
   static const h3 = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
 
+  /// The page title under the top bar (prototype `h1`, 29px).
+  static const pageTitle = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+  );
+
+  /// The large figure of a hero card (a time or a percentage).
+  static const display = TextStyle(
+    fontSize: 48,
+    fontWeight: FontWeight.w700,
+    height: 1.1,
+  );
+
   static TextTheme theme(AppColors colors) {
     return TextTheme(
+      displaySmall: display.copyWith(color: colors.heading),
+      headlineLarge: pageTitle.copyWith(color: colors.heading),
       headlineSmall: h1.copyWith(color: colors.heading),
       titleLarge: h2.copyWith(color: colors.heading),
       headlineMedium: h3.copyWith(color: colors.heading),

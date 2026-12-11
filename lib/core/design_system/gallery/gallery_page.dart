@@ -15,15 +15,20 @@ import 'package:findo_erp/core/design_system/widgets/app_text_area.dart';
 import 'package:findo_erp/core/design_system/widgets/app_text_field.dart';
 import 'package:findo_erp/core/design_system/widgets/app_toast.dart';
 import 'package:findo_erp/core/design_system/widgets/confirm_dialog.dart';
+import 'package:findo_erp/core/design_system/widgets/confirm_sheet.dart';
 import 'package:findo_erp/core/design_system/widgets/empty_state.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
 import 'package:findo_erp/core/design_system/widgets/filter_chips_row.dart';
 import 'package:findo_erp/core/design_system/widgets/glass_card.dart';
+import 'package:findo_erp/core/design_system/widgets/hero_card.dart';
+import 'package:findo_erp/core/design_system/widgets/metric_tiles_row.dart';
+import 'package:findo_erp/core/design_system/widgets/quick_tiles_grid.dart';
 import 'package:findo_erp/core/design_system/widgets/section_header.dart';
 import 'package:findo_erp/core/design_system/widgets/skeleton_box.dart';
 import 'package:findo_erp/core/design_system/widgets/skeleton_list.dart';
 import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/design_system/widgets/stat_tile.dart';
+import 'package:findo_erp/core/design_system/widgets/week_bars_card.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -161,9 +166,9 @@ class _GalleryPageState extends State<GalleryPage> {
                 title: context.tr('common.summary'),
                 subtitle: context.tr('common.details_hint'),
                 leading: AppIconButton(
-                  icon: AppIcons.menu,
-                  tooltip: context.tr('common.open_menu'),
-                  onPressed: Scaffold.maybeOf(context)?.openDrawer,
+                  icon: AppIcons.back,
+                  tooltip: context.tr('common.back'),
+                  onPressed: () {},
                 ),
                 actions: [
                   AppIconButton(
@@ -283,11 +288,116 @@ class _GalleryPageState extends State<GalleryPage> {
           key: ValueKey('gallery-skeleton'),
           height: AppSpacing.touchTarget,
         ),
+        const SizedBox(height: AppSpacing.xl),
+        SectionHeader(title: context.tr('common.gallery_dashboard')),
+        const SizedBox(height: AppSpacing.xs),
+        ..._dashboardSamples(context),
         if (widget.recordComponents case final Widget components) ...[
           const SizedBox(height: AppSpacing.xl),
           components,
         ],
       ],
     );
+  }
+
+  // Sample data only: the real screens pass server values.
+  List<Widget> _dashboardSamples(BuildContext context) {
+    final locale = context.locale.toString();
+    final monday = DateTime(2026, 12, 7);
+    const ratios = [1.0, 0.9, 1.0, 1.0, 0.0, 0.0, 0.5];
+    return [
+      HeroCard(
+        icon: AppIcons.time,
+        eyebrow: context.tr('attendance.today_shift'),
+        badge: context.tr('attendance.status.ready'),
+        value: '09:58',
+        message: context.tr(
+          'attendance.window',
+          namedArgs: {'from': '09:00', 'to': '12:00'},
+        ),
+        primary: HeroAction(
+          key: const ValueKey('gallery-confirm-sheet'),
+          label: context.tr('attendance.check_in'),
+          icon: AppIcons.time,
+          onPressed: () => showConfirmSheet(
+            context,
+            title: context.tr('attendance.check_in'),
+            confirmLabel: context.tr('attendance.check_in'),
+            icon: AppIcons.check,
+          ),
+        ),
+        secondary: HeroAction(
+          label: context.tr('attendance.log'),
+          onPressed: () {},
+        ),
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      HeroCard(
+        eyebrow: context.tr('attendance.today_shift'),
+        badge: context.tr('attendance.status.late'),
+        badgeTone: HeroBadgeTone.attention,
+        value: '10:42',
+        primary: HeroAction(
+          label: context.tr('attendance.check_in'),
+          busy: true,
+          onPressed: () {},
+        ),
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      MetricTilesRow(
+        items: [
+          MetricTileData(
+            icon: AppIcons.time,
+            value: '10:00',
+            label: context.tr('attendance.shift_start'),
+          ),
+          MetricTileData(
+            icon: AppIcons.info,
+            value: '10:30',
+            label: context.tr('attendance.shift_late'),
+            tint: MetricTint.pink,
+          ),
+          MetricTileData(
+            icon: AppIcons.calendar,
+            value: '12:00',
+            label: context.tr('attendance.shift_close'),
+            tint: MetricTint.olive,
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      QuickTilesGrid(
+        items: [
+          QuickTileData(
+            icon: AppIcons.history,
+            label: context.tr('attendance.history'),
+            onTap: () {},
+          ),
+          QuickTileData(
+            icon: AppIcons.leave,
+            label: context.tr('attendance.leaves'),
+            onTap: () {},
+          ),
+          QuickTileData(
+            icon: AppIcons.team,
+            label: context.tr('common.disabled'),
+            onTap: null,
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      WeekBarsCard(
+        title: context.tr('attendance.weekly'),
+        summary: '78%',
+        highlightIndex: ratios.length - 1,
+        bars: [
+          for (final (i, ratio) in ratios.indexed)
+            WeekBar(
+              label: DateFormat.E(locale).format(monday.add(Duration(days: i))),
+              ratio: ratio,
+            ),
+        ],
+      ),
+    ];
   }
 }

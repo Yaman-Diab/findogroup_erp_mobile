@@ -921,7 +921,47 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "$ref": "#/components/schemas/AttendanceToday"
+                                },
+                                "examples": {
+                                    "before_check_in": {
+                                        "summary": "Live response before check-in (personal values redacted)",
+                                        "value": {
+                                            "employee": {
+                                                "type": "employees",
+                                                "id": "01aaaaaaaaaaaaaaaaaaaaaaaa",
+                                                "code": "EMP-00000",
+                                                "name": "Employee",
+                                                "status": 0,
+                                                "date": null
+                                            },
+                                            "record": null,
+                                            "on_leave": false,
+                                            "shift_start": "10:00",
+                                            "late_after": "10:30",
+                                            "opens": "09:00",
+                                            "cutoff": "12:00",
+                                            "network_ok": null,
+                                            "geofence": null,
+                                            "points_enabled": false,
+                                            "recent": [
+                                                {
+                                                    "date": "2026-12-10",
+                                                    "check_in": "10:57",
+                                                    "check_out": "20:25",
+                                                    "status": 1
+                                                },
+                                                {
+                                                    "date": "2026-12-08",
+                                                    "check_in": "10:47",
+                                                    "check_out": "16:52",
+                                                    "status": 1
+                                                }
+                                            ],
+                                            "server_time": "2026-12-11T15:47:33+02:00",
+                                            "timezone": "Africa/Cairo"
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -12189,6 +12229,135 @@
                 },
                 "required": [
                     "name"
+                ]
+            },
+            "AttendanceDaySummary": {
+                "type": "object",
+                "title": "Attendance day (summary)",
+                "description": "One past day in `recent`. Keys are snake_case here, unlike `Record_attendance` (camelCase).",
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "check_in": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM, company time zone"
+                    },
+                    "check_out": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM, company time zone"
+                    },
+                    "status": {
+                        "type": "integer",
+                        "description": "Stage index into the `attendance` stage set (see `Record_attendance.status`)."
+                    }
+                },
+                "required": [
+                    "date",
+                    "check_in",
+                    "check_out",
+                    "status"
+                ]
+            },
+            "AttendanceToday": {
+                "type": "object",
+                "title": "My attendance today",
+                "description": "Shape observed in a live response on 2026-12-11 (mobile team, Postman). `opens` and `recent` are not described in mobile-api.md. Empty maps may come back as `[]`.",
+                "properties": {
+                    "employee": {
+                        "$ref": "#/components/schemas/Brief"
+                    },
+                    "record": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Record_attendance"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Today's attendance record; null before check-in."
+                    },
+                    "on_leave": {
+                        "type": "boolean"
+                    },
+                    "shift_start": {
+                        "type": "string",
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM, company time zone"
+                    },
+                    "late_after": {
+                        "type": "string",
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM; a check-in after it is late."
+                    },
+                    "opens": {
+                        "type": "string",
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM; earliest check-in time."
+                    },
+                    "cutoff": {
+                        "type": "string",
+                        "pattern": "^\\d{2}:\\d{2}$",
+                        "description": "HH:MM; check-in cut-off."
+                    },
+                    "network_ok": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the request comes from the office network; observed null."
+                    },
+                    "geofence": {
+                        "type": [
+                            "object",
+                            "array",
+                            "null"
+                        ],
+                        "description": "Not null when a GPS fix must be sent with the punch. Observed null; its fields were not seen in a live response."
+                    },
+                    "points_enabled": {
+                        "type": "boolean"
+                    },
+                    "recent": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AttendanceDaySummary"
+                        },
+                        "description": "Recent days, newest first. How many days it covers was not confirmed."
+                    },
+                    "server_time": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "example": "Africa/Cairo"
+                    }
+                },
+                "required": [
+                    "employee",
+                    "record",
+                    "on_leave",
+                    "shift_start",
+                    "late_after",
+                    "opens",
+                    "cutoff",
+                    "network_ok",
+                    "geofence",
+                    "points_enabled",
+                    "recent",
+                    "server_time",
+                    "timezone"
                 ]
             }
         }

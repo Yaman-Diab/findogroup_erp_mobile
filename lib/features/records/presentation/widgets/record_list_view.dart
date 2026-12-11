@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:findo_erp/core/design_system/theme/theme_context.dart';
 import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
 import 'package:findo_erp/core/design_system/widgets/app_bottom_sheet.dart';
@@ -86,6 +87,8 @@ class _RecordListViewState extends State<RecordListView> {
               sliver: SliverToBoxAdapter(child: _tools(context, cubit, state)),
             ),
             ..._body(context, cubit, state),
+            // Keeps the end of the list clear of the floating bottom bar.
+            SliverToBoxAdapter(child: SizedBox(height: context.bottomInset)),
           ],
         ),
       ),

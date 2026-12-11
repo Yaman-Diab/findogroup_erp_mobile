@@ -52,6 +52,14 @@ final class AppColors extends ThemeExtension<AppColors> {
   static const harbor = emberStrong;
   static const ring = emberStrong;
   static const onAccent = Color(0xFFFFFFFF);
+  static const tileBlue = Color(0xFFDCE6EB);
+  static const tilePink = Color(0xFFF8DBD3);
+  static const tileOlive = Color(0xFFE4E5DB);
+
+  // On the navy hero surface.
+  static const heroChip = Color(0x26FFFFFF);
+  static const heroOutline = Color(0x66FFFFFF);
+  static const heroStripe = Color(0x0DFFFFFF);
 
   final Color ink;
   final Color heading;

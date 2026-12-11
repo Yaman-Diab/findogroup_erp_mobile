@@ -5,20 +5,22 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:findo_erp/app/app.dart';
 import 'package:findo_erp/app/di.dart';
 import 'package:findo_erp/app/shell/app_shell.dart';
+import 'package:findo_erp/app/shell/bottom_nav/app_bottom_nav.dart';
 import 'package:findo_erp/app/shell/module_registry.dart';
+import 'package:findo_erp/app/shell/more/more_footer.dart';
+import 'package:findo_erp/app/shell/more/more_item_tile.dart';
+import 'package:findo_erp/app/shell/more/more_page.dart';
 import 'package:findo_erp/app/shell/placeholder_page.dart';
-import 'package:findo_erp/app/shell/sidebar/sidebar_item_tile.dart';
-import 'package:findo_erp/app/shell/sidebar/sidebar_module_tile.dart';
+import 'package:findo_erp/app/shell/shell_routes.dart';
 import 'package:findo_erp/core/design_system/gallery/gallery_page.dart';
-import 'package:findo_erp/core/design_system/tokens/app_colors.dart';
 import 'package:findo_erp/core/design_system/widgets/app_page_header.dart';
 import 'package:findo_erp/core/design_system/widgets/error_state.dart';
-import 'package:findo_erp/core/design_system/widgets/stage_badge.dart';
 import 'package:findo_erp/core/l10n/app_localization.dart';
 import 'package:findo_erp/features/records/data/mock_behavior.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_card.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_detail_view.dart';
 import 'package:findo_erp/features/records/presentation/widgets/record_list_view.dart';
+import 'package:findo_erp/features/workspace/presentation/pages/attendance_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +37,11 @@ final _labels = {
 
 String _nav(Locale locale, String key) =>
     _labels[locale.languageCode]![key]! as String;
+
+String _group(Locale locale, String group, String key) {
+  final section = _labels[locale.languageCode]![group]! as Map<String, Object?>;
+  return section[key]! as String;
+}
 
 String _common(Locale locale, String key) {
   final common =
@@ -92,87 +99,58 @@ void main() {
     expect(context.plural('common.item_count', 100), '100 عنصر');
   });
 
-  testWidgets(
-    'accordion navigates, closes the drawer and marks the current item',
-    (tester) async {
-      const locale = AppLocalization.english;
-      final router = await _mountApp(tester, locale: locale);
-      final firstModule = moduleRegistry.first;
-      final nextModule = moduleRegistry[1];
-      final nextItem = nextModule.items[1];
+  testWidgets('More lists every module; its pages go back to More', (
+    tester,
+  ) async {
+    const locale = AppLocalization.english;
+    final router = await _mountApp(tester, locale: locale);
+    String path() => router.routeInformationProvider.value.uri.path;
+    final item = moduleRegistry[1].items[1];
 
-      await _openDrawer(tester, locale);
-      expect(_expandedModules(tester), [firstModule]);
-      await tester.tap(find.text(_nav(locale, nextModule.labelKey)));
-      await tester.pumpAndSettle();
-      expect(_expandedModules(tester), [nextModule]);
-      expect(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is SidebarItemTile &&
-              widget.item == firstModule.items.first,
-        ),
-        findsNothing,
-      );
+    await _openMore(tester, locale);
+    expect(path(), ShellRoutes.more);
+    expect(
+      tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+      _group(locale, 'bottom_nav', 'more'),
+    );
+    expect(find.byTooltip(_common(locale, 'back')), findsNothing);
 
-      await tester.tap(find.text(_nav(locale, nextItem.labelKey)));
-      await tester.pumpAndSettle();
-      expect(find.byType(Drawer), findsNothing);
-      expect(router.routeInformationProvider.value.uri.path, nextItem.path);
-      expect(
-        tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
-        _nav(locale, nextItem.labelKey),
-      );
+    final label = find.text(_nav(locale, item.labelKey));
+    await tester.scrollUntilVisible(label, 240);
+    await tester.tap(label);
+    await tester.pumpAndSettle();
+    expect(path(), item.path);
+    expect(
+      tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+      _nav(locale, item.labelKey),
+    );
 
-      await _openDrawer(tester, locale);
-      expect(_expandedModules(tester), [nextModule]);
-      final active = find.byWidgetPredicate(
-        (widget) =>
-            widget is SidebarItemTile &&
-            widget.item == nextItem &&
-            widget.isActive,
-      );
-      expect(active, findsOneWidget);
-      final label = tester.widget<Text>(
-        find.descendant(
-          of: active,
-          matching: find.text(_nav(locale, nextItem.labelKey)),
-        ),
-      );
-      expect(label.style?.color, AppColors.emberStrong);
-      expect(label.style?.fontWeight, FontWeight.w700);
-      expect(
-        tester
-            .widgetList<SidebarModuleTile>(find.byType(SidebarModuleTile))
-            .where((tile) => tile.isActive)
-            .map((tile) => tile.module),
-        [nextModule],
-      );
-    },
-  );
+    await tester.tap(find.byTooltip(_common(locale, 'back')));
+    await tester.pumpAndSettle();
+    expect(path(), ShellRoutes.more);
+  });
 
   testWidgets(
-    'language toggle flips the drawer edge and keeps the selected route',
+    'language toggle on More flips the direction and keeps the route',
     (tester) async {
       final router = await _mountApp(tester);
-      final path = router.routeInformationProvider.value.uri.path;
-      await _openDrawer(tester, AppLocalization.arabic);
-      final width = MediaQuery.sizeOf(tester.element(find.byType(Drawer)))
-          .width;
-      expect(tester.getRect(find.byType(Drawer)).right, closeTo(width, 0.01));
-
-      await tester.tap(
-        find.text(_common(AppLocalization.arabic, 'language_en')),
-      );
+      await _openMore(tester, AppLocalization.arabic);
+      final toggle = find.text(_common(AppLocalization.arabic, 'language_en'));
+      await tester.scrollUntilVisible(toggle, 240);
+      // In the viewport is not enough: lift it clear of the floating bar.
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.byType(Drawer)).left, closeTo(0, 0.01));
-      expect(router.routeInformationProvider.value.uri.path, path);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+
+      expect(router.routeInformationProvider.value.uri.path, ShellRoutes.more);
       expect(
         tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
-        _nav(
-          AppLocalization.english,
-          moduleRegistry.first.items.first.labelKey,
-        ),
+        _group(AppLocalization.english, 'bottom_nav', 'more'),
+      );
+      expect(
+        Directionality.of(tester.element(find.byType(AppPageHeader))),
+        TextDirection.ltr,
       );
     },
   );
@@ -208,6 +186,40 @@ void main() {
       expect(router.routeInformationProvider.value.uri.path, firstModulePath);
     },
   );
+
+  testWidgets('bottom bar: attendance tab, its sub-page and More', (
+    tester,
+  ) async {
+    const locale = AppLocalization.english;
+    final router = await _mountApp(tester, locale: locale);
+    String tab(String key) => _group(locale, 'bottom_nav', key);
+    String path() => router.routeInformationProvider.value.uri.path;
+
+    await tester.tap(find.text(tab('attendance')));
+    await tester.pumpAndSettle();
+    expect(path(), ShellRoutes.attendance);
+    expect(
+      tester.widget<AppPageHeader>(find.byType(AppPageHeader)).title,
+      _group(locale, 'attendance', 'title'),
+    );
+    expect(find.byType(AttendancePage), findsOneWidget);
+
+    router.go(ShellRoutes.attendanceHistory);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(_common(locale, 'back')));
+    await tester.pumpAndSettle();
+    expect(path(), ShellRoutes.attendance);
+
+    await tester.tap(find.text(tab('today')));
+    await tester.pumpAndSettle();
+    expect(path(), bottomNavTabs.first.path);
+
+    await tester.tap(find.text(tab('more')));
+    await tester.pumpAndSettle();
+    expect(path(), ShellRoutes.more);
+    expect(find.byType(MorePage), findsOneWidget);
+    expect(find.byType(Drawer), findsNothing);
+  });
 
   testWidgets('the debug gallery has its own scaffold outside the shell', (
     tester,
@@ -269,15 +281,16 @@ void main() {
     expect(find.text(first.record.name).hitTestable(), findsOneWidget);
   });
 
-  testWidgets('drawer badges show the unread and pending mock counts', (
+  testWidgets('More badges show the unread and pending mock counts', (
     tester,
   ) async {
     const locale = AppLocalization.english;
     await _mountApp(tester, locale: locale);
-    await _openDrawer(tester, locale);
-    final widgets = tester.widgetList<SidebarItemTile>(
-      find.byType(SidebarItemTile),
-    );
+    await _openMore(tester, locale);
+    final first = moduleRegistry.first;
+    final widgets = tester
+        .widgetList<MoreItemTile>(find.byType(MoreItemTile))
+        .where((tile) => first.items.contains(tile.item));
     expect(
       {
         for (final tile in widgets.where((tile) => tile.badge > 0))
@@ -285,56 +298,40 @@ void main() {
       },
       {'my_approvals': 2, 'notifications': 3},
     );
-    expect(find.byType(StageBadge), findsNWidgets(2));
   });
 
   for (final locale in AppLocalization.supportedLocales) {
     for (final size in [const Size(320, 640), const Size(430, 932)]) {
       for (final scale in [1.0, 1.3]) {
-        testWidgets('drawer fits ${locale.languageCode}, $size, ${scale}x', (
-          tester,
-        ) async {
-          final router = await _mountApp(
-            tester,
-            locale: locale,
-            width: size.width,
-            height: size.height,
-            textScale: scale,
-          );
-          final longest = moduleRegistry.reduce(
-            (a, b) => a.items.length > b.items.length ? a : b,
-          );
-          router.go(longest.items.first.path);
-          await tester.pumpAndSettle();
-          await _openDrawer(tester, locale);
+        testWidgets(
+          'More fits ${locale.languageCode}, $size, ${scale}x and scrolls '
+          'clear of the floating bar',
+          (tester) async {
+            await _mountApp(
+              tester,
+              locale: locale,
+              width: size.width,
+              height: size.height,
+              textScale: scale,
+            );
+            await _openMore(tester, locale);
 
-          final drawer = find.byType(Drawer);
-          final rect = tester.getRect(drawer);
-          final isRtl = locale == AppLocalization.arabic;
-          expect(
-            isRtl ? rect.right : rect.left,
-            closeTo(isRtl ? size.width : 0, 0.01),
-          );
-          expect(
-            rect.width,
-            closeTo(size.width == 320 ? size.width * 0.86 : 320, 0.01),
-          );
-          expect(
-            MediaQuery.textScalerOf(tester.element(drawer)).scale(10),
-            closeTo(scale * 10, 0.01),
-          );
-          expect(_expandedModules(tester), [longest]);
+            final shell = find.byType(Scaffold).first;
+            expect(tester.widget<Scaffold>(shell).extendBody, isTrue);
 
-          final scroll = find.descendant(
-            of: drawer,
-            matching: find.byType(Scrollable),
-          );
-          final lastItem = find.text(_nav(locale, longest.items.last.labelKey));
-          await tester.scrollUntilVisible(lastItem, 240, scrollable: scroll);
-          await tester.pump();
-          expect(lastItem.hitTestable(), findsOneWidget);
-          expect(tester.takeException(), isNull);
-        });
+            final lastItem = find.text(
+              _nav(locale, moduleRegistry.last.items.last.labelKey),
+            );
+            await tester.scrollUntilVisible(lastItem, 240);
+            await tester.fling(lastItem, const Offset(0, -2000), 3000);
+            await tester.pumpAndSettle();
+
+            final bar = tester.getRect(find.byType(AppBottomNav));
+            final footer = tester.getRect(find.byType(MoreFooter));
+            expect(footer.bottom, lessThanOrEqualTo(bar.top + 0.01));
+            expect(tester.takeException(), isNull);
+          },
+        );
       }
     }
   }
@@ -369,6 +366,10 @@ Future<GoRouter> _mountApp(
       'campaigns',
       'activities',
       'deals',
+      // The Projects tab opens the projects list.
+      'projects',
+      'clients',
+      'contracts',
     ])
       'assets/mock/$entity.json': ByteData.sublistView(
         File('assets/mock/$entity.json').readAsBytesSync(),
@@ -404,14 +405,7 @@ Future<GoRouter> _mountApp(
   return router;
 }
 
-Future<void> _openDrawer(WidgetTester tester, Locale locale) async {
-  await tester.tap(find.byTooltip(_common(locale, 'open_menu')));
+Future<void> _openMore(WidgetTester tester, Locale locale) async {
+  await tester.tap(find.text(_group(locale, 'bottom_nav', 'more')));
   await tester.pumpAndSettle();
-}
-
-Iterable<ModuleDef> _expandedModules(WidgetTester tester) {
-  return tester
-      .widgetList<SidebarModuleTile>(find.byType(SidebarModuleTile))
-      .where((tile) => tile.isExpanded)
-      .map((tile) => tile.module);
 }

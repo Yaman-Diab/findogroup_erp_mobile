@@ -24,8 +24,6 @@ final class AppSpacing {
   static const boardGalleryHeight = 340.0;
   static const boardViewportFraction = 0.82;
   static const boardFeedbackWidth = 220.0;
-  static const sidebarMaxWidth = 320.0;
-  static const sidebarWidthFraction = 0.86;
 
   double scaled(double value) => value.w;
 }

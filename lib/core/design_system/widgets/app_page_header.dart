@@ -1,8 +1,5 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:findo_erp/core/design_system/theme/theme_context.dart';
-import 'package:findo_erp/core/design_system/tokens/app_icons.dart';
 import 'package:findo_erp/core/design_system/tokens/app_spacing.dart';
-import 'package:findo_erp/core/design_system/widgets/app_icon_button.dart';
 import 'package:flutter/material.dart';
 
 class AppPageHeader extends StatelessWidget {
@@ -11,37 +8,36 @@ class AppPageHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.leading,
-    this.onMenuPressed,
     this.actions = const [],
+    this.padding = defaultPadding,
   });
+
+  static const defaultPadding = EdgeInsetsDirectional.fromSTEB(
+    AppSpacing.lg,
+    AppSpacing.sm,
+    AppSpacing.lg,
+    AppSpacing.lg,
+  );
+
+  /// Inside a page that already pads its sides, pass [EdgeInsetsDirectional]
+  /// with zero start and end.
+  final EdgeInsetsGeometry padding;
 
   final String title;
   final String? subtitle;
   final Widget? leading;
-  final VoidCallback? onMenuPressed;
   final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
-    final start =
-        leading ??
-        (onMenuPressed == null
-            ? null
-            : AppIconButton(
-                icon: AppIcons.menu,
-                tooltip: context.tr('common.open_menu'),
-                onPressed: onMenuPressed,
-              ));
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        AppSpacing.lg,
-      ),
+      padding: padding,
       child: Row(
         children: [
-          if (start != null) ...[start, const SizedBox(width: AppSpacing.sm)],
+          if (leading != null) ...[
+            leading!,
+            const SizedBox(width: AppSpacing.sm),
+          ],
           Expanded(
             flex: 3,
             child: Column(
@@ -49,7 +45,7 @@ class AppPageHeader extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(title, style: context.texts.headlineSmall),
+                  child: Text(title, style: context.texts.headlineLarge),
                 ),
                 if (subtitle != null)
                   Text(subtitle!, style: context.texts.bodySmall),
